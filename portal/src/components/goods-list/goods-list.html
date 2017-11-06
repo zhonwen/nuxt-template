@@ -1,0 +1,50 @@
+<div>
+    <ul class="goods-list">
+        <li v-for="item in goods">
+            <p class="top">
+                <router-link :to="{ name: 'merchant', params: {id : item.id}}" target="_blank">Nicholas</router-link>
+                <span>({{item.province}} &nbsp; {{item.city}})</span>
+                <span>{{item.time}}</span>
+                <span>{{item.publishTime}}</span>
+            </p>
+            <p class="des">{{item.des}}</p>
+            <div class="imageContainer">
+                <div @click="pre" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
+                <div @click="next" class="change i-next"><i class="el-icon-arrow-right"></i></div>
+                <div class="images" style="margin-left:-300px">
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                    <div class="item">
+                        <img src="http://otlfmrrcy.bkt.clouddn.com/tmp_fed5beaff8b330c5f3527306aebc15387ff4eaaec30d25cb.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+
+        </li>
+    </ul>
+</div>
