@@ -1,0 +1,43 @@
+@import '../../styles/variables.less';
+
+.footer{
+  width:100%;
+  height:200px;
+  background: url("../../assets/images/footer-bg.png");
+  .container{
+    width:@container-width;
+    margin:auto;
+    height: 100%;
+    color:#fff;
+    padding:20px 0;
+    .group{
+      float: left;
+      .tel{
+        display: inline-block;
+        width:48px;
+        height: 40px;
+        background: url("../../assets/images/footer-tel.png") no-repeat center center;
+        background-size:48px 39px;
+      }
+
+      .title{
+        font-size: 22px;
+        font-weight: bolder;
+        text-align: left;
+        line-height: 60px;
+      }
+
+      .footer_code{
+        width:128px;
+        height: 128px;
+        background: url("../../assets/images/footer-qrcode.jpg") no-repeat center center;
+        background-size: cover;
+        margin-top:16px;
+        margin-right: 40px;
+      }
+
+    }
+
+  }
+}
+
