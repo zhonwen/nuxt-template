@@ -1,6 +1,69 @@
 @import (once) '../styles/common.less';
 @import (reference) '../styles/variables.less';
 
+#app{
+  overflow: hidden;
+}
+
+.qrCodeContainer{
+  width: 1200px;
+  margin: 0 auto;
+  .qrCode{
+    position: fixed;
+    top: 300px;
+    margin-left: 1222px;
+    width: 160px;
+    height: 410px;
+    .qrCodeChild{
+      width: 100%;
+      height: 200px;
+      background: #fff;
+      border: 1px solid #ddd;
+      .img{
+        margin: 7px;
+        margin-bottom: 4px;
+        width: 146px;
+        height: 146px;
+      }
+    }
+    .textTop{
+      text-align: center;
+      color: @primary-color;
+      font-size: 12px;
+    }
+    .textBottom{
+      text-align: center;
+      color: #8F8F8F;
+      font-size: 12px;
+      line-height: 27px;
+    }
+    .qrCodeTop{
+      .img{
+        background: url("../assets/images/fixed-subscription-qrcode.jpg") no-repeat;
+        background-size:146px 146px;
+      }
+      .textTop:after{
+        content:"货清清";
+      }
+      .textBottom:after{
+        content:"订阅+发布";
+      }
+    }
+    .qrCodeBottom{
+      margin-top: 10px;
+      .img{
+        background: url("../assets/images/fixed-server-qrcode.jpg") no-repeat;
+        background-size:146px 146px;
+      }
+      .textTop:after{
+        content:"天天货清清";
+      }
+      .textBottom:after{
+        content:"全网精选，看这里就够了";
+      }
+    }
+  }
+}
 
 .d_active{
   display: block !important;
