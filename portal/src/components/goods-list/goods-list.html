@@ -3,7 +3,7 @@
         <li v-for="(item,itemIndex) in goods">
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
-                <span>({{item.provinceName}} &nbsp; {{item.cityName}})</span>
+                <span v-if="showShop">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
                 <span>{{item.publishAbsTime}}</span>
                 <span>{{item.publishTimeFull}}</span>
             </p>

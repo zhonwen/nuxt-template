@@ -3,7 +3,7 @@ import Fetch from './api'
 export default {
     //获取商品类型
     loadTypes() {
-        return Fetch('POST', `/pub/common/type/goods`).then((response) => {
+        return Fetch('POST', `/pub/common/type/goods/2`).then((response) => {
             return response
         })
     },
