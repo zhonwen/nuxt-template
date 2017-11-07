@@ -1,0 +1,528 @@
+@import '../../styles/variables.less';
+
+.dialogDetail{
+  height: auto;
+  margin:auto;
+  padding-bottom:60px;
+  .title{
+    color:#000;
+    font-size: 16px;
+    text-align: left;
+    line-height: 24px;
+    padding:5px 0;
+  }
+  .price{
+    color:#666;
+    font-size: 14px;
+    text-align: left;
+    padding:10px 0;
+    .hotter{
+      font-size: 21px;
+      color:@primary-color;
+    }
+  }
+  img{
+    max-width:100%;
+    height: auto;
+    margin:auto;
+  }
+  .desType{
+    width:100%;
+    line-height: 48px;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+    text-align: center;
+    color:#333;
+  }
+  .attrs{
+    width:100%;
+    height: auto;
+    padding:10px;
+    p{
+      width:50%;
+      line-height: 36px;
+      font-size: 14px;
+      float: left;
+      .lab{
+        color:#000;
+        width:80px;
+        text-align: center;
+        display: block;
+        float: left;
+      }
+      .val{
+        color:#999;
+        display: block;
+        float: left;
+
+      }
+    }
+  }
+  .iamgeDes{
+    clear: both;
+    overflow: hidden;
+    p{
+      color:#333;
+      text-align: left;
+      font-size: 14px;
+      line-height: 24px;
+      padding:5px 0;
+    }
+  }
+}
+
+
+.leftContainer{
+  width:888px;
+
+  overflow: hidden;
+  float: left;
+  .detailContainer{
+    width:100%;
+    min-height: 300px;
+    border: 1px solid #ddd;
+    background: #fff;
+    overflow: hidden;
+    padding:20px;
+    .title{
+      color:#000;
+      line-height: 36px;
+      font-size: 22px;
+      text-align: left;
+    }
+    .detail-operate{
+      margin-top:10px;
+      width:100%;
+      height: 90px;
+      border-top:1px solid #eee;
+      border-bottom:1px solid #eee;
+      padding:30px 0;
+      line-height: 30px;
+      .hotter{
+        font-size: 21px;
+        color:@primary-color;
+      }
+      .viewTelBtn{
+        margin-left: 20px;
+        height:28px;
+        color:@primary-color;
+        border:1px solid @primary-color;
+        padding:0 20px;
+      }
+      .operate{
+        overflow: hidden;
+        padding-top:6px;
+        .share{
+          font-size: 14px;
+          float: left;
+          a{
+            display: block;
+            height: 20px;
+            width:68px;
+            float:right;
+            font-size: 14px;
+            color:#666;
+            line-height: 24px;
+            background: url("../../assets/images/share.png") no-repeat center left;
+            background-size: 18px 15px;
+            padding-left: 22px;
+            text-decoration: none !important;
+          }
+        }
+        .report{
+          display: block;
+          height: 20px;
+          width:68px;
+          float:right;
+          font-size: 14px;
+          color:#666;
+          line-height: 24px;
+          background: url("../../assets/images/report.png") no-repeat center left;
+          background-size: 14px 16px;
+          padding-left:18px;
+        }
+      }
+
+    }
+    .subTitle{
+      width:100%;
+      height: auto;
+      overflow: hidden;
+      span{
+        float: left;
+        color:#999;
+        font-size: 12px;
+        margin-right: 20px;
+        line-height: 30px;
+      }
+    }
+    .des{
+      width:100%;
+      height: auto;
+      line-height: 30px;
+      font-size: 16px;
+      color:#666;
+      padding:10px 0;
+    }
+  }
+  .goodsItem{
+    width:100%;
+    height: auto;
+    overflow: hidden;
+    list-style: none;
+    li{
+      width:412px;
+      height: 412px;
+      border:1px solid #ddd;
+      background: #f2f2f2;
+      float: left;
+      margin-right: 20px;
+      position: relative;
+      margin-bottom: 20px;
+      overflow: hidden;
+      .image{
+        width: 412px;
+        height: 412px;
+        display: table-cell;
+        font-size: 0;
+        text-align: center;
+        vertical-align: middle;
+        padding: 0;
+        overflow: hidden;
+        img{
+          max-width: 410px;
+          max-height: 410px;
+          margin: 0 auto;
+          vertical-align: middle;
+          margin-top: -3px;
+        }
+      }
+      .m_shadow{
+        width:100%;
+        height: 104px;
+        background: #000;
+        opacity: 0.9;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        z-index: 1;
+      }
+      .message{
+        width:100%;
+        height: 104px;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        z-index: 10;
+        overflow: hidden;
+        font-size: 16px;
+        .price{
+          min-width: 80px;
+          text-align: left;
+          color:#fff;
+          border-bottom:1px solid #fff;
+          height: 32px;
+          line-height: 32px;
+          padding:0 20px;
+          display: inline-block;
+          .hotter{
+            color:@primary-color;
+            font-size: 24px;
+          }
+        }
+        .name{
+          color:#fff;
+          width:100%;
+          height: 60px;
+          padding:10px 20px;
+          line-height: 24px;
+          overflow: hidden;
+        }
+      }
+    }
+    li.noright{
+      margin-right: 0;
+    }
+  }
+  .notice{
+    width:100%;
+    height:auto;
+    padding:20px;
+    background: #f9f9f9;
+    overflow: hidden;
+    .left{
+      width:36px;
+      height: 36px;
+      float: left;
+      background: url("../../assets/images/notice.png") no-repeat center left;
+      background-size: 36px;
+      margin-right:10px;
+    }
+    .right{
+      width:auto;
+      height: auto;
+      float: left;
+      text-align: left;
+      font-size: 14px;
+      color:#333;
+      line-height: 20px;
+      .title{
+        font-size: 18px;
+        color:#000;
+      }
+    }
+  }
+
+  .qrcode{
+    height: 68px;
+    border:1px solid #ddd;
+    float:left;
+    width:434px;
+    background: #fff;
+    margin-top:20px;
+    .codeIcon{
+      width: 66px;
+      height: 66px;
+      float: left;
+      display: block;
+
+    }
+    .codeIcon.group{
+      background: url("../../assets/images/qrcode-group.jpg") no-repeat center left;
+      background-size: 66px;
+      padding-left:72px;
+    }
+    .codeIcon.mini{
+      background: url("../../assets/images/qrcode-mini.jpg") no-repeat center left;
+      background-size: 68px;
+      padding-left:72px;
+    }
+    .des{
+      width:auto;
+      height: 100%;
+      line-height: 68px;
+      font-size: 14px;
+      float: left;
+      .light{
+        color:#999;
+      }
+    }
+  }
+
+}
+.rightContainer{
+  width:294px;
+  float: right;
+  overflow: hidden;
+  .detail-shopbar{
+    width:100%;
+    height:auto;
+    padding:20px;
+    background: #fff;
+    border:1px solid #ddd;
+    min-height: 240px;
+    .shopIcon{
+      width:100px;
+      height: 100px;
+      margin:auto;
+      border-radius: 50px;
+      background: #ddd;
+      text-align: center;
+      overflow: hidden;
+      display: block;
+      img{
+        width:100%;
+        height: 100%;
+      }
+    }
+    .shopName{
+      width:100%;
+      height: auto;
+      text-align: center;
+      font-size: 18px;
+      color:#000;
+      line-height: 48px;
+      display: block;
+    }
+    .shopDes{
+      width:100%;
+      height: auto;
+      color:#a0a0a0;
+      font-size: 14px;
+      text-align: center;
+      line-height: 24px;
+    }
+    .otherTitle{
+      width:100%;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      position: relative;
+      div::before{
+        content: '';
+        display: block;
+        height: 1px;
+        width: 100%;
+        background-color: #ddd;/*颜色需与主题大背景色一致*/
+        position: absolute;
+        top: 12px;/*调节线高*/
+        left: 0;
+
+      }
+      span{
+        display: inline-block;
+        background: #fff;
+        padding: 0 8px 0 8px;
+        position: relative;
+        font-size: 14px;
+      }
+    }
+    .otherBatchs{
+      width:100%;
+      height: auto;
+      overflow: hidden;
+      list-style: none;
+      li{
+        width:100%;
+        height: 36px;
+        line-height: 36px;
+        font-size: 14px;
+        color:#666;
+        border-bottom:1px dashed #ddd;
+
+        font-weight: normal;
+      }
+    }
+    .checkOtherBtn{
+      display: block;
+      width:100%;
+      height: 32px;
+      border:1px solid #ddd;
+      background: #fafafa;
+      line-height: 32px;
+      font-size: 14px;
+      color:#666;
+      text-align: center;
+    }
+  }
+  .recommandsbar{
+    width:100%;
+    height:auto;
+    padding:20px;
+    background: #fff;
+    border:1px solid #ddd;
+    min-height: 240px;
+    .title{
+      width:100%;
+      height: auto;
+      padding-bottom:6px;
+      color:#000;
+      border-bottom: 1px solid #eee;
+      overflow: hidden;
+      vertical-align: top;
+      line-height: 32px;
+      .more{
+        float: right;
+        color:#0fb7aa;
+        font-size: 14px;
+        display: block;
+
+      }
+    }
+    .recomUl{
+      width:100%;
+      height: auto;
+      overflow: hidden;
+      list-style: none;
+      li{
+        width:100%;
+        height: 100px;
+        overflow: hidden;
+        border-bottom: 1px dashed #eee;
+        a{
+          text-decoration: none;
+          width:100%;
+          height: 100%;
+          padding:15px 0;
+          overflow: hidden;
+          display: block;
+          .left{
+            width:100px;
+            height: 70px;
+            overflow: hidden;
+            float: left;
+            position: relative;
+            .image{
+              width:100px;
+              height: 70px;
+              display: table-cell;
+              font-size: 0;
+              text-align: center;
+              vertical-align: middle;
+              padding: 0;
+              overflow: hidden;
+              img{
+                max-width: 100px;
+                max-height: 70px;
+                margin: 0 auto;
+                vertical-align: middle;
+              }
+            }
+            .total{
+              position: absolute;
+              bottom: 0px;
+              left: 0;
+              color: #fff;
+              text-align: center;
+              padding: 5px 10px;
+              background: #333;
+              opacity: 0.7;
+              font-size: 11px;
+            }
+          }
+          .right{
+            float: right;
+            width:140px;
+            overflow: hidden;
+            color:#666;
+            text-align: left;
+            font-size: 12px;
+            .name{
+              font-size: 14px;
+              color:#000;
+              width:100%;
+              height:26px;
+              line-height: 26px;
+            }
+          }
+        }
+      }
+      li:last-child{
+        border:none;
+      }
+    }
+  }
+}
+
+
+.quickChange{
+  z-index: 99999;
+
+}
+.quickChange.el-carousel__arrow{
+  position: fixed;
+  width:96px;
+  height: 96px;
+  background-color: rgba(236, 143, 0, 0.7);
+}
+.quickChange.el-carousel__arrow i{
+  font-size: 48px;
+  color:#fff;
+}
+.quickChange.el-carousel__arrow:hover{
+  background-color: rgba(255, 255, 255, 1);
+}
+.quickChange.el-carousel__arrow:hover i{
+  color: rgba(236, 143, 0,1);
+}
+

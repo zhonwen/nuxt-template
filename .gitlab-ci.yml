@@ -1,0 +1,78 @@
+image: docker:latest
+
+stages:
+  - build
+  - release
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay
+  TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
+  RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+
+build:
+  stage: build
+  script:
+    - docker build -t $TEST_IMAGE portal
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker push $TEST_IMAGE
+
+deploy_review:
+  stage: deploy
+  script:
+    - echo "Deploy a review app"
+  environment:
+    name: review/$CI_COMMIT_REF_NAME
+    url: https://$CI_ENVIRONMENT_SLUG.tianxiapai.com
+  only:
+    - branches
+  except:
+    - master
+
+release-image:
+  stage: release
+  script:
+    - docker tag $TEST_IMAGE $RELEASE_IMAGE
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker push $RELEASE_IMAGE
+  only:
+    - master
+
+deploy_staging:
+  image: ubuntu:xenial
+  stage: deploy
+  before_script:
+    # Install ssh-agent if not already installed, it is required by Docker.
+    # (change apt-get to yum if you use a CentOS-based image)
+    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
+
+    # Run ssh-agent (inside the build environment)
+    - eval $(ssh-agent -s)
+
+    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+
+    # In order to properly check the server's host key, assuming you created the
+    # SSH_SERVER_HOSTKEYS variable previously.
+    - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts'
+  script:
+    - export DOCKER_IMAGE=$RELEASE_IMAGE
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
+  environment:
+    name: staging
+    url:https://moments.test.tianxiapai.com
+  only:
+    - master
+
+deploy_production:
+  stage: deploy
+  script:
+    - export DOCKER_IMAGE=$RELEASE_IMAGE
+    - echo "Deploy to production server"
+  environment:
+    name: production
+    url: https://moments.test.tianxiapai.com
+  when: manual
+  only:
+    - master

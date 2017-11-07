@@ -1,0 +1,66 @@
+@import './reset.less';
+@import './icons.less';
+@import './element-reset.less';
+@import (reference) './variables.less';
+
+@media only screen and (min-width: 481px) {
+    html {
+        font-size: 15px !important; /* 15.04÷16=94% */
+    }
+}
+
+@media only screen and (min-width: 561px) {
+    html {
+        font-size: 17px !important; /* 17.44÷16=109% */
+    }
+}
+
+@media only screen and (min-width: 641px) {
+    html {
+        font-size: 20px !important; /* 20÷16=125% */
+    }
+}
+body{
+  background: #eeeff1;
+}
+
+
+.container {
+  width:@container-width;
+  margin: auto;
+  font-size: @font-size-base;
+  overflow: hidden;
+}
+.containerMargin{
+  margin-top: 20px;
+  margin-bottom:20px;
+}
+
+.pagerBlock{
+  padding: 10px 0;
+  text-align: center;
+  border-right: 1px solid #eff2f6;
+}
+
+// .body-container {
+//   min-height: 840px;
+// }
+
+// body {
+//   position: relative;
+// }
+
+// .fill-in {
+//   padding: 0 6px;
+// }
+
+// .btn-cancel {
+//   height: 34px;
+//   text-align: center;
+//   color: @button-cancel-text-color;
+//   border: 1px solid @button-cancel-color;
+// }
+
+// .icon {
+//   padding-right: 6px;
+// }

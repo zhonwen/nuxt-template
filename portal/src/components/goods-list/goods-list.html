@@ -1,0 +1,52 @@
+<div>
+    <ul class="goods-list">
+        <li v-for="(item,itemIndex) in goods">
+            <p class="top">
+                <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
+                <span>({{item.provinceName}} &nbsp; {{item.cityName}})</span>
+                <span>{{item.publishAbsTime}}</span>
+                <span>{{item.publishTimeFull}}</span>
+            </p>
+            <p class="des">{{item.content}}</p>
+            <div class="imageContainer">
+                <div v-if="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
+                <div v-if="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
+                <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
+                    <div class="item" v-for="(img,index) in item.imgs">
+                        <div>
+                            <img :src="img.url+img.fileId" alt="" @click="preview(itemIndex,index)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </li>
+    </ul>
+    <el-dialog title="" custom-class="previewDialog" :visible.sync="dialogVisible" @close="close" @open="open">
+        <div>
+            <div class="left-view">
+                <div class="changeView" @click="preImg()" style="left:0;">
+                    <i class="el-icon-arrow-left"></i>
+                </div>
+                <div class="imageView">
+                    <div>
+                        <img v-if="!init" :src="previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId" alt="">
+                    </div>
+                </div>
+                <div class="changeView" @click="nextImg()" style="right:0;">
+                    <i class="el-icon-arrow-right"></i>
+                </div>
+            </div>
+            <div class="right-view">
+                <h3 v-if="!init" :alt="previewGoods.content">{{previewGoods.content}}</h3>
+                <div class="overview">
+                    <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
+                        <div>
+                            <img :src="item.url+item.fileId" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </el-dialog>
+</div>

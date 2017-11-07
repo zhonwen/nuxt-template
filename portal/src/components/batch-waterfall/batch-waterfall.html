@@ -1,0 +1,34 @@
+<div class="main" id="merchantBatchs">
+    <div class="falls" id="con" v-if="merchantBatchs.rows && merchantBatchs.rows.length">
+        <div class="child" v-for="(item, index) in merchantBatchs.rows">
+            <div class="child-main">
+                <router-link v-if="showShop" class="link" :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">
+                    <div class="batch-merchat">
+                        <div class="image"> <img :src="'http://otlfmrrcy.bkt.clouddn.com/'+item.shopLogo" :alt="item.shopName"></div>
+                        <h3>{{item.shopName}}</h3>
+                    </div>
+                </router-link>
+
+                <router-link class="link" :to="{ name: 'batch', params: {id : item.id}}" target="_blank">
+                    <img class="images" @load="imageLoaded" :src="item.cover" :alt="item.name">
+                    <p class="total">{{item.goodsCount}}个好货</p>
+                </router-link>
+
+                <div class="money">
+
+                    <div class="right">{{item.provinceName}}&nbsp;{{item.cityName}}</div>
+                </div>
+                <router-link class="link" :to="{ name: 'batch', params: {id : item.id}}" target="_blank">
+                    <div class="introduce">{{item.content}}</div>
+                </router-link>
+
+            </div>
+
+        </div>
+        <div class="blank"></div>
+        <div class="blank"></div>
+        <div class="blank"></div>
+        <div class="blank"></div>
+    </div>
+    <div v-else class="nodata" key="nodata"></div>
+</div>
