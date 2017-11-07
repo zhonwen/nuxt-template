@@ -61,7 +61,7 @@ deploy_staging:
     - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
   environment:
     name: staging
-    url:https://moments.test.tianxiapai.com
+    url: https://moments.test.tianxiapai.com
   only:
     - master
 
