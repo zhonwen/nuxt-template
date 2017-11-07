@@ -11,7 +11,9 @@
             <div v-if="merchant.address" class="address">{{merchant.address}}</div>
         </div>
     </div>
-    <Waterfall :merchantBatchs="merchantBatchs" :showShop="false"></Waterfall>
+
+    <goods-list :goods="merchantBatchs.rows" :showShop="false"></goods-list>
+
     <div class="pagerBlock">
         <pager :current="query.page" :pageSize="query.rows" :total="merchantBatchs.total" name="merchant" ></pager>
     </div>
