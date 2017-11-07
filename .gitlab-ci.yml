@@ -58,10 +58,10 @@ deploy_staging:
     - '[[ -f /.dockerenv ]] && echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts'
   script:
     - export DOCKER_IMAGE=$RELEASE_IMAGE
-    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/inventory/docker-compose.yml up -d"
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
   environment:
     name: staging
-    url: https://inventory.test.tianxiapai.com
+    url:https://moments.test.tianxiapai.com
   only:
     - master
 
@@ -72,7 +72,7 @@ deploy_production:
     - echo "Deploy to production server"
   environment:
     name: production
-    url: http://m.zcunsoft.com
+    url: https://moments.test.tianxiapai.com
   when: manual
   only:
     - master
