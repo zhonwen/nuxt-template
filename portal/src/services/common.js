@@ -15,7 +15,7 @@ export default {
     },
     //获取货源信息的统计数据
     loadTotal() {
-        return Fetch('POST', `/pub/view/activity/total/get`).then((response) => {
+        return Fetch('POST', `/pub/huoqq/goods/total/get`).then((response) => {
             return response
         })
     }

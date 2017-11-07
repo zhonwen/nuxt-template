@@ -36,7 +36,7 @@ export default {
             this.dialogVisible = true
             setTimeout(function() {
                 top.backTopToElement('.el-dialog__wrapper')
-            }, 0);   
+            }, 0);
         },
         preGoods() {
             if (this.contentIndex > 0) {
@@ -46,7 +46,7 @@ export default {
             this.checkChange(this.contentIndex);
             top.backTopToElement('.el-dialog__wrapper');
         },
-        nextGoods() {         
+        nextGoods() {
             if (this.contentIndex < (this.goodsLen - 1)) {
                 this.contentIndex += 1
                 this.content = this.goods.rows[this.contentIndex]
@@ -66,20 +66,19 @@ export default {
                 this.next = false
             }
         },
-        keyDown(){
-            if (event.keyCode == 37 ) {
+        keyDown() {
+            if (event.keyCode == 37) {
                 this.preGoods();
             }
-            if (event.keyCode == 39 ) {
+            if (event.keyCode == 39) {
                 this.nextGoods();
             }
-        }
-        ,
-        open(){
-            addEventListener('keydown',this.keyDown);
         },
-        close(){
-            removeEventListener('keydown',this.keyDown);
+        open() {
+            addEventListener('keydown', this.keyDown);
+        },
+        close() {
+            removeEventListener('keydown', this.keyDown);
         }
     },
     watch: {
@@ -100,8 +99,8 @@ export default {
     mounted() {
         window._bd_share_config = {
             common: {
-                bdText: "驼群服饰-" + this.detail.name,
-                bdDesc: '驼群服饰',
+                bdText: "货清清-" + this.detail.name,
+                bdDesc: '货清清',
                 bdUrl: window.location.href,
                 bdPic: this.detail.cover,
                 bdMiniList: ['tsina', 'qzone', 'weixin', 'tqq', 'copy', 'mshare'],
