@@ -6,8 +6,14 @@
             <div class="name" v-title :data-title="merchant.name+' - 货源列表'">{{merchant.name}}</div>
             <div class="introduce">{{merchant.remark}}</div>
         </div>
+        <div class="text-bottom">
+            <div v-if="merchant.phone" class="phone">{{merchant.phone}}</div>
+            <div v-if="merchant.address" class="address">{{merchant.address}}</div>
+        </div>
     </div>
-    <Waterfall :merchantBatchs="merchantBatchs" :showShop="false"></Waterfall>
+
+    <goods-list :goods="merchantBatchs.rows" :showShop="false"></goods-list>
+
     <div class="pagerBlock">
         <pager :current="query.page" :pageSize="query.rows" :total="merchantBatchs.total" name="merchant" ></pager>
     </div>

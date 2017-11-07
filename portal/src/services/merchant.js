@@ -3,7 +3,7 @@ import Fetch from './api'
 export default {
     //
     loadMerchantBatchs(shopId, query) {
-        return Fetch('POST', `/pub/view/shop/${shopId}/activity/get`, query).then((response) => {
+          return Fetch('POST', `/pub/huoqq/shop/${shopId}/goods/get`,query).then((response) => {
             return response
         })
     },

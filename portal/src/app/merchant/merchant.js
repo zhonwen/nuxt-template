@@ -3,8 +3,8 @@ require('./merchant.less')
 import { mapState } from 'vuex'
 import store from '../../store'
 import { actionTypes } from '../../store/merchant/merchant-actions'
-import Waterfall from '../../components/batch-waterfall/batch-waterfall'
 import Pager from '../../components/pager/pager'
+import GoodsList from '../../components/goods-list/goods-list'
 
 export default {
     template: require('./merchant.html'),
@@ -17,7 +17,7 @@ export default {
         }
     },
     components: {
-        Waterfall,
+        GoodsList,
         Pager
     },
     computed: {
