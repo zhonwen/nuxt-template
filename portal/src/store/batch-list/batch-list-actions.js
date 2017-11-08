@@ -7,7 +7,7 @@ export const actionTypes = {
 
 import { mutationTypes } from './batch-list-mutations'
 import models from '../../models'
-import batchService from '../../services/batch'
+import goodsService from '../../services/goods'
 import commonService from '../../services/common'
 
 export const loadTypes = ({ commit }) => {
@@ -23,13 +23,12 @@ export const loadProvinces = ({ commit }) => {
 }
 
 export const loadBatchs = ({ commit }, query) => {
-   
-    return batchService.loadBatchs(query).then(batches => {
+    return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_BATCHS, batches);
     });
 }
 
-export const initModule = ({ state, dispatch, commit ,rootState}) => {
+export const initModule = ({ state, dispatch, commit, rootState }) => {
 
     var query = {
         page: 1,
@@ -39,27 +38,27 @@ export const initModule = ({ state, dispatch, commit ,rootState}) => {
         type: ''
     }
 
-    if(rootState.route.query.page){
+    if (rootState.route.query.page) {
         query.page = rootState.route.query.page
-    }else{
+    } else {
         query.page = 1;
     }
 
-    if(rootState.route.query.type){
+    if (rootState.route.query.type) {
         query.type = rootState.route.query.type
-    }else{
+    } else {
         query.type = "";
     }
 
-    if(rootState.route.query.provinceCode){
+    if (rootState.route.query.provinceCode) {
         query.provinceCode = rootState.route.query.provinceCode
-        
-    }else{
+
+    } else {
         query.provinceCode = "";
     }
 
 
-  
+
     return Promise.all([
         dispatch(actionTypes.LOAD_TYPES),
         dispatch(actionTypes.LOAD_PROVINCES),

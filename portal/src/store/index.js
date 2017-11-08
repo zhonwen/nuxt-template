@@ -2,7 +2,6 @@ import Vue from 'vue'
 import Vuex from 'vuex'
 
 import batchList from './batch-list'
-import batch from './batch'
 import merchant from './merchant'
 
 import getters from './getters'
@@ -20,7 +19,6 @@ Vue.use(Vuex)
 export default new Vuex.Store({
     modules: {
         batchList,
-        batch,
         merchant
     },
     state,
