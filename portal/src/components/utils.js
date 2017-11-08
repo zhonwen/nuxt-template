@@ -1,28 +1,11 @@
 export default {
     install: function(Vue, options) {
-        // 1. 添加全局方法或属性
-        Vue.myGlobalMethod = function() {
-            // 逻辑...
-        }
-
         // 页面title设置,使用方式：<div v-title data-title="标题内容">……组件内的内容</div>
         Vue.directive('title', {
             inserted: function(el, binding) {
                 document.title = el.dataset.title
             }
         })
-
-        // 3. 注入组件
-        Vue.mixin({
-            created: function() {
-                // 逻辑...
-            }
-        })
-
-        // 4. 添加实例方法
-        Vue.prototype.$myMethod = function(methodOptions) {
-            // 逻辑...
-        }
 
         //过滤器
         Vue.filter('formatterDate', function(value, format) {
