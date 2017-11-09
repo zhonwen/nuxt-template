@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="right-view">
-                <h3 v-if="!init" :alt="previewGoods.content">{{previewGoods.content}}</h3>
+                <h3 v-if="!init" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></h3>
                 <div class="overview">
                     <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
                         <div>
