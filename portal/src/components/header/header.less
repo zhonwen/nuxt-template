@@ -1,43 +1,158 @@
 .header{
-  margin-top: 20px;
   width:100%;
-  height: 108px;
+  height: 50px;
   border-bottom: 1px solid #d8d9db;
   background: #fff;
-  padding:15px 0;
-  overflow: hidden;
-  .logo{
-    float: left;
-    width:180px;
-    height: 68px;
-    background: url("../../assets/images/logo.png") no-repeat center left;
-    background-size:contain;
-    display: block;
-  }
-  .center{
-    float: left;
-    font-size: 28px;
-    color:000;
-    text-align: left;
-    line-height: 68px;
-    span{
-      font-size: 14px;
-      color:#bebebe;
+  overflow: visible;
+  position: fixed;
+  top: 0;
+  z-index:999;
+  .container{
+    height: 50px;
+    overflow: visible;
+    .logo{
+      float: left;
+      width:105px;
+      height: 50px;
+      background: url("../../assets/images/logo.png") no-repeat center left;
+      background-size:contain;
+      display: block;
     }
-  }
-  .qrCode{
-    float: right;
-    width:100px;
-    height: 80px;
-    background: url("../../assets/images/header-qrcode.jpg") no-repeat center left;
-    background-size: contain;
-    border:1px solid #ddd;
-    span{
+    .center{
+      float: left;
+      font-size: 28px;
+      color:000;
+      text-align: left;
+      line-height: 50px;
+      margin-left: 25px;
+      height: 50px;
+      span{
+        font-size: 14px;
+        color:#bebebe;
+      }
+    }
+    .right{
+      color: #fff;
+      height: 50px;
       float: right;
-      width:20px;
-      font-size: 14px;
-      color:#ff3503;
-      margin-top: 10px;
+      position: relative;
+      .btn{
+        float: left;
+        height: 42px;
+        width: 128px;
+        background: #FF3A4B;
+        font-size: 16px;
+        line-height: 42px;
+        text-align: center;
+        margin-top: 3px;
+        margin-left: 12px;
+      }
+      .btn:hover{
+        background:#EB3A4A;
+      }
+      .subscribe:hover~.subscribeQrCode{
+        display: block;
+      }
+      .publish:hover~.publishQrCode{
+        display: block;
+      }
+      .con{
+        h3{
+          text-align: center;
+          color: #EA3B4C;
+          font-weight: 600;
+          font-size: 16px;
+          font-family: STHeiti;
+          margin-top: 26px;
+        }
+        p{
+          margin-top: 17px;
+          text-align: center;
+          color: #666;
+          font-size: 14px;
+        }
+        img{
+          margin-top: 10px;
+          width: 128px;
+          height: 128px;
+          margin:0 auto;
+          display: block;
+        }
+      }
+      .subscribeQrCode{
+        display: none;
+        position: absolute;
+        right: 140px;
+        top: 55px;
+        width: 386px;
+        height: 225px;
+        border: 1px solid #EE5361;
+        background: #fff;
+        z-index:999;
+        .qrCodeLeft{
+          width: 192px;
+          float: left;    
+          .con{
+            width: 180px;
+            margin-left:  12px;       
+          }
+        }
+        .qrCodeRight{
+          width: 192px;
+          float: left;    
+          .con{
+            width: 180px;
+            margin-right:  12px;
+          }
+        }
+         // 箭头
+        .arrows{
+          border: 7px solid transparent;
+          border-top: 10px solid transparent;
+          border-bottom: 10px solid #EE5361;
+          width: 0px;
+          position: absolute;
+          top: -20px;
+          left: 315px;
+          div{
+            border: 7px solid transparent;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid #fff;
+            position: absolute;
+            top: -8px;
+            left: -7px;
+          }
+        }
+      }
+      .publishQrCode{
+        display: none;
+        position: absolute;
+        right: 0px;
+        top: 55px;
+        width: 182px;
+        height: 225px;
+        border: 1px solid #EE5361;
+        background: #fff;
+        z-index:999;
+         // 箭头
+         .arrows{
+          border: 7px solid transparent;
+          border-top: 10px solid transparent;
+          border-bottom: 10px solid #EE5361;
+          width: 0px;
+          position: absolute;
+          top: -20px;
+          left: 110px;
+          div{
+            border: 7px solid transparent;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid #fff;
+            position: absolute;
+            top: -8px;
+            left: -7px;
+          }
+        }
+      }
     }
   }
 }

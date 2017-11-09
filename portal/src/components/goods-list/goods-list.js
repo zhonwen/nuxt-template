@@ -1,9 +1,10 @@
 require('./goods-list.less')
 import $ from 'jquery'
+
 import { mapState, mapActions } from 'vuex'
 import store from '../../store'
 import { router } from '../../index'
-
+import Util from '../utils'
 
 
 
@@ -17,6 +18,9 @@ export default {
             dialogVisible: false,
             init: true
         }
+    },
+    filters: {
+
     },
     methods: {
         pre(index) {

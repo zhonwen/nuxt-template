@@ -7,7 +7,7 @@
                 <span>{{item.publishAbsTime}}</span>
                 <span>{{item.publishTimeFull}}</span>
             </p>
-            <p class="des">{{item.content}}</p>
+            <p class="des" v-html="$options.filters.emoji(item.content)"></p>
             <div class="imageContainer">
                 <div v-if="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
                 <div v-if="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="right-view">
-                <h3 v-if="!init" :alt="previewGoods.content">{{previewGoods.content}}</h3>
+                <h3 v-if="!init" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></h3>
                 <div class="overview">
                     <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
                         <div>
