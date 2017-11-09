@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <goods-list style="margin-top:20px" :goods="batchs.rows" :showShop="true"></goods-list>
+    <goods-list style="margin-top:20px" :goods="batchs.rows" :showShop="true" :total="batchs.total"></goods-list>
 
     <div class="pagerBlock">
         <pager :current="query.page" :pageSize="query.rows" :total="batchs.total" name="batchList"></pager>

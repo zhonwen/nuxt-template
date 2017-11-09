@@ -38,6 +38,9 @@
                 </div>
             </div>
             <div class="right-view">
+                <router-link :to="{ name: 'merchant', params: {id : previewGoods.shopId}}" target="_blank">{{previewGoods.shopName}}</router-link>
+                <span>{{previewGoods.publishAbsTime}}</span>
+                <span>{{previewGoods.publishTimeFull}}</span>
                 <h3 v-if="!init" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></h3>
                 <div class="overview">
                     <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
@@ -46,7 +49,29 @@
                         </div>
                     </div>
                 </div>
+                <el-popover
+                    ref="popover1"
+                    placement="top-start"
+                    title="提示:"
+                    width="243"
+                    trigger="hover"
+                    content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
+                </el-popover>
+                <el-popover
+                    ref="popover2"
+                    placement="top-start"
+                    title="提示"
+                    width="243"
+                    trigger="hover"
+                    content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
+                </el-popover>
+                <div v-show="(itemIndex != 0) || page != 1" class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
+                <div v-show="(itemIndex == 0) && page == 1" id="prev" class="btn prev itemIndex">上一条</div>
+                <div v-show="(itemIndex != goods.length-1) || page != max" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>   
+                <div v-show="(itemIndex == goods.length-1) && page == max " id="next" class="btn next itemIndex">下一条</div>   
+                
             </div>
         </div>
     </el-dialog>
+
 </div>
