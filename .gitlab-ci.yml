@@ -9,6 +9,7 @@ variables:
   DOCKER_DRIVER: overlay
   TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
   RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  TENCENTYUN_RELEASE_IMAGE: $TENCENTYUN_REGISTRY_IMAGE:latest
 
 build:
   stage: build
@@ -35,6 +36,15 @@ release-image:
     - docker tag $TEST_IMAGE $RELEASE_IMAGE
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $RELEASE_IMAGE
+  only:
+    - master
+
+tencentyun_release-image:
+  stage: release
+  script:
+    - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
+    - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
+    - docker push $TENCENTYUN_RELEASE_IMAGE
   only:
     - master
 
