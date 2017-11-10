@@ -10,13 +10,19 @@ import Util from '../utils'
 
 export default {
     template: require('./goods-list.html'),
-    props: ['goods', 'showShop'],
+    props: ['goods', 'showShop','total'],
     data() {
         return {
             previewGoods: { imgs: [] },
             activeIndex: 0,
             dialogVisible: false,
-            init: true
+            init: true,
+            itemIndex:0,
+            index : 0,
+            page:1,
+            is:1,
+            changePage:false,
+            max : Math.ceil(this.total / 48)
         }
     },
     filters: {
@@ -42,13 +48,39 @@ export default {
             this.goods[index].showLeft = true;
             this.goods[index].showRight = false;
         },
+        preList(){
+            this.is = 0;
+            if(this.itemIndex == 0){
+                this.changePage = true;
+                this.itemIndex = 47;
+                this.setLink(0);
+                return; 
+            }
+            this.itemIndex--;
+            this.previewGoods = this.goods[this.itemIndex]
+            this.getActiveImage(0) 
+        },
+        nextList(){
+            this.is = 1;
+            if(this.itemIndex == this.goods.length - 1){
+                this.changePage = true;
+                this.itemIndex = 0;
+                this.setLink(1);
+                return;
+            }
+            this.itemIndex++;
+            this.previewGoods = this.goods[this.itemIndex]
+            this.getActiveImage(0)    
+        },
         preview(itemIndex, index) {
             //获取当前选中商品
             if (this.init) {
                 this.init = false
             }
-            this.previewGoods = this.goods[itemIndex]
-            this.getActiveImage(index)
+            this.index = index;
+            this.itemIndex = itemIndex;
+            this.previewGoods = this.goods[this.itemIndex]
+            this.getActiveImage(this.index)
             this.dialogVisible = true
         },
         preImg() {
@@ -67,6 +99,8 @@ export default {
                 index = this.previewGoods.imgs.length - 1;
             }
             this.previewGoods.imgs.forEach(function(img, i) {
+                // console.log("i"+i)
+                // console.log("img"+index)
                 if (i == index) {
                     img.active = true;
                 } else {
@@ -76,11 +110,26 @@ export default {
             this.activeIndex = index;
         },
         keyDown() {
+         
             if (event.keyCode == 37) {
-                this.preImg();
+                this.preImg();  
             }
             if (event.keyCode == 39) {
                 this.nextImg();
+            }
+            if (event.keyCode == 38) {
+                // 上一条
+                if((this.itemIndex == 0) && (this.page == 1)){
+                    return;
+                }
+                this.preList();
+            }
+            if (event.keyCode == 40) {
+                // 下一条
+                if((this.itemIndex == this.goods.length-1) && (this.page == this.max)){
+                    return;
+                }
+                this.nextList();
             }
         },
         open() {
@@ -88,7 +137,59 @@ export default {
         },
         close() {
             removeEventListener('keydown', this.keyDown);
+        },
+        setLink(is) {
+            let link = this.$route.fullPath;
+            var value  = this.$route.query.page ? this.$route.query.page : 1;
+            
+            if(is == 0){
+                value --;
+            }else if(is == 1 ){
+                value ++;
+            }
+
+            if (link.indexOf("?") > 0) {
+                if(link.indexOf("page=") > 0){
+                    link=link.replace(/(?![?&])(page)=\w+/gi,"page="+value);
+                }else{
+                    link += '&page=' + value;
+                }           
+            }else{
+                link += '?page=' + value;
+            }
+            this.$router.replace(link);
         }
+    },
+    watch: {
+        $route() {
+            this.page  = this.$route.query.page ? this.$route.query.page : 1;
+        },
+        goods: function (val) {
+            console.log("1111")
+            if(this.dialogVisible){
+                if(this.is == 0){
+                    if(this.changePage){
+                        this.changePage = false;
+                        // this.itemIndex = this.goods.length - 1;
+                        this.previewGoods = this.goods[this.itemIndex]
+                        // this.previewGoods = this.goods[47] 
+                        this.getActiveImage(0)
+                    }
+                }else if(this.is == 1){
+                    if(this.changePage){
+                        this.changePage = false;
+                        this.previewGoods = this.goods[0]
+                        this.getActiveImage(0)
+                    }
+                }
+            }
+        },
+        dialogVisible:function(){
+            this.changePage = false;
+        }
+    },
+    created:function(){
+        this.page  = this.$route.query.page ? this.$route.query.page : 1;
     },
     mounted: function() {
         for (var index in this.goods) {

@@ -1,6 +1,6 @@
 @import '../../styles/variables.less';
 .previewDialog{
-  width:980px;
+  width:1195px;
   height: 620px;
   background: #fff;
   overflow: hidden;
@@ -62,16 +62,35 @@
     }
   }
   .right-view{
-    width:140px;
+    width:355px;
+    height: 620px;
     overflow: hidden;
     position: absolute;
     top:60px;
     right: 10px;
+    position: absolute;
+    top: 0;
+    a{
+      display: block;
+      color:#299efb;
+      font-size: 18px;
+      margin-top: 20px;
+      width: 300px;
+      overflow: hidden;
+      text-overflow:ellipsis;
+      white-space: nowrap;
+    }
+    span{
+      margin-right: 10px;
+      color: #999;
+      line-height: 25px;
+    }
     >h3{
-      height: 130px;
+      margin-top: 10px;
+      height: 320px;
       font-size: 14px;
       color:#666;
-      line-height: 22px;
+      line-height: 20px;
       overflow: hidden;
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -79,8 +98,10 @@
       overflow: hidden;
     }
     .overview{
+      margin-top: 7px;
       width:100%;
       height: auto;
+      overflow: hidden;
       .item:hover , .item.active{
         div{
           border:1px solid @primary-color;
@@ -114,6 +135,37 @@
       }
 
       }
+    }
+    .btn{
+      width: 128px;
+      height: 42px;
+      background: #EB3A4A;
+      float: left;
+      color: #fff;
+      font-size: 16px;
+      line-height: 42px;
+      text-align: center;
+      cursor:pointer;
+      position: absolute;
+      bottom: 20px;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .prev{
+      left: 40px;
+    }
+    .next{
+      left: 188px;
+    }
+    #prev{
+      background:#DEDEDE; 
+    }
+    #next{
+      background:#DEDEDE; 
     }
   }
 }
@@ -230,5 +282,22 @@
   }
   li:last-child{
     border:none;
+  }
+}
+
+.el-icon-close{
+  z-index: 9999;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.el-popover{
+  font-size: 14px;
+  line-height: 22px;
+  color:#333333;
+  .el-popover__title{
+    color: #000;
+    font-weight: 600;
   }
 }
