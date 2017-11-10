@@ -22,13 +22,21 @@ export default {
             page:1,
             is:1,
             changePage:false,
-            max : Math.ceil(this.total / 48)
+            max : Math.ceil(this.total / 48),
+            stop:false
         }
     },
     filters: {
 
     },
     methods: {
+        loading(){
+            if(this.stop){
+                return;
+            }
+            var load = document.getElementById("loading");
+            load.style.display = "none"
+        },
         pre(index) {
             var img = document.getElementById('item' + index);
             img.style.marginLeft = "0px";
@@ -49,11 +57,18 @@ export default {
             this.goods[index].showRight = false;
         },
         preList(){
+            
+
+            var load = document.getElementById("loading");
+            load.style.display = "block"
+
             this.is = 0;
             if(this.itemIndex == 0){
                 this.changePage = true;
                 this.itemIndex = 47;
                 this.setLink(0);
+
+                this.stop = true;
                 return; 
             }
             this.itemIndex--;
@@ -61,11 +76,18 @@ export default {
             this.getActiveImage(0) 
         },
         nextList(){
+           
+
+            var load = document.getElementById("loading");
+            load.style.display = "block"
+
             this.is = 1;
             if(this.itemIndex == this.goods.length - 1){
                 this.changePage = true;
                 this.itemIndex = 0;
                 this.setLink(1);
+
+                this.stop = true;
                 return;
             }
             this.itemIndex++;
@@ -84,9 +106,21 @@ export default {
             this.dialogVisible = true
         },
         preImg() {
+            if(this.stop){
+                return;
+            }
+
+            var load = document.getElementById("loading");
+            load.style.display = "block"
             this.getActiveImage(this.activeIndex - 1)
         },
         nextImg() {
+            if(this.stop){
+                return;
+            }
+
+            var load = document.getElementById("loading");
+            load.style.display = "block"
             this.getActiveImage(this.activeIndex + 1)
         },
         imgEvent(index) {
@@ -119,6 +153,9 @@ export default {
             }
             if (event.keyCode == 38) {
                 // 上一条
+                if(this.stop){
+                    return;
+                }
                 if((this.itemIndex == 0) && (this.page == 1)){
                     return;
                 }
@@ -126,6 +163,9 @@ export default {
             }
             if (event.keyCode == 40) {
                 // 下一条
+                if(this.stop){
+                    return;
+                }
                 if((this.itemIndex == this.goods.length-1) && (this.page == this.max)){
                     return;
                 }
@@ -163,9 +203,17 @@ export default {
     watch: {
         $route() {
             this.page  = this.$route.query.page ? this.$route.query.page : 1;
+
+            var load = document.getElementById("loadingAll");
+            load.style.display = "block"
         },
         goods: function (val) {
-            console.log("1111")
+            // console.log("请求成功")
+            var load = document.getElementById("loadingAll");
+            load.style.display = "none"
+
+            this.stop = false;
+
             if(this.dialogVisible){
                 if(this.is == 0){
                     if(this.changePage){
