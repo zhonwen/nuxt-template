@@ -14,7 +14,7 @@
                 <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
                     <div class="item" v-for="(img,index) in item.imgs">
                         <div>
-                            <img :src="img.url+img.fileId" alt="" @click="preview(itemIndex,index)">
+                             <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" @click="preview(itemIndex,index)">
                         </div>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                 <div class="overview">
                     <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
                         <div>
-                            <img :src="item.url+item.fileId" alt="">
+                            <img :src="item.url+item.fileId  | imgQuality(166,166,100)" alt="">
                         </div>
                     </div>
                 </div>

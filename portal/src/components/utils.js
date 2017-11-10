@@ -70,5 +70,11 @@ export default {
                 return '<i class="qqface qqface_' + qqfaceMap[r] + '"></i>';
             })
         })
+
+        Vue.filter('imgQuality', function(value,width,height,q) {
+            return value + "?imageView2/0/w/" + width + "/h/" + height + "/q/" + q;
+        })
+
+
     }
 }

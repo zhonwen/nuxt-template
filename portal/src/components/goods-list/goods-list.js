@@ -56,14 +56,12 @@ export default {
                 this.setLink(0);
                 return; 
             }
-            console.log(this.goods.length)
             this.itemIndex--;
             this.previewGoods = this.goods[this.itemIndex]
             this.getActiveImage(0) 
         },
         nextList(){
             this.is = 1;
-            console.log(this.goods.length)
             if(this.itemIndex == this.goods.length - 1){
                 this.changePage = true;
                 this.itemIndex = 0;
@@ -79,7 +77,6 @@ export default {
             if (this.init) {
                 this.init = false
             }
-            console.log(index)
             this.index = index;
             this.itemIndex = itemIndex;
             this.previewGoods = this.goods[this.itemIndex]
@@ -105,7 +102,6 @@ export default {
                 // console.log("i"+i)
                 // console.log("img"+index)
                 if (i == index) {
-                    console.log("执行"+i)
                     img.active = true;
                 } else {
                     img.active = false;
@@ -114,8 +110,7 @@ export default {
             this.activeIndex = index;
         },
         keyDown() {
-            // 
-            // 
+         
             if (event.keyCode == 37) {
                 this.preImg();  
             }
@@ -123,9 +118,17 @@ export default {
                 this.nextImg();
             }
             if (event.keyCode == 38) {
+                // 上一条
+                if((this.itemIndex == 0) && (this.page == 1)){
+                    return;
+                }
                 this.preList();
             }
             if (event.keyCode == 40) {
+                // 下一条
+                if((this.itemIndex == this.goods.length-1) && (this.page == this.max)){
+                    return;
+                }
                 this.nextList();
             }
         },
@@ -162,16 +165,14 @@ export default {
             this.page  = this.$route.query.page ? this.$route.query.page : 1;
         },
         goods: function (val) {
-            console.log(this.total)
+            console.log("1111")
             if(this.dialogVisible){
                 if(this.is == 0){
                     if(this.changePage){
                         this.changePage = false;
                         // this.itemIndex = this.goods.length - 1;
                         this.previewGoods = this.goods[this.itemIndex]
-                        // this.previewGoods = this.goods[47]
-                        console.log(this.previewGoods)
-                        console.log(this.previewGoods)
+                        // this.previewGoods = this.goods[47] 
                         this.getActiveImage(0)
                     }
                 }else if(this.is == 1){
