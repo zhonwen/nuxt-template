@@ -110,12 +110,20 @@ export default {
                 return;
             }
 
+            if(this.previewGoods.imgs.length == 1){
+                return;
+            }
+
             var load = document.getElementById("loading");
             load.style.display = "block"
             this.getActiveImage(this.activeIndex - 1)
         },
         nextImg() {
             if(this.stop){
+                return;
+            }
+
+            if(this.previewGoods.imgs.length == 1){
                 return;
             }
 
@@ -207,7 +215,14 @@ export default {
           
         },
         goods: function (val) {
-           
+        
+            if(this.goods[0].showLeft == undefined){
+                for (var index in this.goods) {
+                    this.$set(this.goods[index], "showLeft", false);
+                    this.$set(this.goods[index], "showRight", true);
+                }
+            }
+
 
             this.stop = false;
 

@@ -9,8 +9,8 @@
             </p>
             <p class="des" v-html="$options.filters.emoji(item.content)"></p>
             <div class="imageContainer">
-                <div v-if="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
-                <div v-if="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
+                <div v-show="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
+                <div v-show="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
                 <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
                     <div class="item" v-for="(img,index) in item.imgs">
                         <div>
