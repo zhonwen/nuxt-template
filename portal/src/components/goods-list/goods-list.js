@@ -204,13 +204,10 @@ export default {
         $route() {
             this.page  = this.$route.query.page ? this.$route.query.page : 1;
 
-            var load = document.getElementById("loadingAll");
-            load.style.display = "block"
+          
         },
         goods: function (val) {
-            // console.log("请求成功")
-            var load = document.getElementById("loadingAll");
-            load.style.display = "none"
+           
 
             this.stop = false;
 
