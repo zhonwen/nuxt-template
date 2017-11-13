@@ -46,7 +46,10 @@ export default {
             this.transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left'
         }
     },
-    beforeMount() {},
+    beforeMount() {
+        var load = document.getElementById("load");
+        load.style.display = "none"
+    },
     mounted() {
         this.isMounted = true;
         // var Page = require('pace-progress')

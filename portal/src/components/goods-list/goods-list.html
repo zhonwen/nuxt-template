@@ -24,13 +24,16 @@
     </ul>
     <el-dialog title="" custom-class="previewDialog" :visible.sync="dialogVisible" @close="close" @open="open">
         <div>
+            <div id="loading" class="loading">
+                <img src="../../assets/images/loading.gif" alt="">
+            </div>
             <div class="left-view">
                 <div class="changeView" @click="preImg()" style="left:0;">
                     <i class="el-icon-arrow-left"></i>
                 </div>
                 <div class="imageView">
                     <div>
-                        <img v-if="!init" :src="previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId" alt="">
+                        <img v-if="!init" @load="loading()" :src="previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId" alt="">
                     </div>
                 </div>
                 <div class="changeView" @click="nextImg()" style="right:0;">
@@ -65,10 +68,10 @@
                     trigger="hover"
                     content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
                 </el-popover>
-                <div v-show="(itemIndex != 0) || page != 1" class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
-                <div v-show="(itemIndex == 0) && page == 1" id="prev" class="btn prev itemIndex">上一条</div>
-                <div v-show="(itemIndex != goods.length-1) || page != max" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>   
-                <div v-show="(itemIndex == goods.length-1) && page == max " id="next" class="btn next itemIndex">下一条</div>   
+                <div v-show="((itemIndex != 0) || page != 1) && (stop != true)"  class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
+                <div v-show="((itemIndex == 0) && page == 1) || (stop==true)" id="prev" class="btn prev itemIndex">上一条</div>
+                <div v-show="((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>   
+                <div v-show="((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>   
                 
             </div>
         </div>
