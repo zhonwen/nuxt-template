@@ -9,6 +9,12 @@
     margin: 20px 0;
     border-radius: 2px;
     padding: 0;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
     li{
       display: inline;
       a,span{
@@ -22,11 +28,14 @@
         border: 1px solid #e6e6e6;
         margin-left: .5em;
       }
-      a:focus,a:hover,span:focus,span:hover{
+      a:hover{
         z-index: 3;
         color:@primary-color;
         background-color: #cdcdcd;
-        border-color: #ddd
+        border-color: #ddd;
+      }
+      span:hover{
+        cursor:not-allowed;
       }
       .active{
         z-index: 2;
