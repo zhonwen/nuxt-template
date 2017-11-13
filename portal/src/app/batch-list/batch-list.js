@@ -28,13 +28,13 @@ export default {
     computed: {
         ...mapState({
             types: state => {
-                var newTypes = state.batchList.types;
-                var all = [{ code: '', name: '全部', active: true }]
+                let newTypes = state.batchList.types;
+                let all = [{ code: '', name: '全部', active: true }]
                 return all.concat(newTypes)
             },
             provinces: state => {
-                var newProvinces = state.batchList.provinces;
-                var all = [{ code: '', name: '全部', active: true }]
+                let newProvinces = state.batchList.provinces;
+                let all = [{ code: '', name: '全部', active: true }]
                 return all.concat(newProvinces)
             },
             batchs: state => {
