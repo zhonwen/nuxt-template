@@ -1,0 +1,10 @@
+version: "3"
+services:
+  web:
+    build:
+      context: ./portal
+      dockerfile: Dockerfile.dev
+    ports:
+      - 9090:9090
+    volumes:
+      - ./portal/src:/usr/src/app/src
