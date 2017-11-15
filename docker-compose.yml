@@ -7,4 +7,5 @@ services:
     ports:
       - 9090:9090
     volumes:
-      - ./portal/src:/usr/src/app/src
+      - ./portal:/usr/src/app
+      - /usr/src/app/node_modules
