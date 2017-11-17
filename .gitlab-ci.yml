@@ -39,15 +39,6 @@ release-image:
   only:
     - master
 
-tencentyun_release-image:
-  stage: release
-  script:
-    - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
-    - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
-    - docker push $TENCENTYUN_RELEASE_IMAGE
-  only:
-    - master
-
 deploy_staging:
   image: ubuntu:xenial
   stage: deploy
