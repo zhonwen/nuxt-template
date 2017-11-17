@@ -28,9 +28,6 @@ export default {
         PageHeader,
         PageFooter
     },
-    computed: mapState({
-
-    }),
     methods: {
         preFetch(store) {
             // this.$nextTick(function () {
@@ -39,13 +36,13 @@ export default {
             return store.dispatch(actionTypes.INIT_MODULE)
         }
     },
-    watch: {
-        '$route' (to, from) {
-            const toDepth = to.path.split('/').length
-            const fromDepth = from.path.split('/').length
-            this.transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left'
-        }
-    },
+    // watch: {
+    //     '$route' (to, from) {
+    //         const toDepth = to.path.split('/').length
+    //         const fromDepth = from.path.split('/').length
+    //         this.transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left'
+    //     }
+    // },
     beforeMount() {
         var load = document.getElementById("load");
         load.style.display = "none"

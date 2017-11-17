@@ -86,14 +86,14 @@ export default {
             }
         }
     },
-    watch: {
+    // watch: {
 
-        $route() {
+    //     $route() {
 
-            this.change();
-            store.dispatch(actionTypes.LOAD_BATCHS, this.query);
-        }
-    },
+    //         this.change();
+    //         store.dispatch(actionTypes.LOAD_BATCHS, this.query);
+    //     }
+    // },
     created() {
         this.change();
         // 判断收起栏

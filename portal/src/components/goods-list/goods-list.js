@@ -10,28 +10,28 @@ import Util from '../utils'
 
 export default {
     template: require('./goods-list.html'),
-    props: ['goods', 'showShop','total'],
+    props: ['goods', 'showShop', 'total'],
     data() {
         return {
             previewGoods: { imgs: [] },
             activeIndex: 0,
             dialogVisible: false,
             init: true,
-            itemIndex:0,
-            index : 0,
-            page:1,
-            is:1,
-            changePage:false,
-            max : Math.ceil(this.total / 48),
-            stop:false
+            itemIndex: 0,
+            index: 0,
+            page: 1,
+            is: 1,
+            changePage: false,
+            max: Math.ceil(this.total / 48),
+            stop: false
         }
     },
     filters: {
 
     },
     methods: {
-        loading(){
-            if(this.stop){
+        loading() {
+            if (this.stop) {
                 return;
             }
             var load = document.getElementById("loading");
@@ -56,33 +56,33 @@ export default {
             this.goods[index].showLeft = true;
             this.goods[index].showRight = false;
         },
-        preList(){
-            
+        preList() {
+
 
             var load = document.getElementById("loading");
             load.style.display = "block"
 
             this.is = 0;
-            if(this.itemIndex == 0){
+            if (this.itemIndex == 0) {
                 this.changePage = true;
                 this.itemIndex = 47;
                 this.setLink(0);
 
                 this.stop = true;
-                return; 
+                return;
             }
             this.itemIndex--;
             this.previewGoods = this.goods[this.itemIndex]
-            this.getActiveImage(0) 
+            this.getActiveImage(0)
         },
-        nextList(){
-           
+        nextList() {
+
 
             var load = document.getElementById("loading");
             load.style.display = "block"
 
             this.is = 1;
-            if(this.itemIndex == this.goods.length - 1){
+            if (this.itemIndex == this.goods.length - 1) {
                 this.changePage = true;
                 this.itemIndex = 0;
                 this.setLink(1);
@@ -92,7 +92,7 @@ export default {
             }
             this.itemIndex++;
             this.previewGoods = this.goods[this.itemIndex]
-            this.getActiveImage(0)    
+            this.getActiveImage(0)
         },
         preview(itemIndex, index) {
             //获取当前选中商品
@@ -106,11 +106,11 @@ export default {
             this.dialogVisible = true
         },
         preImg() {
-            if(this.stop){
+            if (this.stop) {
                 return;
             }
 
-            if(this.previewGoods.imgs.length == 1){
+            if (this.previewGoods.imgs.length == 1) {
                 return;
             }
 
@@ -119,11 +119,11 @@ export default {
             this.getActiveImage(this.activeIndex - 1)
         },
         nextImg() {
-            if(this.stop){
+            if (this.stop) {
                 return;
             }
 
-            if(this.previewGoods.imgs.length == 1){
+            if (this.previewGoods.imgs.length == 1) {
                 return;
             }
 
@@ -152,29 +152,29 @@ export default {
             this.activeIndex = index;
         },
         keyDown() {
-         
+
             if (event.keyCode == 37) {
-                this.preImg();  
+                this.preImg();
             }
             if (event.keyCode == 39) {
                 this.nextImg();
             }
             if (event.keyCode == 38) {
                 // 上一条
-                if(this.stop){
+                if (this.stop) {
                     return;
                 }
-                if((this.itemIndex == 0) && (this.page == 1)){
+                if ((this.itemIndex == 0) && (this.page == 1)) {
                     return;
                 }
                 this.preList();
             }
             if (event.keyCode == 40) {
                 // 下一条
-                if(this.stop){
+                if (this.stop) {
                     return;
                 }
-                if((this.itemIndex == this.goods.length-1) && (this.page == this.max)){
+                if ((this.itemIndex == this.goods.length - 1) && (this.page == this.max)) {
                     return;
                 }
                 this.nextList();
@@ -188,68 +188,68 @@ export default {
         },
         setLink(is) {
             let link = this.$route.fullPath;
-            var value  = this.$route.query.page ? this.$route.query.page : 1;
-            
-            if(is == 0){
-                value --;
-            }else if(is == 1 ){
-                value ++;
+            var value = this.$route.query.page ? this.$route.query.page : 1;
+
+            if (is == 0) {
+                value--;
+            } else if (is == 1) {
+                value++;
             }
 
             if (link.indexOf("?") > 0) {
-                if(link.indexOf("page=") > 0){
-                    link=link.replace(/(?![?&])(page)=\w+/gi,"page="+value);
-                }else{
+                if (link.indexOf("page=") > 0) {
+                    link = link.replace(/(?![?&])(page)=\w+/gi, "page=" + value);
+                } else {
                     link += '&page=' + value;
-                }           
-            }else{
+                }
+            } else {
                 link += '?page=' + value;
             }
             this.$router.replace(link);
         }
     },
-    watch: {
-        $route() {
-            this.page  = this.$route.query.page ? this.$route.query.page : 1;
-
-          
-        },
-        goods: function (val) {
-        
-            if(this.goods[0].showLeft == undefined){
-                for (var index in this.goods) {
-                    this.$set(this.goods[index], "showLeft", false);
-                    this.$set(this.goods[index], "showRight", true);
-                }
-            }
+    // watch: {
+    //     $route() {
+    //         this.page  = this.$route.query.page ? this.$route.query.page : 1;
 
 
-            this.stop = false;
+    //     },
+    //     goods: function (val) {
 
-            if(this.dialogVisible){
-                if(this.is == 0){
-                    if(this.changePage){
-                        this.changePage = false;
-                        // this.itemIndex = this.goods.length - 1;
-                        this.previewGoods = this.goods[this.itemIndex]
-                        // this.previewGoods = this.goods[47] 
-                        this.getActiveImage(0)
-                    }
-                }else if(this.is == 1){
-                    if(this.changePage){
-                        this.changePage = false;
-                        this.previewGoods = this.goods[0]
-                        this.getActiveImage(0)
-                    }
-                }
-            }
-        },
-        dialogVisible:function(){
-            this.changePage = false;
-        }
-    },
-    created:function(){
-        this.page  = this.$route.query.page ? this.$route.query.page : 1;
+    //         if(this.goods[0].showLeft == undefined){
+    //             for (var index in this.goods) {
+    //                 this.$set(this.goods[index], "showLeft", false);
+    //                 this.$set(this.goods[index], "showRight", true);
+    //             }
+    //         }
+
+
+    //         this.stop = false;
+
+    //         if(this.dialogVisible){
+    //             if(this.is == 0){
+    //                 if(this.changePage){
+    //                     this.changePage = false;
+    //                     // this.itemIndex = this.goods.length - 1;
+    //                     this.previewGoods = this.goods[this.itemIndex]
+    //                     // this.previewGoods = this.goods[47]
+    //                     this.getActiveImage(0)
+    //                 }
+    //             }else if(this.is == 1){
+    //                 if(this.changePage){
+    //                     this.changePage = false;
+    //                     this.previewGoods = this.goods[0]
+    //                     this.getActiveImage(0)
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     dialogVisible:function(){
+    //         this.changePage = false;
+    //     }
+    // },
+    created: function() {
+        this.page = this.$route.query.page ? this.$route.query.page : 1;
     },
     mounted: function() {
         for (var index in this.goods) {
