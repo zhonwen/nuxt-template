@@ -36,7 +36,8 @@ release-image:
     - docker tag $TEST_IMAGE $RELEASE_IMAGE
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $RELEASE_IMAGE
-
+  only:
+    - develop
 
 deploy_staging:
   image: ubuntu:xenial
@@ -73,4 +74,5 @@ deploy_production:
     name: production
     url: https://moments.test.tianxiapai.com
   when: manual
-
+only:
+    - develop
