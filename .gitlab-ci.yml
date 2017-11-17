@@ -9,6 +9,7 @@ variables:
   DOCKER_DRIVER: overlay
   TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
   RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  TENCENTYUN_RELEASE_IMAGE: $TENCENTYUN_REGISTRY_IMAGE:latest
 
 build:
   stage: build
@@ -27,7 +28,7 @@ deploy_review:
   only:
     - branches
   except:
-    - master
+    - develop
 
 release-image:
   stage: release
@@ -36,7 +37,16 @@ release-image:
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $RELEASE_IMAGE
   only:
-    - master
+    - develop
+
+# tencentyun_release-image:
+#   stage: release
+#   script:
+#     - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
+#     - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
+#     - docker push $TENCENTYUN_RELEASE_IMAGE
+#   only:
+#     - master
 
 deploy_staging:
   image: ubuntu:xenial
@@ -63,7 +73,7 @@ deploy_staging:
     name: staging
     url: https://moments.test.tianxiapai.com
   only:
-    - master
+    - develop
 
 deploy_production:
   stage: deploy
@@ -75,4 +85,4 @@ deploy_production:
     url: https://moments.test.tianxiapai.com
   when: manual
   only:
-    - master
+    - develop
