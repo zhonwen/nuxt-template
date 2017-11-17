@@ -37,7 +37,16 @@ release-image:
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $RELEASE_IMAGE
   only:
-    - develop
+    - master
+
+tencentyun_release-image:
+  stage: release
+  script:
+    - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
+    - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
+    - docker push $TENCENTYUN_RELEASE_IMAGE
+  only:
+    - master
 
 deploy_staging:
   image: ubuntu:xenial
@@ -63,7 +72,8 @@ deploy_staging:
   environment:
     name: staging
     url: https://moments.test.tianxiapai.com
-
+  only:
+    - master
 
 deploy_production:
   stage: deploy
@@ -74,5 +84,5 @@ deploy_production:
     name: production
     url: https://moments.test.tianxiapai.com
   when: manual
-only:
-    - develop
+  only:
+    - master
