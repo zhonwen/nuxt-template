@@ -30,7 +30,7 @@ export default context => {
             return app
         })
     }).catch((e) => {
-        logger.error('preFetch error', e, e.stack)
+        // logger.error('preFetch error', e, e.stack)
         context.initialState = store.state
         return app
     })

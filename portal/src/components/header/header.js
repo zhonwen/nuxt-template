@@ -20,11 +20,11 @@ export default {
     methods: {
 
     },
-    // watch: {
-    //     $route() {
-    //         store.dispatch(actionTypes.LOAD_TOTALGOODS)
-    //     }
-    // },
+    watch: {
+        $route() {
+            store.dispatch(actionTypes.LOAD_TOTALGOODS)
+        }
+    },
     beforeRouteEnter(to, from, next) {
         next(vm => {
             // 如果页面为 Server-Side-Render 请求的结果

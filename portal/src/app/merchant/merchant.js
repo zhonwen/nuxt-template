@@ -28,20 +28,20 @@ export default {
             merchantBatchs: state => state.merchant.batchs
         })
     },
-    // watch: {
-    //     $route() {
-    //         this.query.page = this.$route.query.page ? this.$route.query.page : 1,
-    //         store.dispatch(actionTypes.INIT_MODULE)
-    //     }
+    watch: {
+        $route() {
+            this.query.page = this.$route.query.page ? this.$route.query.page : 1,
+            store.dispatch(actionTypes.INIT_MODULE)
+        }
 
-    // },
+    },
     methods: {
         handleCurrentChange(val) {
             this.query.page = val
             store.dispatch(actionTypes.LOAD_MERCHANT_BATCHS, this.query);
         }
     },
-    created() {
+    created(){
         this.query.page = this.$route.query.page ? this.$route.query.page : 1;
     },
     beforeRouteEnter(to, from, next) {
