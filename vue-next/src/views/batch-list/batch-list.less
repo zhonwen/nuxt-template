@@ -1,0 +1,137 @@
+@import '../../styles/variables.less';
+
+.filter{
+  width:100%;
+  height: auto;
+  background: #fff;
+  border:1px solid #ddd;
+  overflow: hidden;
+  .name{
+    width:72px;
+    height: 100%;
+    float: left;
+    padding-left:15px;
+    line-height: 42px;
+  }
+  .values{
+    width:1120px;
+    float:right;
+    position: relative;
+    .showMore{
+      text-decoration: underline;
+      color:@primary-color;
+      font-size: inherit;
+      line-height: 42px;
+      float: right;
+      margin-right: 40px;
+      cursor: pointer;
+    }
+    .link{
+      text-decoration: none;
+      float: left;
+      padding:0 16px;
+      line-height: 42px;
+      font-size: inherit;
+      color:#000;
+    }
+    .link:hover{
+      color:#ff3503;
+      cursor: pointer;
+    }
+
+  }
+
+}
+
+.batch-wterfall{
+  width:100%;
+  height:auto;
+  .batch-item{
+    float: left;
+    width:288px;
+    height: auto;
+    overflow: hidden;
+    margin-right: 16px;
+    background: #fff;
+    padding:16px;
+    margin-bottom: 16px;
+    text-decoration: none;
+    .batch-merchat{
+      width:100%;
+      height: 48px;
+      overflow: hidden;
+      color:#000;
+      .image{
+        float: left;
+        width:40px;
+        height: 40px;
+        padding:2px;
+        background: #f5f4f1;
+        img{
+          width:100%;
+          height: 100%;
+         }
+      }
+      p{
+        line-height: 40px;
+        font-size: 14px;
+        color:#000;
+        text-align: left;
+        margin-left: 10px;
+        float: left;
+      }
+    }
+    .batch-image{
+      width:100%;
+      height: auto;
+      overflow: hidden;
+      position: relative;
+      min-height: 20px;
+      img{
+        width:100%;
+        height: auto;
+        margin:10px 0;
+        padding:0;
+      }
+      .total{
+        position: absolute;
+        bottom: 13px;
+        right: 0;
+        color:#fff;
+        text-align: center;
+        padding:8px 16px;
+        background: #333;
+        opacity: 0.7;
+      }
+    }
+    .title{
+      width:100%;
+      height: 38px;
+      line-height: 38px;
+      color:#000;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 16px;
+      text-align: right;
+      .price{
+        float:left;
+        color:#999;
+        .hotter{
+          color:#ec1a1c;
+        }
+        text-align: left;
+      }
+    }
+
+    .des{
+      width:100%;
+      height: auto;
+      font-size: 16px;
+      line-height: 24px;
+      margin:10px;
+      word-break: break-all;
+    }
+  }
+  .batch-item.noright{
+    margin-right: 0;
+  }
+}
