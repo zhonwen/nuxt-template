@@ -9,8 +9,6 @@ export var Headers = {
     'Content-Type': 'application/json'
 }
 
-var logger = require('../logger')('API')
-
 function _invokeRequest(method, api, params, start) {
 
     var originApi = api

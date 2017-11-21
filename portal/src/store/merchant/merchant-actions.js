@@ -6,7 +6,6 @@ export const actionTypes = {
 
 
 import { mutationTypes } from './merchant-mutations'
-import models from '../../models'
 import merchantService from '../../services/merchant'
 
 export const loadMerchant = ({ commit, rootState }, MerchantId) => {

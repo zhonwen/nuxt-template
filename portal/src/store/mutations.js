@@ -1,24 +1,9 @@
 export const mutationTypes = {
-    SET_TOTAL: 'SET_TOTAL'
-}
-
-import { router } from '../index'
-
-function resolveSectionMap(sections, sectionMap) {
-    for (var section of sections) {
-        sectionMap[section.url_path_name] = section
-        resolveSectionMap(section.children, sectionMap)
-    }
-}
-
-export const mutations = {
-    ['router/ROUTE_CHANGED'](state, to) {
-        // console.log(state.router)
-    }
+  SET_TOTAL: 'SET_TOTAL'
 }
 
 export default {
-    [mutationTypes.SET_TOTAL](state, total) {
-        state.totalGoods = total
-    }
+  [mutationTypes.SET_TOTAL](state, total) {
+      state.totalGoods = total
+  }
 }

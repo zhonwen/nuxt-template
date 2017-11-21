@@ -1,5 +1,5 @@
 <div>
-    <ul class="goods-list">
+    <ul v-if="goods.length" class="goods-list">
         <li v-for="(item,itemIndex) in goods">
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
@@ -14,7 +14,7 @@
                 <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
                     <div class="item" v-for="(img,index) in item.imgs">
                         <div>
-                             <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" @click="preview(itemIndex,index)">
+                            <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" @click="preview(itemIndex,index)">
                         </div>
                     </div>
                 </div>
@@ -22,6 +22,7 @@
 
         </li>
     </ul>
+    <div v-else class="nodata"></div>
     <el-dialog title="" custom-class="previewDialog" :visible.sync="dialogVisible" @close="close" @open="open">
         <div>
             <div id="loading" class="loading">
@@ -52,27 +53,15 @@
                         </div>
                     </div>
                 </div>
-                <el-popover
-                    ref="popover1"
-                    placement="top-start"
-                    title="提示:"
-                    width="243"
-                    trigger="hover"
-                    content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
+                <el-popover ref="popover1" placement="top-start" title="提示:" width="243" trigger="hover" content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
                 </el-popover>
-                <el-popover
-                    ref="popover2"
-                    placement="top-start"
-                    title="提示"
-                    width="243"
-                    trigger="hover"
-                    content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
+                <el-popover ref="popover2" placement="top-start" title="提示" width="243" trigger="hover" content="点击下一条或按键盘 ↓ 可快速查看下一条信息。">
                 </el-popover>
-                <div v-show="((itemIndex != 0) || page != 1) && (stop != true)"  class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
+                <div v-show="((itemIndex != 0) || page != 1) && (stop != true)" class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
                 <div v-show="((itemIndex == 0) && page == 1) || (stop==true)" id="prev" class="btn prev itemIndex">上一条</div>
-                <div v-show="((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>   
-                <div v-show="((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>   
-                
+                <div v-show="((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>
+                <div v-show="((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>
+
             </div>
         </div>
     </el-dialog>

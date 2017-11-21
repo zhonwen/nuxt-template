@@ -1,5 +1,3 @@
-import emoji0 from '../assets/images/qqface/0.png'
-import emoji2 from '../assets/images/qqface/2.png'
 export default {
     install: function(Vue, options) {
         // 页面title设置,使用方式：<div v-title data-title="标题内容">……组件内的内容</div>
@@ -71,7 +69,7 @@ export default {
             })
         })
 
-        Vue.filter('imgQuality', function(value,width,height,q) {
+        Vue.filter('imgQuality', function(value, width, height, q) {
             return value + "?imageView2/0/w/" + width + "/h/" + height + "/q/" + q;
         })
 

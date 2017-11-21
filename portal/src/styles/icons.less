@@ -1,15 +1,5 @@
 @version: '1.0.0';
 
-@font-face {
-  font-family: "zc-icon";
-  src: url('../assets/fonts/zc-icon.eot?v=@{version}');
-  src: url('../assets/fonts/zc-icon.eot?#iefix&v=@{version}') format('eot'),
-  url('../assets/fonts/zc-icon.woff2?v=@{version}') format('woff2'),
-  url('../assets/fonts/zc-icon.woff?v=@{version}') format('woff'),
-  url('../assets/fonts/zc-icon.ttf?v=@{version}') format('truetype'),
-  url('../assets/fonts/zc-icon.svg?#zc-icon&v=@{version}') format('svg');
-}
-
 .icon-base-pseudo {
   font-family: "zc-icon";
   -webkit-font-smoothing: antialiased;
@@ -27,7 +17,7 @@
   @footer-user-active: "\E002";
   @footer-user: "\E003";
   @login-user: "\E004";
-  
+
   content: @@filename;
 }
 
@@ -53,4 +43,3 @@
 .icon.icon-login-user {
   .icon(login-user);
 }
-
