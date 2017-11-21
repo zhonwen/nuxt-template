@@ -65,7 +65,10 @@ module.exports = {
         new webpack.optimize.UglifyJsPlugin({
             compress: { warnings: false }
         }),
-        new webpack.optimize.ModuleConcatenationPlugin()
+        new webpack.optimize.ModuleConcatenationPlugin(),
+        new ExtractTextPlugin({
+            filename: 'common.css'
+        })
     ] : [
         new ExtractTextPlugin({
             filename: 'common.css'
