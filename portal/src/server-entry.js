@@ -1,37 +1,62 @@
-import loglevel from 'loglevel'
-loglevel.setLevel('trace')
+import { createApp } from './app'
 
-import moment from 'moment'
-import { app, router, store } from './index'
-import { Headers } from './services/api'
+const isDev = process.env.NODE_ENV !== 'production'
 
 export default context => {
-    var logger = context.logger
+  return new Promise((resolve, reject) => {
+    const s = isDev && Date.now()
+    const { app, router, store } = createApp()
 
-    Headers.cookie = context.cookie
-    store.state.cookie = context.cookie
-    Headers['X-Page-Id'] = context.reqId
-    store.state.reqId = context.reqId
+    const { url } = context
+    const { fullPath } = router.resolve(url).route
 
-    const start = new Date()
-    router.push(context.url)
-    logger.info(`url ${context.url}`)
+    if (fullPath !== url) {
+      return reject({ url: fullPath })
+    }
 
-    return app.preFetch(store).then(() => {
-        return Promise.all(router.getMatchedComponents().map(component => {
-            console.log(component.name)
-            if (component.preFetch) {
-                return component.preFetch(store)
-            }
-        })).then(() => {
-            const end = new Date()
-            logger.info(`data pre-fetch: ${end - start}ms`)
-            context.initialState = store.state
-            return app
-        })
-    }).catch((e) => {
-        // logger.error('preFetch error', e, e.stack)
-        context.initialState = store.state
-        return app
-    })
+    router.push(url)
+
+    router.onReady(() => {
+      const matchedComponents = router.getMatchedComponents()
+      if (!matchedComponents.length) {
+        return reject({ code: 404 })
+      }
+
+
+    //   return app.preFetch({
+    //     store,
+    //     route: router.currentRoute
+    //   }).then(() => {
+    //     return Promise.all(matchedComponents.map(component => {
+    //         console.log(component.name)
+    //         if (component.preFetch) {
+    //             return component.preFetch(store)
+    //         }
+    //     })).then(() => {
+    //         const end = new Date()
+    //         console.log(`data pre-fetch: ${end - start}ms`)
+    //         context.initialState = store.state
+    //         return app
+    //     })
+    // }).catch((e) => {
+    //     context.initialState = store.state
+    //     return app
+    // })
+
+      app.preFetch({
+        store,
+        route: router.currentRoute
+      }).then(() => {
+        return Promise.all(matchedComponents.map(({ preFetch }) => preFetch && preFetch({
+          store,
+          route: router.currentRoute
+        }))).then(() => {
+          isDev && console.log(`data pre-fetch: ${Date.now() - s}ms`)
+          context.state = store.state
+          resolve(app)
+        }).catch(reject)
+      })
+
+    }, reject)
+  })
 }

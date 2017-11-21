@@ -1,10 +1,3 @@
-<template>
-  <div id="app">
-    <transition name="fade" mode="out-in">
-      <router-view class="view"></router-view>
-    </transition>
-  </div>
-</template>
+<template src="./app.html"></template>
+<style src="./app.less" lang="less"></style>
 
-<style lang="less">
-</style>

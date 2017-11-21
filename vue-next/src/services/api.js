@@ -34,7 +34,7 @@ function _invokeRequest(method, api, params, start) {
 
     // Headers['Authorization'] = `Bearer temp`
     // var baseURL = 'http://cowshed-portal.opdev.qiniu.io'
-    var baseURL = 'http://localhost:9091'
+    var baseURL = 'http://localhost:9090'
     if (process && process.env && process.env.API) {
         baseURL = process.env.API
     }

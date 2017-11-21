@@ -6,7 +6,6 @@ export const actionTypes = {
 }
 
 import { mutationTypes } from './batch-list-mutations'
-import models from '../../models'
 import goodsService from '../../services/goods'
 import commonService from '../../services/common'
 

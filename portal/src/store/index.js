@@ -1,28 +1,25 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+import actions from './actions'
+import mutations from './mutations'
+import getters from './getters'
 
 import batchList from './batch-list'
 import merchant from './merchant'
 
-import getters from './getters'
-import actions from './actions'
-import mutations from './mutations'
-
-import models from '../models'
-
-const state = {
-    totalGoods: 0
-}
-
 Vue.use(Vuex)
 
-export default new Vuex.Store({
-    modules: {
-        batchList,
-        merchant
-    },
-    state,
-    actions,
-    getters,
-    mutations
-})
+export function createStore() {
+    return new Vuex.Store({
+        modules: {
+            batchList,
+            merchant
+        },
+        state: {
+            totalGoods: 0
+        },
+        actions,
+        mutations,
+        getters
+    })
+}

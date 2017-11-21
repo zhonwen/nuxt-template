@@ -1,7 +1,5 @@
-require('./pager.less')
-
 export default {
-    template: require('./pager.html'),
+    name: 'Pager',
     props: ["pageSize", "current", "total"],
     data() {
         return {
@@ -84,13 +82,13 @@ export default {
     methods: {
         getLink(value) {
             let link = this.$route.fullPath;
-            
+
             if (link.indexOf("?") > 0) {
                 if(link.indexOf("page=") > 0){
                     link=link.replace(/(?![?&])(page)=\w+/gi,"page="+value);
                 }else{
                     link += '&page=' + value;
-                }           
+                }
             }else{
                 link += '?page=' + value;
             }

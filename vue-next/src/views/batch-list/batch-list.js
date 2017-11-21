@@ -1,5 +1,5 @@
 import { actionTypes } from '../../store/batch-list/batch-list-actions'
-import {GoodsList, Pager} from '../../components'
+import { GoodsList, Pager } from '../../components'
 
 export default {
     name: 'BatchList',
@@ -104,7 +104,7 @@ export default {
             }
         })
     },
-    preFetch({store, route}) {
+    preFetch({ store, route }) {
         return store.dispatch(actionTypes.INIT_MODULE)
     }
 }

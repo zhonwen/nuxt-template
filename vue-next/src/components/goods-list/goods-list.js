@@ -1,24 +1,24 @@
 export default {
     name: 'GoodsList',
-    props: ['goods', 'showShop','total'],
+    props: ['goods', 'showShop', 'total'],
     data() {
         return {
             previewGoods: { imgs: [] },
             activeIndex: 0,
             dialogVisible: false,
             init: true,
-            itemIndex:0,
-            index : 0,
-            page:1,
-            is:1,
-            changePage:false,
-            max : Math.ceil(this.total / 48),
-            stop:false
+            itemIndex: 0,
+            index: 0,
+            page: 1,
+            is: 1,
+            changePage: false,
+            max: Math.ceil(this.total / 48),
+            stop: false
         }
     },
     methods: {
-        loading(){
-            if(this.stop){
+        loading() {
+            if (this.stop) {
                 return;
             }
             var load = document.getElementById("loading");
@@ -43,14 +43,14 @@ export default {
             this.goods[index].showLeft = true;
             this.goods[index].showRight = false;
         },
-        preList(){
+        preList() {
 
 
             var load = document.getElementById("loading");
             load.style.display = "block"
 
             this.is = 0;
-            if(this.itemIndex == 0){
+            if (this.itemIndex == 0) {
                 this.changePage = true;
                 this.itemIndex = 47;
                 this.setLink(0);
@@ -62,14 +62,14 @@ export default {
             this.previewGoods = this.goods[this.itemIndex]
             this.getActiveImage(0)
         },
-        nextList(){
+        nextList() {
 
 
             var load = document.getElementById("loading");
             load.style.display = "block"
 
             this.is = 1;
-            if(this.itemIndex == this.goods.length - 1){
+            if (this.itemIndex == this.goods.length - 1) {
                 this.changePage = true;
                 this.itemIndex = 0;
                 this.setLink(1);
@@ -93,11 +93,11 @@ export default {
             this.dialogVisible = true
         },
         preImg() {
-            if(this.stop){
+            if (this.stop) {
                 return;
             }
 
-            if(this.previewGoods.imgs.length == 1){
+            if (this.previewGoods.imgs.length == 1) {
                 return;
             }
 
@@ -106,11 +106,11 @@ export default {
             this.getActiveImage(this.activeIndex - 1)
         },
         nextImg() {
-            if(this.stop){
+            if (this.stop) {
                 return;
             }
 
-            if(this.previewGoods.imgs.length == 1){
+            if (this.previewGoods.imgs.length == 1) {
                 return;
             }
 
@@ -148,20 +148,20 @@ export default {
             }
             if (event.keyCode == 38) {
                 // 上一条
-                if(this.stop){
+                if (this.stop) {
                     return;
                 }
-                if((this.itemIndex == 0) && (this.page == 1)){
+                if ((this.itemIndex == 0) && (this.page == 1)) {
                     return;
                 }
                 this.preList();
             }
             if (event.keyCode == 40) {
                 // 下一条
-                if(this.stop){
+                if (this.stop) {
                     return;
                 }
-                if((this.itemIndex == this.goods.length-1) && (this.page == this.max)){
+                if ((this.itemIndex == this.goods.length - 1) && (this.page == this.max)) {
                     return;
                 }
                 this.nextList();
@@ -175,21 +175,21 @@ export default {
         },
         setLink(is) {
             let link = this.$route.fullPath;
-            var value  = this.$route.query.page ? this.$route.query.page : 1;
+            var value = this.$route.query.page ? this.$route.query.page : 1;
 
-            if(is == 0){
-                value --;
-            }else if(is == 1 ){
-                value ++;
+            if (is == 0) {
+                value--;
+            } else if (is == 1) {
+                value++;
             }
 
             if (link.indexOf("?") > 0) {
-                if(link.indexOf("page=") > 0){
-                    link=link.replace(/(?![?&])(page)=\w+/gi,"page="+value);
-                }else{
+                if (link.indexOf("page=") > 0) {
+                    link = link.replace(/(?![?&])(page)=\w+/gi, "page=" + value);
+                } else {
                     link += '&page=' + value;
                 }
-            }else{
+            } else {
                 link += '?page=' + value;
             }
             this.$router.replace(link);
@@ -197,13 +197,13 @@ export default {
     },
     watch: {
         $route() {
-            this.page  = this.$route.query.page ? this.$route.query.page : 1;
+            this.page = this.$route.query.page ? this.$route.query.page : 1;
 
 
         },
-        goods: function (val) {
+        goods: function(val) {
 
-            if(this.goods[0].showLeft == undefined){
+            if (this.goods[0].showLeft == undefined) {
                 for (var index in this.goods) {
                     this.$set(this.goods[index], "showLeft", false);
                     this.$set(this.goods[index], "showRight", true);
@@ -213,17 +213,17 @@ export default {
 
             this.stop = false;
 
-            if(this.dialogVisible){
-                if(this.is == 0){
-                    if(this.changePage){
+            if (this.dialogVisible) {
+                if (this.is == 0) {
+                    if (this.changePage) {
                         this.changePage = false;
                         // this.itemIndex = this.goods.length - 1;
                         this.previewGoods = this.goods[this.itemIndex]
-                        // this.previewGoods = this.goods[47]
+                            // this.previewGoods = this.goods[47]
                         this.getActiveImage(0)
                     }
-                }else if(this.is == 1){
-                    if(this.changePage){
+                } else if (this.is == 1) {
+                    if (this.changePage) {
                         this.changePage = false;
                         this.previewGoods = this.goods[0]
                         this.getActiveImage(0)
@@ -231,12 +231,12 @@ export default {
                 }
             }
         },
-        dialogVisible:function(){
+        dialogVisible: function() {
             this.changePage = false;
         }
     },
-    created:function(){
-        this.page  = this.$route.query.page ? this.$route.query.page : 1;
+    created: function() {
+        this.page = this.$route.query.page ? this.$route.query.page : 1;
     },
     mounted: function() {
         for (var index in this.goods) {

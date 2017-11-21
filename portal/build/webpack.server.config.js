@@ -1,34 +1,28 @@
 const webpack = require('webpack')
+const merge = require('webpack-merge')
 const base = require('./webpack.base.config')
+const nodeExternals = require('webpack-node-externals')
+const VueSSRServerPlugin = require('vue-server-renderer/server-plugin')
 
-var StatsPlugin = require('stats-webpack-plugin')
-
-var config = require('../config')
-var merge = require('webpack-merge')
-var utils = require('./utils')
-
-const serverWebpackConfig = Object.assign({}, base, {
+module.exports = merge(base, {
   target: 'node',
-  devtool: false,
+  devtool: '#source-map',
   entry: './src/server-entry.js',
-  output: Object.assign({}, base.output, {
+  output: {
     filename: 'server-bundle.js',
     libraryTarget: 'commonjs2'
+  },
+  // https://webpack.js.org/configuration/externals/#externals
+  // https://github.com/liady/webpack-node-externals
+  externals: nodeExternals({
+    // do not externalize CSS files in case we need to import it from a dep
+    whitelist: /\.css$/
   }),
-  externals: Object.keys(require('../package.json').dependencies),
   plugins: [
     new webpack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
       'process.env.VUE_ENV': '"server"'
     }),
-    new StatsPlugin('server.stats.json', {
-      chunkModules: true,
-    })
+    new VueSSRServerPlugin()
   ]
-})
-
-module.exports = merge(serverWebpackConfig, {
-  module: {
-    loaders: utils.styleLoaders({ sourceMap: config.dev.cssSourceMap, baseStyleLoader: 'fake-style-loader' })
-  }
 })

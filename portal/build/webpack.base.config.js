@@ -1,26 +1,30 @@
 const path = require('path')
 const webpack = require('webpack')
 const vueConfig = require('./vue-loader.config')
+const ExtractTextPlugin = require('extract-text-webpack-plugin')
+const FriendlyErrorsPlugin = require('friendly-errors-webpack-plugin')
 
-// var utils = require('./utils')
-// var config = require('../config')
-// var merge = require('webpack-merge')
+const isProd = process.env.NODE_ENV === 'production'
 
 module.exports = {
-    devtool: '#source-map',
-    entry: {
-        app: './src/client-entry.js',
-        vendor: ['babel-polyfill', 'vue', 'vue-router', 'vuex', 'firebase', 'lru-cache', 'es6-promise']
-    },
+    devtool: isProd ?
+        false : '#cheap-module-source-map',
     output: {
         path: path.resolve(__dirname, '../dist'),
         publicPath: '/dist/',
-        filename: 'client-bundle.js'
+        filename: '[name].js'
+    },
+    resolve: {
+        alias: {
+            'public': path.resolve(__dirname, '../public')
+        }
     },
     module: {
-        loaders: [{
+        noParse: /es6-promise\.js$/, // avoid webpack shimming process
+        rules: [{
                 test: /\.vue$/,
-                loader: 'vue-loader'
+                loader: 'vue-loader',
+                options: vueConfig
             },
             {
                 test: /\.js$/,
@@ -28,20 +32,11 @@ module.exports = {
                 exclude: /node_modules/
             },
             {
-                test: /\.json$/,
-                loader: 'json-loader'
-            },
-            {
-                test: /\.html$/,
-                loader: 'vue-html-loader',
-                exclude: /node_modules/
-            },
-            {
                 test: /\.(png|jpg|gif|svg)$/,
                 loader: 'url-loader',
-                query: {
+                options: {
                     limit: 10000,
-                    name: 'img/[name].[ext]?[hash]'
+                    name: '[name].[ext]?[hash]'
                 }
             },
             {
@@ -52,16 +47,29 @@ module.exports = {
                     name: 'fonts/[name].[ext]?[hash]'
                 }
             },
-            // https://github.com/HubSpot/pace/issues/328
             {
-                test: require.resolve("pace-progress"),
-                loader: "imports-loader?define=>false"
+                test: /\.css$/,
+                use: isProd ?
+                    ExtractTextPlugin.extract({
+                        use: 'css-loader?minimize',
+                        fallback: 'vue-style-loader'
+                    }) : ['vue-style-loader', 'css-loader']
             }
         ]
     },
-    plugins: [
-        new webpack.LoaderOptionsPlugin({
-            vue: vueConfig
-        })
+    performance: {
+        maxEntrypointSize: 300000,
+        hints: isProd ? 'warning' : false
+    },
+    plugins: isProd ? [
+        new webpack.optimize.UglifyJsPlugin({
+            compress: { warnings: false }
+        }),
+        new webpack.optimize.ModuleConcatenationPlugin()
+    ] : [
+        new ExtractTextPlugin({
+            filename: 'common.css'
+        }),
+        new FriendlyErrorsPlugin()
     ]
 }
