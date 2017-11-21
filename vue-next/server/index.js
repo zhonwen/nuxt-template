@@ -49,7 +49,7 @@ let readyPromise
 const templatePath = resolve('./index.html')
 if (isProd) {
   const template = fs.readFileSync(templatePath, 'utf-8')
-  const bundle = require('./dist/vue-ssr-server-bundle.json')
+  const bundle = require('../dist/vue-ssr-server-bundle.json')
   renderer = createRenderer(bundle, {
     template,
   })
@@ -67,8 +67,8 @@ const serve = (path, cache) => express.static(resolve(path), {
   maxAge: cache && isProd ? 1000 * 60 * 60 * 24 * 30 : 0
 })
 
-app.use('/dist', serve('./dist', true))
-app.use('/public', serve('./public', true))
+app.use('/dist', serve('../dist', true))
+app.use('/public', serve('../public', true))
 
 function render (req, res) {
   const s = Date.now()
