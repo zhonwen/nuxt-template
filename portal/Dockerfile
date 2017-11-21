@@ -11,7 +11,6 @@ COPY . /usr/src/app
 RUN npm run build
 
 RUN mkdir -p /var/www
-RUN mv dist config server /var/www/
 RUN mv package.json node_modules /var/www/server
 
 WORKDIR /var/www/server
