@@ -62,13 +62,14 @@ module.exports = {
         hints: isProd ? 'warning' : false
     },
     plugins: isProd ? [
+        new ExtractTextPlugin({
+            filename: 'common.css'
+        }),
         new webpack.optimize.UglifyJsPlugin({
             compress: { warnings: false }
         }),
-        new webpack.optimize.ModuleConcatenationPlugin(),
-        new ExtractTextPlugin({
-            filename: 'common.css'
-        })
+        new webpack.optimize.ModuleConcatenationPlugin()
+
     ] : [
         new ExtractTextPlugin({
             filename: 'common.css'
