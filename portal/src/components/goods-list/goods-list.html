@@ -1,6 +1,6 @@
 <div>
     <ul v-if="goods.length" class="goods-list">
-        <li v-for="(item,itemIndex) in goods">
+        <li v-for="(item,itemIndex) in goods" :key="item.id">
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
                 <span v-if="showShop">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
@@ -8,6 +8,11 @@
                 <span>{{item.publishTimeFull}}</span>
             </p>
             <p class="des" v-html="$options.filters.emoji(item.content)"></p>
+            <div v-show="item.tags.length > 0" class="tags">
+                <div v-for="tagItem in item.tags" class="tag">
+                    <span class="text">{{tagItem}}</span>
+                </div>
+            </div>
             <div class="imageContainer">
                 <div v-show="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
                 <div v-show="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
@@ -23,7 +28,7 @@
         </li>
     </ul>
     <div v-else class="nodata"></div>
-    <el-dialog title="" custom-class="previewDialog" :visible.sync="dialogVisible" top="10%" width="1195px" @close="close" @open="open">
+    <el-dialog title="" top="0vh" custom-class="previewDialog" width="1195px"  :visible.sync="dialogVisible" @close="close" @open="open(previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId)">
         <div>
             <div id="loading" class="loading">
                 <img src="../../assets/images/loading.gif" alt="">
@@ -46,6 +51,11 @@
                 <span>{{previewGoods.publishAbsTime}}</span>
                 <span>{{previewGoods.publishTimeFull}}</span>
                 <h3 v-if="!init" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></h3>
+                <div class="tags">
+                    <div v-for="tagItem in previewGoods.tags" class="tag">
+                        <span class="text">{{tagItem}}</span>
+                    </div>
+                </div>
                 <div class="overview">
                     <div class="item" v-for="(item,index) in previewGoods.imgs" :class="item.active?'active':''" @click="imgEvent(index)">
                         <div>

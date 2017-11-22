@@ -202,11 +202,12 @@ export default {
 
         },
         goods: function(val) {
-
-            if (this.goods[0].showLeft == undefined) {
-                for (var index in this.goods) {
-                    this.$set(this.goods[index], "showLeft", false);
-                    this.$set(this.goods[index], "showRight", true);
+            if(this.goods[0]){
+                if (this.goods[0].showLeft == undefined) {
+                    for (var index in this.goods) {
+                        this.$set(this.goods[index], "showLeft", false);
+                        this.$set(this.goods[index], "showRight", true);
+                    }
                 }
             }
 

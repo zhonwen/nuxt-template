@@ -1,9 +1,11 @@
 @import '../../styles/variables.less';
 .previewDialog{
+  width:1195px;
   height: 620px;
-  background: #fff !important;
+  background: #fff;
   overflow: hidden;
-  top:10% !important;
+  margin: 0 auto !important;
+  top:calc(~"(100% - 620px)/2") !important;
   .el-dialog__header{
     padding:0;
   }
@@ -97,18 +99,15 @@
     }
     >h3{
       margin-top: 10px;
-      height: 320px;
+      max-height: 220px;
       font-size: 14px;
       color:#666;
       line-height: 20px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 6;
-      overflow: hidden;
+      overflow-y: auto;
     }
     .overview{
-      margin-top: 7px;
+      position: absolute;
+      bottom: 80px;
       width:100%;
       height: auto;
       overflow: hidden;
@@ -172,10 +171,10 @@
       left: 188px;
     }
     #prev{
-      background:#DEDEDE;
+      background:#DEDEDE; 
     }
     #next{
-      background:#DEDEDE;
+      background:#DEDEDE; 
     }
   }
 }
@@ -331,5 +330,35 @@
       left: -64px;
       top: -64px;
     }
+  }
+}
+
+.tags{
+  height: 22px;
+  margin-top: 7px;
+  .tag{
+    float: left;
+    height: 22px;
+    
+    background: #FFFAF4;
+    border: 1px solid #ECBCAD;
+    border-radius: 3px;
+    padding: 0 10px;
+    margin-right: 5px;
+    font-size: 14px;
+    .text{
+      margin: 0;
+      height:20px;
+      line-height: 20px !important;
+      color: #EBA570 !important;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      display:block;
+    }
+    cursor:default;
   }
 }
