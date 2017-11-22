@@ -12,9 +12,9 @@ RUN npm run build
 
 RUN mkdir -p /var/www
 RUN mv dist build server /var/www/
-RUN mv package.json node_modules /var/www/server
+RUN mv package.json node_modules /var/www/
 
-WORKDIR /var/www/server
+WORKDIR /var/www
 RUN rm -rf /usr/src/app
 
 CMD [ "npm", "start" ]
