@@ -13,7 +13,8 @@ export default {
             is: 1,
             changePage: false,
             max: Math.ceil(this.total / 48),
-            stop: false
+            stop: false,
+            imgUrl:""
         }
     },
     methods: {
@@ -167,8 +168,17 @@ export default {
                 this.nextList();
             }
         },
-        open() {
+        open(url) {
             addEventListener('keydown', this.keyDown);
+
+            if(this.imgUrl != url){
+                setTimeout(() => {
+                    var load = document.getElementById("loading");
+                    load.style.display = "block"    
+                }, 0);
+            }
+
+            this.imgUrl = url;
         },
         close() {
             removeEventListener('keydown', this.keyDown);
@@ -202,11 +212,12 @@ export default {
 
         },
         goods: function(val) {
-
-            if (this.goods[0].showLeft == undefined) {
-                for (var index in this.goods) {
-                    this.$set(this.goods[index], "showLeft", false);
-                    this.$set(this.goods[index], "showRight", true);
+            if(this.goods[0]){
+                if (this.goods[0].showLeft == undefined) {
+                    for (var index in this.goods) {
+                        this.$set(this.goods[index], "showLeft", false);
+                        this.$set(this.goods[index], "showRight", true);
+                    }
                 }
             }
 
