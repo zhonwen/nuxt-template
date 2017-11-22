@@ -15,7 +15,7 @@ const app = express()
 
 var proxyTable = {
     '/pub': {
-        target: 'https://test.tianxiapai.com',
+        target: process.env.MOMENTS_API_URL ? process.env.MOMENTS_API_URL : 'https://test.tianxiapai.com',
         changeOrigin: true
     }
 }
