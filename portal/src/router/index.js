@@ -12,6 +12,12 @@ export function createRouter() {
         scrollBehavior: () => ({ y: 0 }),
         routes: [
             { path: '/', component: BatchList, name: 'batchList' },
+            {
+                path: '/batchList',
+                redirect: {
+                    name: 'batchList'
+                }
+            },
             { path: '/merchant/:id', component: Merchant, name: 'merchant' },
         ]
     })
