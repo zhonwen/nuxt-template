@@ -1,3 +1,5 @@
+import $ from "jquery";
+
 export default {
     install: function(Vue, options) {
         // 页面title设置,使用方式：<div v-title data-title="标题内容">……组件内的内容</div>
@@ -39,7 +41,6 @@ export default {
                     format = format.replace(k, dict[k]);
                 }
             }
-
             return format;
         })
 
@@ -72,7 +73,29 @@ export default {
         Vue.filter('imgQuality', function(value, width, height, q) {
             return value + "?imageView2/0/w/" + width + "/h/" + height + "/q/" + q;
         })
+    },
+    backTop(){
+        $("#top").hover(function() {
+            $("#backTop").css("display", "none");
+            $("#backTopHover").css("display", "block");
+        }, function() {
+            $("#backTop").css("display", "block");
+            $("#backTopHover").css("display", "none");
+        });
 
+        $('#top').hide();
 
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 1) {
+                $('#top').fadeIn();
+            } else {
+                $('#top').fadeOut();
+            }
+        });
+
+        $('#top').click(function() {
+            $('html ,body').animate({ scrollTop: 0 }, 300);
+            return false;
+        });
     }
 }
