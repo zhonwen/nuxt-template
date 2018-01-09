@@ -10,6 +10,7 @@ const useMicroCache = process.env.MICRO_CACHE !== 'false'
 const serverInfo =
     `express/${require('express/package.json').version} ` +
     `vue-server-renderer/${require('vue-server-renderer/package.json').version}`
+const IsOnlineVersion = process.env.IsOnlineVersion
 
 const app = express()
 
@@ -71,6 +72,7 @@ app.use('/dist', serve('../dist', true))
 app.use('/public', serve('../public', true))
 
 function render(req, res) {
+    var scriptString = ""
     const s = Date.now()
 
     res.setHeader("Content-Type", "text/html")
@@ -97,6 +99,17 @@ function render(req, res) {
         if (err) {
             return handleError(err)
         }
+        if (IsOnlineVersion == 'true') {
+            scriptString += '<script>' +
+                'var _hmt = _hmt || [];' +
+                '(function() {' +
+                'var hm = document.createElement("script");' +
+                'hm.src = "https://hm.baidu.com/hm.js?3850a00e0316211afee18063127b6032";' +
+                'var s = document.getElementsByTagName("script")[0];' +
+                's.parentNode.insertBefore(hm, s);' +
+                '})();</script>'
+        }
+        html = html.replace(/<\/head>/, scriptString + '</head>');
         res.send(html)
         if (!isProd) {
             console.log(`whole request: ${Date.now() - s}ms`)
