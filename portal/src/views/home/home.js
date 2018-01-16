@@ -1,4 +1,4 @@
-import { actionTypes } from '../../store/merchant/merchant-actions'
+import { actionTypes } from '../../store/home/home-actions'
 
 export default {
     name: 'Home',

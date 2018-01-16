@@ -1,11 +1,16 @@
 export default {
     name: "PageHeader",
-    computed: {
-        totalGoods() {
-            return this.$store.state.totalGoods
+    data() {
+        return {
+            searchkey: ''
         }
     },
-    methods: {
+    computed: {
 
+    },
+    methods: {
+        search(value) {
+            this.$router.push({ name: 'batchList', params: { q: value } })
+        }
     }
 }

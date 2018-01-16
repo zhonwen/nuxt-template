@@ -9,7 +9,7 @@ import { mutationTypes } from './mutations'
 
 export const initModule = ({ commit, state, dispatch }) => {
     return Promise.all([
-        dispatch(actionTypes.LOAD_TOTALGOODS)
+        // dispatch(actionTypes.LOAD_TOTALGOODS)
     ])
 }
 
