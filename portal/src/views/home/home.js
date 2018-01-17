@@ -28,7 +28,7 @@ export default {
             // from.name 为 null
             // 该页面的 beforeRouteEnter 不重新加载数据
             if (from.name) {
-                this.$store.dispatch(actionTypes.INIT_MODULE)
+                vm.$store.dispatch(actionTypes.INIT_MODULE)
             }
         })
     },
