@@ -11,6 +11,8 @@ export default {
     },
     methods: {
         search(value) {
+            //转码
+            value = encodeURIComponent(value);
             this.$router.push({ name: 'batchList', query: { q: value } })
         }
     }

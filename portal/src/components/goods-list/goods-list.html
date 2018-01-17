@@ -3,9 +3,9 @@
         <li v-for="(item,itemIndex) in goods" :key="item.id">
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
-                <span v-if="showShop">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
-                <span>{{item.publishAbsTime}}</span>
-                <span>{{item.publishTimeFull}}</span>
+                <span v-if="showShop && (item.provinceName) && (item.cityName)">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
+                <span class="time">{{item.publishAbsTime}}</span>
+                <span class="time">{{item.publishTimeFull}}</span>
             </p>
             <p class="des" v-html="$options.filters.emoji(item.content)"></p>
             <div v-show="item.tags && item.tags.length > 0" class="tags">

@@ -121,7 +121,7 @@ export default {
             }
 
             if (this.$route.query.q) {
-                this.query.searchStr = this.$route.query.q
+                this.query.searchStr = decodeURIComponent(this.$route.query.q)
             } else {
                 this.query.searchStr = "";
             }

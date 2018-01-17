@@ -72,7 +72,7 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
     }
 
     if (rootState.route.query.q) {
-        query.searchStr = rootState.route.query.q
+        query.searchStr = decodeURIComponent(rootState.route.query.q)
     } else {
         query.searchStr = "";
     }
