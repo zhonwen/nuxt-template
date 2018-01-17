@@ -1,44 +1,61 @@
-<div class="container containerMargin" style="margin-top:70px">
-    <div class="filter">
-        <div class="name">类型</div>
-        <div class="values">
-            <!-- <span v-for="item in types" :class="item.active?'active':''" @click="changeType(item.code)">{{item.name}}</span> -->
-            <div v-for="item in types">
-                <router-link v-if="!((query.type == item.code))" class="link" key="types" :to="typeLink(item)">{{item.name}}</router-link>
-                <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
+<div class="batch-list">
+    <page-header :index="headerIndex"></page-header>
+    <div class="main">
+            
+        <div class="nav" v-if="decodeURIComponent(query.tags) == '收购库存'">您当前的位置：货清清 > 全部货源 > 收购库存</div>
+        <div class="nav" v-else>您当前的位置：货清清 > 全部货源</div>
+        <div class="container containerMargin">
+            <div class="filter">
+                <div class="name">类型</div>
+                <div class="values">
+                    <!-- <span v-for="item in types" :class="item.active?'active':''" @click="changeType(item.code)">{{item.name}}</span> -->
+                    <div v-for="item in types">
+                        <router-link v-if="!((query.type == item.code))" class="link" key="types" :to="typeLink(item)">{{item.name}}</router-link>
+                        <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
+                    </div>
+    
+                </div>
             </div>
-
+            <div class="filter" style="border-top:none;">
+                <div class="name">地区</div>
+                <div class="values">
+                    <!-- <span v-for="(item,index) in provinces" v-if="index<12" :class="item.active?'active':''" @click="changeProvince(item.code)">{{item.name}}</span> -->
+    
+                    <div v-for="(item,index) in provinces" v-if="index<12">
+                        <router-link v-if="!((query.provinceCode == item.code))" class="link" key="provinces" :to="provincesLink(item)">{{item.name}}</router-link>
+                        <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
+                    </div>
+    
+                    <div v-show="filterVisible" class="showMore" @click="seeMoreProvinces()">更多&nbsp;<i class="el-icon-arrow-down"></i></div>
+                    <div v-show="! filterVisible" class="showMore" @click="seeMoreProvinces()">收起&nbsp;<i class="el-icon-arrow-up"></i></div>
+                </div>
+                <div class="values" v-show="! filterVisible">
+                    <!-- <span v-for="(item,index) in provinces" v-if="index>11" :class="item.active?'active':''" @click="changeProvince(item.code)">{{item.name}}</span> -->
+                    <!-- <router-link  class="link" key="provinces" v-for="(item,index) in provinces"  :class="item.active?'active':''" :to="provincesLink(item)">{{item.name}}</router-link> -->
+    
+                    <div v-for="(item,index) in provinces" v-if="index>11">
+                        <router-link v-if="!((query.provinceCode == item.code))" class="link" key="provinces" :to="provincesLink(item)">{{item.name}}</router-link>
+                        <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
+                    </div>
+    
+                </div>
+            </div>
+            <div class="filter" style="border-top:none;">
+                <div class="name">标签</div>
+                <div class="values">
+                    <div v-for="item in tags">
+                        <router-link v-if="(!((decodeURIComponent(query.tags) == item.name)) && (!((item.name == '全部') && query.tags == '' ) )) " class="link" key="tags" :to="tagsLink(item)">{{item.name}}</router-link>
+                        <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
+                    </div>
+                </div>
+            </div>
+    
+            <goods-list style="margin-top:20px" :goods="batchs.rows" :showShop="true" :total="batchs.total"></goods-list>
+    
+            <div class="pagerBlock">
+                <pager :current="query.page" :pageSize="query.rows" :total="batchs.total" name="batchList"></pager>
+            </div>
+    
         </div>
     </div>
-    <div class="filter" style="border-top:none;">
-        <div class="name">地区</div>
-        <div class="values">
-            <!-- <span v-for="(item,index) in provinces" v-if="index<12" :class="item.active?'active':''" @click="changeProvince(item.code)">{{item.name}}</span> -->
-
-            <div v-for="(item,index) in provinces" v-if="index<12">
-                <router-link v-if="!((query.provinceCode == item.code))" class="link" key="provinces" :to="provincesLink(item)">{{item.name}}</router-link>
-                <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
-            </div>
-
-            <div v-show="filterVisible" class="showMore" @click="seeMoreProvinces()">更多&nbsp;<i class="el-icon-arrow-down"></i></div>
-            <div v-show="! filterVisible" class="showMore" @click="seeMoreProvinces()">收起&nbsp;<i class="el-icon-arrow-up"></i></div>
-        </div>
-        <div class="values" v-show="! filterVisible">
-            <!-- <span v-for="(item,index) in provinces" v-if="index>11" :class="item.active?'active':''" @click="changeProvince(item.code)">{{item.name}}</span> -->
-            <!-- <router-link  class="link" key="provinces" v-for="(item,index) in provinces"  :class="item.active?'active':''" :to="provincesLink(item)">{{item.name}}</router-link> -->
-
-            <div v-for="(item,index) in provinces" v-if="index>11">
-                <router-link v-if="!((query.provinceCode == item.code))" class="link" key="provinces" :to="provincesLink(item)">{{item.name}}</router-link>
-                <span style="color:#ff3503;" v-else class="link">{{item.name}}</span>
-            </div>
-
-        </div>
-    </div>
-
-    <goods-list style="margin-top:20px" :goods="batchs.rows" :showShop="true" :total="batchs.total"></goods-list>
-
-    <div class="pagerBlock">
-        <pager :current="query.page" :pageSize="query.rows" :total="batchs.total" name="batchList"></pager>
-    </div>
-
 </div>

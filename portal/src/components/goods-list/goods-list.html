@@ -1,25 +1,25 @@
 <div>
-    <ul v-if="goods.length" class="goods-list">
+    <ul v-if="goods && goods.length" class="goods-list">
         <li v-for="(item,itemIndex) in goods" :key="item.id">
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
-                <span v-if="showShop">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
-                <span>{{item.publishAbsTime}}</span>
-                <span>{{item.publishTimeFull}}</span>
+                <span v-if="showShop && (item.provinceName) && (item.cityName)">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
+                <span class="time">{{item.publishAbsTime}}</span>
+                <span class="time">{{item.publishTimeFull}}</span>
             </p>
             <p class="des" v-html="$options.filters.emoji(item.content)"></p>
-            <div v-show="item.tags.length > 0" class="tags">
+            <div v-show="item.tags && item.tags.length > 0" class="tags">
                 <div v-for="tagItem in item.tags" class="tag">
                     <span class="text">{{tagItem}}</span>
                 </div>
             </div>
             <div class="imageContainer">
                 <div v-show="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
-                <div v-show="(item.showRight)&&item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
+                <div v-show="(item.showRight) && item.imgs && item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
                 <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
                     <div class="item" v-for="(img,index) in item.imgs">
-                        <div>
-                            <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" @click="preview(itemIndex,index)">
+                        <div @click="preview(itemIndex,index)">
+                            <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" >
                         </div>
                     </div>
                 </div>
@@ -69,9 +69,8 @@
                 </el-popover>
                 <div v-show="((itemIndex != 0) || page != 1) && (stop != true)" class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
                 <div v-show="((itemIndex == 0) && page == 1) || (stop==true)" id="prev" class="btn prev itemIndex">上一条</div>
-                <div v-show="((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>
-                <div v-show="((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>
-
+                <div v-show="goods && ((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>
+                <div v-show="goods && ((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>
             </div>
         </div>
     </el-dialog>

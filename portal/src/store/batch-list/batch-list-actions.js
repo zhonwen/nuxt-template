@@ -1,6 +1,7 @@
 export const actionTypes = {
     LOAD_TYPES: 'batch-list/LOAD_TYPES',
     LOAD_PROVINCES: 'batch-list/LOAD_PROVINCES',
+    LOAD_GOODS_TAGS: 'batch-list/LOAD_GOODS_TAGS',
     LOAD_BATCHS: 'batch-list/LOAD_BATCHS',
     INIT_MODULE: 'batch-list/INIT_MODULE'
 }
@@ -12,6 +13,12 @@ import commonService from '../../services/common'
 export const loadTypes = ({ commit }) => {
     return commonService.loadTypes().then(types => {
         commit(mutationTypes.SET_TYPES, types);
+    });
+}
+
+export const loadtags = ({ commit }) => {
+    return commonService.loadTags("goodsTag").then(tags => {
+        commit(mutationTypes.SET_GOODS_TAGS, tags);
     });
 }
 
@@ -34,7 +41,9 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
         rows: 48,
         provinceCode: '',
         cityCode: '',
-        type: ''
+        type: '',
+        tags: '',
+        searchStr: '',
     }
 
     if (rootState.route.query.page) {
@@ -56,11 +65,23 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
         query.provinceCode = "";
     }
 
+    if (rootState.route.query.tags) {
+        query.tags = decodeURIComponent(rootState.route.query.tags)
+    } else {
+        query.tags = "";
+    }
+
+    if (rootState.route.query.q) {
+        query.searchStr = decodeURIComponent(rootState.route.query.q)
+    } else {
+        query.searchStr = "";
+    }
 
 
     return Promise.all([
         dispatch(actionTypes.LOAD_TYPES),
         dispatch(actionTypes.LOAD_PROVINCES),
+        dispatch(actionTypes.LOAD_GOODS_TAGS),
         dispatch(actionTypes.LOAD_BATCHS, query)
     ]).then(() => {
         commit(mutationTypes.SET_MODULE)
@@ -70,6 +91,7 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
 export default {
     [actionTypes.LOAD_BATCHS]: loadBatchs,
     [actionTypes.LOAD_TYPES]: loadTypes,
+    [actionTypes.LOAD_GOODS_TAGS]: loadtags,
     [actionTypes.LOAD_PROVINCES]: loadProvinces,
     [actionTypes.INIT_MODULE]: initModule
 }

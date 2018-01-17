@@ -1,41 +1,25 @@
-<header class="header">
-    <div class="headbg"></div>
-    <div id="headCon">
+<header class="">
+    <div class="header-back"></div>
+    <div class="header">
         <div class="container">
             <router-link class="logo" to="/"></router-link>
-            <div class="center">准确可靠的服装库存货源信息 <span>（{{totalGoods}}条信息）</span></div>
-            <div class="right">
-                <div class="subscribe btn">我要订阅</div>
-                <div class="publish btn">我要发布</div>
-                <div class="subscribeQrCode">
-                    <div class="arrows">
-                        <div></div>
-                    </div>
-                    <div class="qrCodeLeft">
-                        <div class="con">
-                            <h3>天天货清清订阅号</h3>
-                            <p>微信扫码关注</p>
-                            <img src="../../assets/images/subscription-qrcode.jpg" alt="">
-                        </div>
-                    </div>
-                    <div class="qrCodeRight">
-                        <div class="con">
-                            <h3>天天货清清服务号</h3>
-                            <p>微信扫码关注</p>
-                            <img src="../../assets/images/server-qrcode.jpg" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="publishQrCode">
-                    <div class="arrows">
-                        <div></div>
-                    </div>
-                    <div class="con">
-                        <h3>客服微信号</h3>
-                        <p>请添加客服微信</p>
-                        <img src="../../assets/images/publish-qrcode.jpg" alt="">
-                    </div>
-                </div>
+            <ul class="navigation">
+                <li :class="[(index == 0)?'active':'']">
+                    <router-link to="/">首页</router-link>
+                </li>
+                <li :class="[(index == 1)?'active':'']">
+                    <router-link to="/batchList">全部货源</router-link>
+                </li>
+                <li :class="[(index == 2)?'active':'']">
+                    <router-link :to="'/batchList?tags=' + encodeURIComponent('收购库存')">求购信息</router-link>
+                </li>
+                <li :class="[(index == 3)?'active':'']">
+                    <router-link to="/about">关于我们</router-link>
+                </li>
+            </ul>
+            <div class="search">
+                <input v-model="searchkey" placeholder="请输入关键词查找库存尾货">
+                <button @click="search(searchkey)" @keyup.enter="search(searchkey)">搜索</button>
             </div>
         </div>
     </div>

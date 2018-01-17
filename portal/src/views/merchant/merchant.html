@@ -1,20 +1,26 @@
-<div class="container" style="margin-top:70px;">
-    <div class="merchant">
-        <div class="background"></div>
-        <img class="headPortrait " :src="'http://otlfmrrcy.bkt.clouddn.com/'+merchant.logoId" alt="">
-        <div class="merchant-text">
-            <div class="name" v-title :data-title="merchant.name+' - 货源列表'">{{merchant.name}}</div>
-            <div class="introduce">{{merchant.remark}}</div>
+<div class="merchant">
+    <page-header :index="1"></page-header>
+    <div class="main" style="width:1200px;margin:0 auto">
+        <div class="nav">您当前的位置：货清清 > 全部货源 > {{merchant.name}}</div>
+        <div class="container">
+            <div class="merchant-con">
+                <div class="background"></div>
+                <img class="headPortrait " :src="'http://otlfmrrcy.bkt.clouddn.com/'+merchant.logoId" alt="">
+                <div class="merchant-text">
+                    <div class="name" v-title :data-title="merchant.name+' - 货源列表'">{{merchant.name}}</div>
+                    <div class="introduce">{{merchant.remark}}</div>
+                </div>
+                <div class="text-bottom">
+                    <div v-if="merchant.phone" class="phone">{{merchant.phone}}</div>
+                    <div v-if="merchant.address" class="address">{{merchant.address}}</div>
+                </div>
+            </div>
+        
+            <goods-list style="margin-top:20px" :goods="merchantBatchs.rows" :showShop="false" :total="merchantBatchs.total"></goods-list>
+        
+            <div class="pagerBlock">
+                <pager :current="query.page" :pageSize="query.rows" :total="merchantBatchs.total" name="merchant"></pager>
+            </div>
         </div>
-        <div class="text-bottom">
-            <div v-if="merchant.phone" class="phone">{{merchant.phone}}</div>
-            <div v-if="merchant.address" class="address">{{merchant.address}}</div>
-        </div>
-    </div>
-
-    <goods-list style="margin-top:20px" :goods="merchantBatchs.rows" :showShop="false" :total="merchantBatchs.total"></goods-list>
-
-    <div class="pagerBlock">
-        <pager :current="query.page" :pageSize="query.rows" :total="merchantBatchs.total" name="merchant"></pager>
     </div>
 </div>
