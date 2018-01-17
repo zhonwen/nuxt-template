@@ -22,7 +22,12 @@
                     </div>
                 </div>
                 <div class="form">
-                    <el-input placeholder="请输入内容"></el-input>
+                    <p class="f-title">发布库存尾货</p>
+                    <el-input v-model="form.name" placeholder="请输入您的称呼"></el-input>
+                    <el-cascader v-model="form.address" placeholder="所在省市" style="margin-top:24px;"></el-cascader>
+                    <el-input v-model="form.mobile" maxlength="11" placeholder="请输入手机号码" style="margin-top:24px;"></el-input>
+                    <div class="notice" v-html="form.message"></div>
+                    <div class="button" @click="publish()">快速发布</div>
                 </div>
             </div>
         </div>
