@@ -23,11 +23,12 @@
                 </div>
                 <div class="form">
                     <p class="f-title">发布库存尾货</p>
-                    <el-input v-model="form.name" placeholder="请输入您的称呼"></el-input>
-                    <el-cascader v-model="form.address" placeholder="所在省市" style="margin-top:24px;"></el-cascader>
-                    <el-input v-model="form.mobile" maxlength="11" placeholder="请输入手机号码" style="margin-top:24px;"></el-input>
+                    <el-input type="text" v-model="form.name" placeholder="请输入您的称呼"></el-input>
+                    <el-cascader :options="options" v-model="form.address" placeholder="所在省市" style="margin-top:24px;"></el-cascader>
+                    <el-input v-model="form.mobile" placeholder="请输入手机号码" style="margin-top:24px;"></el-input>
                     <div class="notice" v-html="form.message"></div>
-                    <div class="button" @click="publish()">快速发布</div>
+                    <div v-if="form.showButton" class="button" @click="publish()">快速发布</div>
+                    <div v-else class="button disable">快速发布</div>
                 </div>
             </div>
         </div>

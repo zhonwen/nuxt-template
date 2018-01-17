@@ -8,13 +8,42 @@ export default {
             form: {
                 name: '',
                 mobile: '',
-                address: '',
-                message: ''
-            }
+                address: ['', ''],
+                message: '',
+                showButton: true
+            },
+            options: []
         }
     },
     components: {
         PageHeader
+    },
+    mounted() {
+        commomService.loadZone().then(data => {
+            let arr = []
+            data.forEach((item, index) => {
+                let node = {
+                    value: '',
+                    label: '',
+                    children: []
+                }
+                node.value = item.code
+                node.label = item.name
+                if (item.subs) {
+                    item.subs.forEach((subItem, i) => {
+                        let subNode = {
+                            value: '',
+                            label: ''
+                        }
+                        subNode.label = subItem.name
+                        subNode.value = subItem.code
+                        node.children.push(subNode)
+                    })
+                }
+                arr.push(node)
+            })
+            this.options = arr
+        })
     },
     computed: {
         totalCounting() {
@@ -29,31 +58,35 @@ export default {
     },
     methods: {
         publish() {
+            this.form.showButton = false
             if (!this.form.name) {
                 this.form.message = "请输入您的称呼"
+                this.form.showButton = true
                 return
             }
-            // if (!this.form.address) {
-            //     this.form.message = "请选择所在省市"
-            // }
+            if (!this.form.address[0] && !this.form.address[1]) {
+                this.form.message = "请选择所在省市"
+                this.form.showButton = true
+                return
+            }
             if (!this.form.mobile) {
                 this.form.message = "请输入手机号码"
+                this.form.showButton = true
                 return
             } else {
                 if (!/^[0-9]{11}$/.test(this.form.mobile)) {
                     this.form.message = "手机号码格式错误"
+                    this.form.showButton = true
                     return
                 }
             }
             this.form.message = ''
 
             commomService.applyPublisher({
-                name: this.name,
-                phone: this.mobile,
-                provinceCode: '',
-                provinceName: '',
-                cityCode: '',
-                cityName: ''
+                name: this.form.name,
+                phone: this.form.mobile,
+                provinceCode: this.form.address[0],
+                cityCode: this.form.address[1]
             }).then(data => {
                 this.form.message = "感谢您的信任</br>我们的库存专家会尽快与您取得联系！"
             })
