@@ -6,6 +6,7 @@ import mutations from './batch-list-mutations'
 const state = {
     types: [],
     provinces: [],
+    tags: [],
     batchs: {},
     searchType: '',
     searchProvince: ''
