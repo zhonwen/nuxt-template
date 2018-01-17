@@ -69,9 +69,8 @@
                 </el-popover>
                 <div v-show="((itemIndex != 0) || page != 1) && (stop != true)" class="btn prev itemIndex" v-popover:popover1 @click="preList()">上一条</div>
                 <div v-show="((itemIndex == 0) && page == 1) || (stop==true)" id="prev" class="btn prev itemIndex">上一条</div>
-                <div v-show="((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>
-                <div v-show="((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>
-
+                <div v-show="goods && ((itemIndex != goods.length-1) || page != max) && (stop!= true)" class="btn next itemIndex" v-popover:popover2 @click="nextList()">下一条</div>
+                <div v-show="goods && ((itemIndex == goods.length-1) && page == max) || (stop == true )" id="next" class="btn next itemIndex">下一条</div>
             </div>
         </div>
     </el-dialog>
