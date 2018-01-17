@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 
-import { BatchList, Merchant, Home } from '../views'
+import { BatchList, Merchant, Home, About } from '../views'
 
 Vue.use(Router)
 
@@ -13,8 +13,8 @@ export function createRouter() {
         routes: [
             { path: '/batchList', component: BatchList, name: 'batchList' },
             { path: '/', component: Home, name: 'home' },
-            { path: '/merchant/:id', component: Merchant, name: 'merchant' }
-
+            { path: '/merchant/:id', component: Merchant, name: 'merchant' },
+            { path: '/about', component: About, name: 'about' }
         ]
     })
 }
