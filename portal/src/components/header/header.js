@@ -11,7 +11,7 @@ export default {
     },
     methods: {
         search(value) {
-            this.$router.push({ name: 'batchList', params: { q: value } })
+            this.$router.push({ name: 'batchList', query: { q: value } })
         }
     }
 }

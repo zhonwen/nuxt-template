@@ -41,6 +41,13 @@ export default {
         batchs() {
             return this.$store.state.batchList.batchs;
         },
+        headerIndex(){
+            if(this.query.tags == "收购库存"){
+                return 2
+            }else{
+                return 1
+            }
+        }
 
     },
     methods: {

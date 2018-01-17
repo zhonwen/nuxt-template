@@ -1,7 +1,9 @@
 <div class="batch-list">
-    <page-header :index="1"></page-header>
+    <page-header :index="headerIndex"></page-header>
     <div class="main">
-        <div class="nav">您当前的位置: 货清清>关于我们</div>
+            
+        <div class="nav" v-if="decodeURIComponent(query.tags) == '收购库存'">您当前的位置：货清清 > 全部货源 > 收购库存</div>
+        <div class="nav" v-else>您当前的位置：货清清 > 全部货源</div>
         <div class="container containerMargin">
             <div class="filter">
                 <div class="name">类型</div>
@@ -38,7 +40,7 @@
     
                 </div>
             </div>
-            <div class="filter">
+            <div class="filter" style="border-top:none;">
                 <div class="name">标签</div>
                 <div class="values">
                     <div v-for="item in tags">

@@ -1,5 +1,5 @@
 import { actionTypes } from '../../store/merchant/merchant-actions'
-import { GoodsList, Pager } from '../../components'
+import { GoodsList, Pager ,PageHeader} from '../../components'
 
 export default {
     name: 'Merchant',
@@ -13,7 +13,8 @@ export default {
     },
     components: {
         GoodsList,
-        Pager
+        Pager,
+        PageHeader
     },
     computed: {
         merchant() {
