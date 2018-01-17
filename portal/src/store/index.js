@@ -18,7 +18,7 @@ export function createStore() {
             home
         },
         state: {
-            totalGoods: 0
+
         },
         actions,
         mutations,

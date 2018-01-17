@@ -4,8 +4,8 @@ import mutations from './home-mutations'
 
 
 const state = {
-    counting: {}
-
+    totalCounting: 1250,
+    todayCounting: 99978
 }
 
 export default {

@@ -9,7 +9,12 @@ export default {
         PageHeader
     },
     computed: {
-
+        totalCounting() {
+            return this.$store.state.home.totalCounting
+        },
+        todayCounting() {
+            return this.$store.state.home.todayCounting
+        }
     },
     watch: {
 

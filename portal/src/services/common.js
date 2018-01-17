@@ -18,6 +18,11 @@ export default {
         return Fetch('POST', `/pub/huoqq/goods/total/get`).then((response) => {
             return response
         })
+    },
+    loadTodayCounting() {
+        return Fetch('POST', `/pub/huoqq/goods/todayinsert/get`).then((response) => {
+            return response
+        })
     }
 
 }
