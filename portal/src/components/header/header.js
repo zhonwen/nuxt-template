@@ -1,5 +1,6 @@
 export default {
     name: "PageHeader",
+    props: ['index'],
     data() {
         return {
             searchkey: ''

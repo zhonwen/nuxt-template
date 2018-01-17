@@ -1,11 +1,12 @@
 import { actionTypes } from '../../store/batch-list/batch-list-actions'
-import { GoodsList, Pager } from '../../components'
+import { GoodsList, Pager, PageHeader } from '../../components'
 
 export default {
     name: 'BatchList',
     components: {
         GoodsList,
-        Pager
+        Pager,
+        PageHeader
     },
     data() {
         return {

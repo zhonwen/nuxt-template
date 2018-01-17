@@ -5,7 +5,7 @@ import { actionTypes } from './store/actions'
 import { createRouter } from './router'
 import Utils from './components/utils'
 import { sync } from 'vuex-router-sync'
-import { PageHeader, PageFooter } from './components'
+import { PageFooter } from './components'
 import ElementUI from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
 
@@ -18,7 +18,6 @@ export function createApp() {
 
     sync(store, router)
         //app不能使用components,data,computed
-    Vue.component('PageHeader', PageHeader)
     Vue.component('PageFooter', PageFooter)
 
     const app = new Vue({

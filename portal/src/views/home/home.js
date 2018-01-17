@@ -1,12 +1,12 @@
 import { actionTypes } from '../../store/home/home-actions'
-
+import { PageHeader } from '../../components'
 export default {
     name: 'Home',
     data() {
         return {}
     },
     components: {
-
+        PageHeader
     },
     computed: {
 
