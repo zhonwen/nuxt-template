@@ -6,18 +6,18 @@
             <div class="contentDiv">
                 <div class="left">
                     <p class="big">快、准、全<br>服装库存尾货信息</p>
-                    <p class="des">· 免费信息 · 无中介费 · 海量商家</p>
+                    <p class="des">• 免费信息 • 无中介费 • 海量商家</p>
                     <div class="qrcode"></div>
                     <div class="mess">
                         <p class="scan">微信扫一扫关注 <br> 第一时间获取库存信息</p>
                         <div class="publish">
                             <p class="title">今日发布</p>
-                            <p><span class="hotter">{{todayCounting}}</span>条</p>
+                            <p><span class="hotter">{{$options.filters.formatterCount(todayCounting) }}</span>条</p>
                         </div>
                         <div class="verticalLine"></div>
                         <div class="publish">
                             <p class="title">历史发布</p>
-                            <p><span class="hotter">{{totalCounting}}</span>条</p>
+                            <p><span class="hotter">{{$options.filters.formatterCount(totalCounting)}}</span>条</p>
                         </div>
                     </div>
                 </div>

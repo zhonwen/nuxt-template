@@ -59,6 +59,18 @@ export default {
             }
             return a + "" + b + "" + c;
         })
+        Vue.filter('formatterCount', function(value) {
+            if (!value) { return '0' }
+            switch (typeof value) {
+                case "number":
+                    value = value.toString()
+                    break
+            }
+            if (value.length > 5) {
+                value = value.substr(0, value.length - 4) + 'w'
+            }
+            return value
+        })
 
         Vue.filter('emoji', function(value) {
             if (!value) { return '' }
@@ -74,7 +86,7 @@ export default {
             return value + "?imageView2/0/w/" + width + "/h/" + height + "/q/" + q;
         })
     },
-    backTop(){
+    backTop() {
         $("#top").hover(function() {
             $("#backTop").css("display", "none");
             $("#backTopHover").css("display", "block");
