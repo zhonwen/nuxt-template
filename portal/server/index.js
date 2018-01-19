@@ -10,7 +10,7 @@ const useMicroCache = process.env.MICRO_CACHE !== 'false'
 const serverInfo =
     `express/${require('express/package.json').version} ` +
     `vue-server-renderer/${require('vue-server-renderer/package.json').version}`
-const IsOnlineVersion = process.env.IsOnlineVersion
+const IsOnlineVersion = process.env.IS_ONLINE_VERSION
 
 const app = express()
 
