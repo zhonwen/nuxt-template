@@ -12,7 +12,7 @@ export default {
     watch: {
         $route() {
             if (this.$route.query.q) {
-                this.searchkey  = decodeURIComponent(this.$route.query.q)
+                this.searchkey  = this.$route.query.q
             } else {
                 this.searchkey  = "";
             }
@@ -21,13 +21,13 @@ export default {
     methods: {
         search(value) {
             //转码
-            value = encodeURIComponent(value);
+            value = value;
             this.$router.push({ name: 'batchList', query: { q: value } })
         }
     },
     mounted(){
         if (this.$route.query.q) {
-            this.searchkey  = decodeURIComponent(this.$route.query.q)
+            this.searchkey  = this.$route.query.q
         } else {
             this.searchkey  = "";
         }

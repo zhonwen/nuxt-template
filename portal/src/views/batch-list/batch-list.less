@@ -9,47 +9,66 @@
     margin: 20px 0;
   }
   .container{
-    .filter{
-      width:100%;
-      height: auto;
-      background: #fff;
-      border:1px solid #ddd;
-      overflow: hidden;
-      .name{
-        width:72px;
-        height: 100%;
-        float: left;
-        padding-left:15px;
-        line-height: 42px;
-      }
-      .values{
-        width:1120px;
-        float:right;
-        position: relative;
-        .showMore{
-          text-decoration: underline;
-          color:@primary-color;
-          font-size: inherit;
-          line-height: 42px;
-          float: right;
-          margin-right: 40px;
-          cursor: pointer;
-        }
-        .link{
-          text-decoration: none;
+    .types{
+      border-top:1px solid #ddd;
+      .filter{
+        width:100%;
+        height: auto;
+        background: #fff;
+        border:1px solid #ddd;
+        border-top: none;
+        overflow: hidden;
+        .name{
+          width:72px;
+          height: 100%;
           float: left;
-          padding:0 16px;
+          padding-left:15px;
           line-height: 42px;
-          font-size: inherit;
-          color:#000;
         }
-        .link:hover{
-          color:#ff3503;
-          cursor: pointer;
+        .values{
+          padding-right: 100px;
+          width:1120px;
+          float:right;
+          position: relative;
+          .all{
+            text-decoration: underline;
+            color: #ff3503;
+            font-size: inherit;
+            line-height: 42px;
+            float: right;
+            margin-right: 40px;
+            cursor: pointer;
+            position :absolute;
+            right: 0;
+          }
+          .showMore{
+            text-decoration: underline;
+            color:@primary-color;
+            font-size: inherit;
+            line-height: 42px;
+            float: right;
+            margin-right: 40px;
+            cursor: pointer;
+          }
+          .link{
+            text-decoration: none;
+            float: left;
+            padding:0 16px;
+            line-height: 42px;
+            font-size: inherit;
+            color:#000;
+          }
+          .active{
+            color:#ff3503;
+          }
+          .link:hover{
+            color:#ff3503;
+            cursor: pointer;
+          }
+      
         }
-    
+      
       }
-    
     }
   }
  }

@@ -25,107 +25,96 @@ export default {
     computed: {
         types() {
             let newTypes = this.$store.state.batchList.types;
-            let all = [{ code: '', name: '全部', active: true }]
+            let all = [{ code: '', name: '全部' }]
             return all.concat(newTypes)
         },
         provinces() {
             let newProvinces = this.$store.state.batchList.provinces;
-            let all = [{ code: '', name: '全部', active: true }]
+            let all = [{ code: '', name: '全部' }]
             return all.concat(newProvinces)
         },
         tags() {
             let newtags = this.$store.state.batchList.tags;
-            let all = [{ code: '', name: '全部', active: true }]
+            let all = [{ id: '', name: '全部' }]
             return all.concat(newtags)
         },
         batchs() {
             return this.$store.state.batchList.batchs;
         },
+        typeObj(){
+            let obj = {
+                types:{
+                    // url中的key
+                    urlKey:"type",
+                    // 实际显示的key
+                    textKey:"类型",
+                    // data中的属性名 代表url中的value
+                    urlValue:"code",
+                    // data中的属性名 代表实际显示的value
+                    textValue:"name",
+                    //  第一行显示的数量  空字符串代表不限制
+                    showNumber:"",
+                    // 数据
+                    data:this.types,
+                },
+                provinces:{
+                    urlKey:"province",
+                    textKey:"地区",
+                    urlValue:"code",
+                    textValue:"name",
+                    showNumber:"11",
+                    data:this.provinces,
+                },
+                tags:{
+                    urlKey:"tags",
+                    textKey:"标签",
+                    urlValue:"name",
+                    textValue:"name",
+                    showNumber:"",
+                    data:this.tags,
+                }
+            }
+
+            return obj;
+        },
         headerIndex(){
             if(this.query.tags == "收购库存"){
                 return 2
-            }else{
+            }else if(this.query.tags == "库存"){
                 return 1
+            }else{
+                return 3
             }
         }
 
     },
     methods: {
         seeMoreProvinces() {
-            this.filterVisible = !this.filterVisible;
+            this.filterVisible = !this.filterVisible
         },
-        typeLink(item) {
-            let link = {};
-            link.page = 1;
-            if (item.code)
-                link.type = item.code;
-            if (this.query.provinceCode)
-                link.provinceCode = this.query.provinceCode;
-            if (this.query.tags)
-                link.tags = encodeURIComponent(this.query.tags);
-            if (this.query.searchStr)
-                link.q = this.query.searchStr;
-            return { name: 'batchList', query: link };
+        setUrl(urlKey,urlValue){
+            if(urlValue == "全部")
+                urlValue = ""
+            let path = this.$route.fullPath
+            this.$router.push({ path: path , query : { [urlKey] : urlValue} })
         },
-        provincesLink(item) {
-            let link = {};
-            link.page = 1;
-            if (item.code)
-                link.provinceCode = item.code;
-            if (this.query.type)
-                link.type = this.query.type;
-            if (this.query.tags)
-                link.tags = encodeURIComponent(this.query.tags);
-            if (this.query.searchStr)
-                link.q = this.query.searchStr;
-            return { name: 'batchList', query: link };
-        },
-        tagsLink(item){
-            let link = {};
-            link.page = 1;
-            if (item.id)
-            // 在这里给name转码
-                link.tags = encodeURIComponent(item.name);
-            if (this.query.type)
-                link.type = this.query.type;
-            if (this.query.provinceCode)
-                link.provinceCode = this.query.provinceCode;
-            if (this.query.searchStr)
-                link.q = this.query.searchStr;
-            return { name: 'batchList', query: link };
+        showAll(index){
+            if(this.$refs.showAll[index].style.display == "none"){
+                this.$refs.showAll[index].style.display = "block"
+                this.$refs.showAllBtn[index].style.display = "none"
+                this.$refs.closeAllBtn[index].style.display = "block"
+            }else{
+                this.$refs.showAll[index].style.display = "none"
+                this.$refs.showAllBtn[index].style.display = "block"
+                this.$refs.closeAllBtn[index].style.display = "none"
+            }
         },
         change() {
-            if (this.$route.query.page) {
-                this.query.page = this.$route.query.page
-            } else {
-                this.query.page = 1;
-            }
-
-            if (this.$route.query.type) {
-                this.query.type = this.$route.query.type
-            } else {
-                this.query.type = "";
-            }
-
-            if (this.$route.query.provinceCode) {
-                this.query.provinceCode = this.$route.query.provinceCode
-
-            } else {
-                this.query.provinceCode = "";
-            }
-            
-            if (this.$route.query.tags) {
-                this.query.tags = decodeURIComponent(this.$route.query.tags)
-            } else {
-                this.query.tags = "";
-            }
-
-            if (this.$route.query.q) {
-                this.query.searchStr = decodeURIComponent(this.$route.query.q)
-            } else {
-                this.query.searchStr = "";
-            }
-
+            this.query.page = this.$route.query.page ? this.$route.query.page :1
+            this.query.type = this.$route.query.type ? this.$route.query.type : ""
+            this.query.provinceCode = this.$route.query.provinceCode ? this.$route.query.provinceCode : ""
+            this.query.tags = this.$route.query.tags ? this.$route.query.tags : ""
+            this.query.searchStr = this.$route.query.q ?this.$route.query.q : ""
         }
     },
     watch: {
@@ -134,16 +123,27 @@ export default {
             this.$store.dispatch(actionTypes.LOAD_BATCHS, this.query);
         }
     },
-    created() {
-        this.change();
-        // 判断收起栏
-        for (let i = 0; i < this.provinces.length; i++) {
-            if (this.provinces[i].code == this.query.provinceCode) {
-                if (i >= 12) {
-                    this.filterVisible = false;
+    mounted() {
+        this.$nextTick(function(){
+            let i = 0;
+            for(var key in this.typeObj){
+               
+                if(this.typeObj[key].showNumber){
+                    let j = 0;
+                    for(var index in this.typeObj[key].data){   
+                       if(this.typeObj[key].data[index][this.typeObj[key].urlValue] == this.$route.query[this.typeObj[key].urlKey]){
+                           if(j > this.typeObj[key].showNumber){
+                                this.$refs.showAll[i].style.display = "block"
+                                this.$refs.showAllBtn[i].style.display = "none"
+                                this.$refs.closeAllBtn[i].style.display = "block"
+                           }
+                       }
+                       j++
+                    }
                 }
+                i++
             }
-        }
+        })
     },
     beforeRouteEnter(to, from, next) {
         next(vm => {
