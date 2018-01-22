@@ -41,48 +41,48 @@ export default {
         batchs() {
             return this.$store.state.batchList.batchs;
         },
-        typeObj(){
+        typeObj() {
             let obj = {
-                types:{
+                types: {
                     // url中的key
-                    urlKey:"type",
+                    urlKey: "type",
                     // 实际显示的key
-                    textKey:"类型",
+                    textKey: "类型",
                     // data中的属性名 代表url中的value
-                    urlValue:"code",
+                    urlValue: "code",
                     // data中的属性名 代表实际显示的value
-                    textValue:"name",
+                    textValue: "name",
                     //  第一行显示的数量  空字符串代表不限制
-                    showNumber:"",
+                    showNumber: "",
                     // 数据
-                    data:this.types,
+                    data: this.types,
                 },
-                provinces:{
-                    urlKey:"province",
-                    textKey:"地区",
-                    urlValue:"code",
-                    textValue:"name",
-                    showNumber:"11",
-                    data:this.provinces,
+                provinces: {
+                    urlKey: "province",
+                    textKey: "地区",
+                    urlValue: "code",
+                    textValue: "name",
+                    showNumber: "11",
+                    data: this.provinces,
                 },
-                tags:{
-                    urlKey:"tags",
-                    textKey:"标签",
-                    urlValue:"name",
-                    textValue:"name",
-                    showNumber:"",
-                    data:this.tags,
+                tags: {
+                    urlKey: "tags",
+                    textKey: "标签",
+                    urlValue: "name",
+                    textValue: "name",
+                    showNumber: "",
+                    data: this.tags,
                 }
             }
 
             return obj;
         },
-        headerIndex(){
-            if(this.query.tags == "收购库存"){
+        headerIndex() {
+            if (this.$route.query.tags == "收购库存") {
                 return 2
-            }else if(this.query.tags == "库存"){
+            } else if (this.$route.query.tags == "库存") {
                 return 1
-            }else{
+            } else {
                 return 3
             }
         }
@@ -92,29 +92,34 @@ export default {
         seeMoreProvinces() {
             this.filterVisible = !this.filterVisible
         },
-        setUrl(urlKey,urlValue){
-            if(urlValue == "全部")
+        setUrl(urlKey, urlValue) {
+            if (urlValue == "全部")
                 urlValue = ""
             let path = this.$route.fullPath
-            this.$router.push({ path: path , query : { [urlKey] : urlValue} })
+            this.$router.push({
+                path: path,
+                query: {
+                    [urlKey]: urlValue
+                }
+            })
         },
-        showAll(index){
-            if(this.$refs.showAll[index].style.display == "none"){
+        showAll(index) {
+            if (this.$refs.showAll[index].style.display == "none") {
                 this.$refs.showAll[index].style.display = "block"
                 this.$refs.showAllBtn[index].style.display = "none"
                 this.$refs.closeAllBtn[index].style.display = "block"
-            }else{
+            } else {
                 this.$refs.showAll[index].style.display = "none"
                 this.$refs.showAllBtn[index].style.display = "block"
                 this.$refs.closeAllBtn[index].style.display = "none"
             }
         },
         change() {
-            this.query.page = this.$route.query.page ? this.$route.query.page :1
+            this.query.page = this.$route.query.page ? this.$route.query.page : 1
             this.query.type = this.$route.query.type ? this.$route.query.type : ""
             this.query.provinceCode = this.$route.query.provinceCode ? this.$route.query.provinceCode : ""
             this.query.tags = this.$route.query.tags ? this.$route.query.tags : ""
-            this.query.searchStr = this.$route.query.q ?this.$route.query.q : ""
+            this.query.searchStr = this.$route.query.q ? this.$route.query.q : ""
         }
     },
     watch: {
@@ -124,21 +129,21 @@ export default {
         }
     },
     mounted() {
-        this.$nextTick(function(){
+        this.$nextTick(function() {
             let i = 0;
-            for(var key in this.typeObj){
-               
-                if(this.typeObj[key].showNumber){
+            for (var key in this.typeObj) {
+
+                if (this.typeObj[key].showNumber) {
                     let j = 0;
-                    for(var index in this.typeObj[key].data){   
-                       if(this.typeObj[key].data[index][this.typeObj[key].urlValue] == this.$route.query[this.typeObj[key].urlKey]){
-                           if(j > this.typeObj[key].showNumber){
+                    for (var index in this.typeObj[key].data) {
+                        if (this.typeObj[key].data[index][this.typeObj[key].urlValue] == this.$route.query[this.typeObj[key].urlKey]) {
+                            if (j > this.typeObj[key].showNumber) {
                                 this.$refs.showAll[i].style.display = "block"
                                 this.$refs.showAllBtn[i].style.display = "none"
                                 this.$refs.closeAllBtn[i].style.display = "block"
-                           }
-                       }
-                       j++
+                            }
+                        }
+                        j++
                     }
                 }
                 i++
