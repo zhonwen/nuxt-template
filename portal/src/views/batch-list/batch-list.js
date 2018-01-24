@@ -85,8 +85,8 @@ export default {
             // } else {
             //     return 3
             // }
-            if (this.$route.query.tags == "库存") {
-                return 1
+            if (this.$route.query.tags == "收购库存") {
+                return 2
             } else {
                 return 3
             }
