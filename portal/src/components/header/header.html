@@ -7,14 +7,14 @@
                 <li :class="[(index == 0)?'active':'']">
                     <router-link to="/">首页</router-link>
                 </li>
+                <li :class="[(index == 3)?'active':'']">
+                    <router-link to="/batchList">全部货源</router-link>
+                </li>
                 <!-- <li :class="[(index == 1)?'active':'']" class="new">
                     <router-link :to="'/batchList?tags=' + '库存'">最新库存</router-link>
                 </li> -->
                 <li :class="[(index == 2)?'active':'']">
                     <router-link :to="'/batchList?tags=' + '收购库存'">求购信息</router-link>
-                </li>
-                <li :class="[(index == 3)?'active':'']">
-                    <router-link to="/batchList">全部货源</router-link>
                 </li>
                 <li :class="[(index == 4)?'active':'']">
                     <router-link to="/about">关于我们</router-link>
