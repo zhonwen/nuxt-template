@@ -7,7 +7,7 @@
                 <span class="time">{{item.publishAbsTime}}</span>
                 <span class="time">{{item.publishTimeFull}}</span>
             </p>
-            <p class="des" v-html="$options.filters.emoji(item.content)"></p>
+            <router-link :to="{ name: 'detail', params: {id : item.id}}" target="_blank" class="des" v-html="$options.filters.emoji(item.content)"></router-link>
             <div v-show="item.tags && item.tags.length > 0" class="tags">
                 <div v-for="tagItem in item.tags" class="tag">
                     <span class="text">{{tagItem}}</span>
@@ -19,7 +19,7 @@
                 <div :id="'item'+itemIndex" class="images" style="margin-left:0 + 'px'">
                     <div class="item" v-for="(img,index) in item.imgs">
                         <div @click="preview(itemIndex,index)">
-                            <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="" >
+                            <img :src="img.url+img.fileId | imgQuality(166,166,100)" alt="">
                         </div>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
         </li>
     </ul>
     <div v-else class="nodata"></div>
-    <el-dialog title="" top="0vh" custom-class="previewDialog" width="1195px"  :visible.sync="dialogVisible" @close="close" @open="open(previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId)">
+    <el-dialog title="" top="0vh" custom-class="previewDialog" width="1195px" :visible.sync="dialogVisible" @close="close" @open="open(previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId)">
         <div>
             <div id="loading" class="loading">
                 <img src="../../assets/images/loading.gif" alt="">
@@ -47,10 +47,10 @@
                 </div>
             </div>
             <div class="right-view">
-                <router-link :to="{ name: 'merchant', params: {id : previewGoods.shopId}}" target="_blank">{{previewGoods.shopName}}</router-link>
+                <router-link :to="{ name: 'merchant', params: {id : previewGoods.shopId}}" target="_blank" class="shopName">{{previewGoods.shopName}}</router-link>
                 <span>{{previewGoods.publishAbsTime}}</span>
                 <span>{{previewGoods.publishTimeFull}}</span>
-                <h3 v-if="!init" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></h3>
+                <router-link class="desc" v-if="!init" :to="{ name: 'detail', params: {id : previewGoods.id}}" target="_blank" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></router-link>
                 <div class="tags">
                     <div v-for="tagItem in previewGoods.tags" class="tag">
                         <span class="text">{{tagItem}}</span>

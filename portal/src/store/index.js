@@ -7,6 +7,7 @@ import getters from './getters'
 import batchList from './batch-list'
 import merchant from './merchant'
 import home from './home'
+import detail from './detail'
 
 Vue.use(Vuex)
 
@@ -15,7 +16,8 @@ export function createStore() {
         modules: {
             batchList,
             merchant,
-            home
+            home,
+            detail
         },
         state: {
 

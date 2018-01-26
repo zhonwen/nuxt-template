@@ -82,7 +82,7 @@
     right: 10px;
     position: absolute;
     top: 0;
-    a{
+    .shopName{
       display: block;
       color:#299efb;
       font-size: 18px;
@@ -92,18 +92,19 @@
       text-overflow:ellipsis;
       white-space: nowrap;
     }
-    span{
-      margin-right: 10px;
-      color: #999;
-      line-height: 25px;
-    }
-    >h3{
+    .desc{
       margin-top: 10px;
       max-height: 220px;
       font-size: 14px;
       color:#666;
       line-height: 20px;
       overflow-y: auto;
+      display: block;
+    }
+    span{
+      margin-right: 10px;
+      color: #999;
+      line-height: 25px;
     }
     .overview{
       position: absolute;
@@ -171,10 +172,10 @@
       left: 188px;
     }
     #prev{
-      background:#DEDEDE; 
+      background:#DEDEDE;
     }
     #next{
-      background:#DEDEDE; 
+      background:#DEDEDE;
     }
   }
 }
@@ -341,7 +342,7 @@
   .tag{
     float: left;
     height: 22px;
-    
+
     background: #FFFAF4;
     border: 1px solid #ECBCAD;
     border-radius: 3px;
