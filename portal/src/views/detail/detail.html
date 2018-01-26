@@ -1,0 +1,45 @@
+<div class="detail">
+    <page-header :index="3"></page-header>
+    <div class="main">
+        <div class="nav">您当前的位置：货清清 > 全部货源 > 商品详情</div>
+        <div class="context">
+            <!-- <div class="left">
+                <div class="bigImg">
+                    <img :src="bigImg.url + bigImg.fileId" alt="">
+                </div>
+                <div class="overview">
+                    <div class="pre_img" style="float:left;">
+                        <i class="el-icon-arrow-left"></i></div>
+                    <div class="imgs">
+                        <div class="item" v-for="(item,index) in goods.imgs" :class="{active:item.active}">
+                            <div class="img">
+                                <img :src="item.url + item.fileId" @click="imgEvent(index)" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next_img" style="float:right;"><i class="el-icon-arrow-right"></i></div>
+                </div>
+            </div> -->
+            <div class="right">
+                <router-link :to="'/merchant/'+ goods.shopId" class="shopName">
+                    {{goods.shopName}}
+                </router-link>
+                <p class="time">{{goods.publishAbsTime}}&nbsp;&nbsp;{{goods.publishTimeFull}}</p>
+                <div v-show="goods.tags && goods.tags.length > 0" class="tags">
+                    <div v-for="tagItem in goods.tags" class="tag">
+                        <span class="text">{{tagItem}}</span>
+                    </div>
+                </div>
+                <div class="description" v-html="$options.filters.emoji(goods.content)"></div>
+                <div class="imgs">
+                    <div class="item" v-for="(item,index) in goods.imgs" :class="{active:item.active}">
+                        <div class="img">
+                            <img :src="item.url + item.fileId" @click="imgEvent(index)" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
