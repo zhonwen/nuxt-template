@@ -76,6 +76,9 @@ function render(req, res) {
     const s = Date.now()
 
     res.setHeader("Content-Type", "text/html")
+        // res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate")
+        // res.setHeader("Pragma", "no-cache")
+        // res.setHeader("Expires", "0")
     res.setHeader("Server", serverInfo)
 
     const handleError = err => {
@@ -118,7 +121,15 @@ function render(req, res) {
 }
 
 app.get('*', isProd ? render : (req, res) => {
-    readyPromise.then(() => render(req, res))
+    // 移动端跳转到h5
+    var deviceAgent = req.headers["user-agent"].toLowerCase();
+    var agentID = deviceAgent.match(/(iphone|ipod|ipad|android)/);
+    if (agentID) {
+        res.redirect('http://h5.huoqingqing.com')
+    } else {
+        readyPromise.then(() => render(req, res))
+    }
+
 })
 
 const port = process.env.PORT || 9090
