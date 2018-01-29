@@ -1,5 +1,5 @@
 <div class="merchant">
-    <page-header :index="1"></page-header>
+    <page-header :index="3"></page-header>
     <div class="main" style="width:1200px;margin:0 auto">
         <div class="nav">您当前的位置：货清清 > 全部货源 > {{merchant.name}}</div>
         <div class="container">
@@ -15,9 +15,9 @@
                     <div v-if="merchant.address" class="address">{{merchant.address}}</div>
                 </div>
             </div>
-        
+
             <goods-list style="margin-top:20px" :goods="merchantBatchs.rows" :showShop="false" :total="merchantBatchs.total"></goods-list>
-        
+
             <div class="pagerBlock">
                 <pager :current="query.page" :pageSize="query.rows" :total="merchantBatchs.total" name="merchant"></pager>
             </div>
