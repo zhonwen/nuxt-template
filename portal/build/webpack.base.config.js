@@ -12,7 +12,7 @@ module.exports = {
     output: {
         path: path.resolve(__dirname, '../dist'),
         publicPath: '/dist/',
-        filename: '[name].18012901074c6139e7f8.js'
+        filename: '[name].18012903074c6139e7f8.js'
     },
     resolve: {
         alias: {
