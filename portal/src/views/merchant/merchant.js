@@ -1,5 +1,5 @@
 import { actionTypes } from '../../store/merchant/merchant-actions'
-import { GoodsList, Pager ,PageHeader} from '../../components'
+import { GoodsList, Pager, PageHeader } from '../../components'
 
 export default {
     name: 'Merchant',
@@ -47,7 +47,7 @@ export default {
             // from.name 为 null
             // 该页面的 beforeRouteEnter 不重新加载数据
             if (from.name) {
-                this.$store.dispatch(actionTypes.INIT_MODULE)
+                vm.$store.dispatch(actionTypes.INIT_MODULE)
             }
         })
     },
