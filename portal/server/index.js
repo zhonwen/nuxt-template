@@ -80,56 +80,54 @@ function render(req, res) {
     res.setHeader("Pragma", "no-cache")
     res.setHeader("Expires", "0")
     res.setHeader("Server", serverInfo)
-
-    const handleError = err => {
-        if (err.url) {
-            res.redirect(err.url)
-        } else if (err.code === 404) {
-            res.status(404).send('404 | Page Not Found')
-        } else {
-            // Render Error Page or Redirect
-            res.status(500).send('500 | Internal Server Error')
-            console.error(`error during render : ${req.url}`)
-            console.error(err.stack)
-        }
-    }
-
-    const context = {
-        title: '货清清', // default title
-        url: req.url
-    }
-    renderer.renderToString(context, (err, html) => {
-        if (err) {
-            return handleError(err)
-        }
-        if (IsOnlineVersion == 'true') {
-            scriptString += '<script>' +
-                'var _hmt = _hmt || [];' +
-                '(function() {' +
-                'var hm = document.createElement("script");' +
-                'hm.src = "https://hm.baidu.com/hm.js?3850a00e0316211afee18063127b6032";' +
-                'var s = document.getElementsByTagName("script")[0];' +
-                's.parentNode.insertBefore(hm, s);' +
-                '})();</script>'
-        }
-        html = html.replace(/<\/head>/, scriptString + '</head>');
-        res.send(html)
-        if (!isProd) {
-            console.log(`whole request: ${Date.now() - s}ms`)
-        }
-    })
-}
-
-app.get('*', isProd ? render : (req, res) => {
-    // 移动端跳转到h5
+        // 移动端跳转到h5
     var deviceAgent = req.headers["user-agent"].toLowerCase();
     var agentID = deviceAgent.match(/(iphone|ipod|ipad|android)/);
     if (agentID) {
         res.redirect('http://h5.huoqingqing.com')
     } else {
-        readyPromise.then(() => render(req, res))
-    }
+        const handleError = err => {
+            if (err.url) {
+                res.redirect(err.url)
+            } else if (err.code === 404) {
+                res.status(404).send('404 | Page Not Found')
+            } else {
+                // Render Error Page or Redirect
+                res.status(500).send('500 | Internal Server Error')
+                console.error(`error during render : ${req.url}`)
+                console.error(err.stack)
+            }
+        }
 
+        const context = {
+            title: '货清清', // default title
+            url: req.url
+        }
+        renderer.renderToString(context, (err, html) => {
+            if (err) {
+                return handleError(err)
+            }
+            if (IsOnlineVersion == 'true') {
+                scriptString += '<script>' +
+                    'var _hmt = _hmt || [];' +
+                    '(function() {' +
+                    'var hm = document.createElement("script");' +
+                    'hm.src = "https://hm.baidu.com/hm.js?3850a00e0316211afee18063127b6032";' +
+                    'var s = document.getElementsByTagName("script")[0];' +
+                    's.parentNode.insertBefore(hm, s);' +
+                    '})();</script>'
+            }
+            html = html.replace(/<\/head>/, scriptString + '</head>');
+            res.send(html)
+            if (!isProd) {
+                console.log(`whole request: ${Date.now() - s}ms`)
+            }
+        })
+    }
+}
+
+app.get('*', isProd ? render : (req, res) => {
+    readyPromise.then(() => render(req, res))
 })
 
 const port = process.env.PORT || 9090
