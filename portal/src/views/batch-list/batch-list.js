@@ -58,7 +58,7 @@ export default {
                     data: this.types,
                 },
                 provinces: {
-                    urlKey: "province",
+                    urlKey: "provinceCode",
                     textKey: "地区",
                     urlValue: "code",
                     textValue: "name",
