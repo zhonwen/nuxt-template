@@ -25,7 +25,10 @@
                 <router-link :to="'/merchant/'+ goods.shopId" target="_blank" class="shopName">
                     {{goods.shopName}}
                 </router-link>
-                <p class="time">{{goods.publishAbsTime}}&nbsp;&nbsp;{{goods.publishTimeFull}}</p>
+                <p class="time">
+                    <!-- <span>{{goods.publishAbsTime}}</span>&nbsp;&nbsp; -->
+                    <span>{{goods.publishTimeFull}}</span>
+                </p>
                 <div v-show="goods.tags && goods.tags.length > 0" class="tags">
                     <div v-for="tagItem in goods.tags" class="tag">
                         <span class="text">{{tagItem}}</span>
