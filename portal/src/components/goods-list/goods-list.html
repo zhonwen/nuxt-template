@@ -4,7 +4,7 @@
             <p class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
                 <span v-if="showShop && (item.provinceName) && (item.cityName)">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
-                <span class="time">{{item.publishAbsTime}}</span>
+                <!-- <span class="time">{{item.publishAbsTime}}</span> -->
                 <span class="time">{{item.publishTimeFull}}</span>
             </p>
             <router-link :to="{ name: 'detail', params: {id : item.id}}" target="_blank" class="des" v-html="$options.filters.emoji(item.content)"></router-link>
@@ -48,7 +48,7 @@
             </div>
             <div class="right-view">
                 <router-link :to="{ name: 'merchant', params: {id : previewGoods.shopId}}" target="_blank" class="shopName">{{previewGoods.shopName}}</router-link>
-                <span>{{previewGoods.publishAbsTime}}</span>
+                <!-- <span>{{previewGoods.publishAbsTime}}</span> -->
                 <span>{{previewGoods.publishTimeFull}}</span>
                 <router-link class="desc" v-if="!init" :to="{ name: 'detail', params: {id : previewGoods.id}}" target="_blank" :alt="previewGoods.content" v-html="$options.filters.emoji(previewGoods.content)"></router-link>
                 <div class="tags">
