@@ -88,7 +88,7 @@ export default {
                 provinceCode: this.form.address[0],
                 cityCode: this.form.address[1]
             }).then(data => {
-                this.form.message = "感谢您的信任</br>我们的库存专家会尽快与您取得联系！"
+                this.form.message = "感谢您的信任，我们会尽快与您取得联系！"
             })
         }
     },

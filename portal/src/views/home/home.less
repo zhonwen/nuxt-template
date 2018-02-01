@@ -3,164 +3,167 @@
   width:100%;
   height: auto;
   min-height: 400px;
-  background: #fff;
+  background: #F3F5F8;
   .top{
     width:100%;
-    height: 560px;
-    background: url("../../assets/images/home-bg.png") no-repeat ;
-    background-size:auto 100%;
+    height: 325px;
+    background: url("../../assets/images/home_back.png") 50% ;
+    background-size:100% auto;
     position: relative;
-    .container{
-      width:1300px;
-      height: 100%;
+   .container{
+      width: 1200x;
+      height: 325px;
+      margin: 0 auto;
       position: relative;
-      margin: atuo;
-      .shadow{
-        height: 460px;
-        width: 100%;
-        background: #000;
-        filter:alpha(opacity=30);
-        -moz-opacity:0.3;
-        -khtml-opacity: 0.3;
-        opacity: 0.3;
-        position: absolute;
-        top:50px;
-        left:0;
-        z-index: 1;
+      .backText1{
+        margin-top: 60px;
+        margin-left: 150px;
+        width: 389px;
+        height: 123px;
+        background: url("../../assets/images/home_back_text.png")
       }
-      .contentDiv{
-        height: 460px;
-        width:@container-width;
+      .backText2{
+        width: 424px;
+        height: 283px;
         position: absolute;
-        top:50px;
-        left:50px;
-        z-index: 5;
-        padding:5px 0;
-        .left{
-          float: left;
-          .big{
-            color:#fff;
-            font-size: 44px;
-            font-weight: bolder;
-            line-height: 56px;
-            margin-top: 30px;
-          }
-          .des{
-            color:#fff;
-            font-size: 26px;
-            line-height: 40px;
-          }
-          .qrcode{
-            width:170px;
-            height: 170px;
-            float: left;
-            background: #fff;
-            margin-top: 70px;
-            background: url("../../assets/images/subscription-qrcode.jpg") no-repeat;
-            background-size: contain;
-          }
-          .mess{
-            width:auto;
-            height: 170px;
-            margin-top: 70px;
-            float: left;
-            margin-left:30px;
-            .scan{
-              font-size: 18px;
-              font-weight: bolder;
-              color:#ff5733;
-              line-height: 24px;
-              text-shadow: 0 0 3px #fff,
-              0 0 10px #fff,
-              0 0 15px #fff;
-              margin-bottom:10px;
-              margin-top:10px;
-            }
-            .verticalLine{
-              width:1px;
-              height: 50px;
-              background: #fff;
-              float: left;
-              margin:0 30px;
-              margin-top: 16px;
-            }
-            .publish{
-              .title{
-                font-size: 22px;
-                line-height: 36px;
-                color:#fff;
-                font-weight: bolder;
-              }
-              .hotter{
-                color:#ff5733;
-                font-weight: bolder;
-                font-size: 36px;
-                line-height: 50px;
-                text-shadow: 0 0 3px #fff,
-                0 0 10px #fff,
-                0 0 15px #fff;
-                margin-right: 16px;
-              }
-              float: left;
-              font-size: 22px;
-              color:#fff;
-            }
-          }
+        right: 0;
+        bottom: 0;
+        background: url("../../assets/images/home_back_text2.png")
+      }
+      .form{
+        width: 600px;
+        height: 100px;
+        margin-left: 77px;
+        margin-top: 13px;
+        border: 1px solid #B7B7B8;
+        border-radius: 10px;
+        .title{
+          font-size: 20px;
+          font-weight: 600;
+          margin-top: 15px;
+          margin-left: 20px;
         }
-        .form{
-          width: 410px;
-          height: 449px;
+        .inputCon{
           background: #fff;
-          float: right;
-          padding:30px;
-          .f-title{
-            font-size: 26px;
-            color:#ff5733;
-            font-weight: bolder;
-            margin-bottom: 10px;
-          }
-          .el-input__inner{
-            border: 1px solid #ddd;
-            color: #666;
-            height: 48px;
-            line-height: 48px;
-            font-size: 14px;
-
-          }
-          .el-cascader{
-            width:100%;
-            font-size: 14px;
-            height: 48px;
-            line-height: 48px;
+          width: 450px;
+          height: 30px;
+          position: relative;
+          margin-top: 13px;
+          margin-left: 20px;
+          .input{
+            width: 150px;
+            float: left;
+            .el-input__inner{
+              outline: none;
+              border-radius: 0px;
+              border-right: none;
+            }
+            .el-input__inner:focus{
+              border-color: #b4bccc;
+            }
+            .el-input__inner:hover{
+              border-color: #b4bccc;
+            }
+          } 
+          .phone{
+            input{
+              // border-right: 1px solid #bfcbd9 !important;
+            }
           }
           .notice{
-            width:100%;
-            height: 80px;
-            color:#fc0e04;
+            position: absolute;
+            top: -30px;
+            left: 140px;
+            color: #fc0e04;
             font-size: 14px;
-            line-height: 24px;
-            padding:8px 0;
           }
           .button{
-            width:100%;
-            height: 54px;
-            line-height: 54px;
-            color:#fff;
-            background:#ff5733;
-            font-weight: bolder;
-            font-size: 24px;
+            background: #FE3229;
+            width: 85px;
+            height: 35px;
+            position: absolute;
+            right: -100px;
+            color: #fff;
             text-align: center;
-            letter-spacing:5px;
-            cursor: pointer;
+            line-height: 35px;
+            border-radius: 13px;
+            font-size: 14px;
           }
           .disable{
-            background: rgb(192, 192, 192);
+            background: silver;
           }
+        }
+      }
+   }
+
+  }
+.qrCode{
+  background: #fff;
+  width: 100%;
+  font-weight: 600;
+  .qrCodeCon{
+    padding: 23px 0 ;
+    
+    width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    .item{
+      float: left;
+      position: relative;
+      width: 560px;
+      height: 210px;
+      margin-left: 25px;
+      .title{
+        width: 144px;
+        height: 37px;
+        background: url("../../assets/images/qrCodeTitle.png");
+        span{
+          color: #fff;
+          font-size: 20px;
+          margin-left: 12px;
+          line-height: 37px;
+        }
+      }
+      .con{
+        line-height: 30px;
+        margin-top: 28px;
+        margin-left: 40px;
+        width: 400px;
+        font-size: 20px;
+        .active{
+          color: #f15938;
+        }
+      }
+      .qrImg{
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        img{
+          width: 125px;
+          height: 125px;
         }
       }
     }
-
+    .borderTop{
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 313px;
+      height: 75px;
+      border-top: 1px solid #94A59F;
+      border-right: 1px solid #94A59F;
+    }
+    .borderBottom{
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 100px;
+      width: 358px;
+      border-bottom: 1px solid #94A59F;
+      border-left: 1px solid #94A59F;
+    }
   }
+}
   .iconList{
     width:900px;
     margin:auto;
