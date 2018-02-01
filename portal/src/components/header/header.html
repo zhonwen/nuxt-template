@@ -7,12 +7,13 @@
                 <li :class="[(index == 0)?'active':'']">
                     <router-link to="/">首页</router-link>
                 </li>
+                <li :class="[(index == 1)?'active':'']">
+                    <div class="new"><img src="../../assets/images/new.png" alt=""></div>
+                    <router-link :to="'/batchList?tags=' + '库存'">库存尾货</router-link>
+                </li>
                 <li :class="[(index == 3)?'active':'']">
                     <router-link to="/batchList">全部货源</router-link>
                 </li>
-                <!-- <li :class="[(index == 1)?'active':'']" class="new">
-                    <router-link :to="'/batchList?tags=' + '库存'">最新库存</router-link>
-                </li> -->
                 <li :class="[(index == 2)?'active':'']">
                     <router-link :to="'/batchList?tags=' + '收购库存'">求购信息</router-link>
                 </li>
@@ -20,9 +21,14 @@
                     <router-link to="/about">关于我们</router-link>
                 </li>
             </ul>
+            <div class="line"></div>
             <div class="search">
-                <input v-model="searchkey" placeholder="请输入关键词查找库存尾货">
+                <input v-model="searchkey" placeholder="请输入要查找的货源">
                 <button @click="search(searchkey)" @keyup.enter="search(searchkey)">搜索</button>
+            </div>
+            <div class="phone">
+                <div class="img"><img src="../../assets/images/head_phone.png" alt=""></div>
+                <div class="text">021-63208558</div>
             </div>
         </div>
     </div>

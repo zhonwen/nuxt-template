@@ -78,15 +78,10 @@ export default {
             return obj;
         },
         headerIndex() {
-            // if (this.$route.query.tags == "收购库存") {
-            //     return 2
-            // } else if (this.$route.query.tags == "库存") {
-            //     return 1
-            // } else {
-            //     return 3
-            // }
             if (this.$route.query.tags == "收购库存") {
                 return 2
+            } else if (this.$route.query.tags == "库存") {
+                return 1
             } else {
                 return 3
             }
