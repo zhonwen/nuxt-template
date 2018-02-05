@@ -84,7 +84,7 @@ function render(req, res) {
     var deviceAgent = req.headers["user-agent"].toLowerCase();
     var agentID = deviceAgent.match(/(iphone|ipod|ipad|android)/);
     if (agentID) {
-        res.redirect('http://h5.huoqingqing.com')
+        res.redirect('http://h5.huoqingqing.com/landing')
     } else {
         const handleError = err => {
             if (err.url) {
