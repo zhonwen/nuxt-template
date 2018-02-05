@@ -39,7 +39,7 @@
                 </div>
                 <div class="imageView">
                     <div>
-                        <img v-if="!init" @load="loading()" :src="previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId" alt="">
+                        <img  v-if="!init && showBigImg" @load="loading()" :src="previewGoods.imgs[activeIndex].url+previewGoods.imgs[activeIndex].fileId" alt="">
                     </div>
                 </div>
                 <div class="changeView" @click="nextImg()" style="right:0;">

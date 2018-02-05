@@ -13,7 +13,8 @@ export default {
             is: 1,
             changePage: false,
             max: Math.ceil(this.total / 48),
-            stop: false
+            stop: false,
+            showBigImg:false
         }
     },
     methods: {
@@ -168,9 +169,11 @@ export default {
             }
         },
         open() {
+            this.showBigImg = true
             addEventListener('keydown', this.keyDown);
         },
         close() {
+            this.showBigImg =false
             removeEventListener('keydown', this.keyDown);
         },
         setLink(is) {
