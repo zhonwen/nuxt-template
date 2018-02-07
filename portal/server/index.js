@@ -84,7 +84,13 @@ function render(req, res) {
     var deviceAgent = req.headers["user-agent"].toLowerCase();
     var agentID = deviceAgent.match(/(iphone|ipod|ipad|android)/);
     if (agentID) {
-        res.redirect('http://h5.huoqingqing.com/landing')
+        // 如果是微信浏览器 则跳转进h5首页
+        if (deviceAgent.match(/MicroMessenger/i) == "micromessenger") {
+            res.redirect('http://h5.huoqingqing.com/')
+        }else{
+            res.redirect('http://h5.huoqingqing.com/landing')
+        }
+        
     } else {
         const handleError = err => {
             if (err.url) {
