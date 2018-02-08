@@ -33,6 +33,7 @@
         "vuex-router-sync": "^5.0.0"
     },
     "devDependencies": {
+        "font-awesome": "^4.7.0",
         "element-ui": "^2.0.5",
         "jquery": "^3.1.1",
         "autoprefixer": "^7.1.6",
