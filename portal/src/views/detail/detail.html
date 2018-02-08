@@ -29,6 +29,9 @@
                     <!-- <span>{{goods.publishAbsTime}}</span>&nbsp;&nbsp; -->
                     <span>{{goods.publishTimeFull}}</span>
                 </p>
+                <div v-if="goods.id" class="bdsharebuttonbox share" data-bd-bind="1508912358705">
+                    <a class="bds_more " data-cmd="more"><span class="icon fa fa-share-square-o img"></span>&nbsp;分享</a>
+                </div>
                 <div v-show="goods.tags && goods.tags.length > 0" class="tags">
                     <div v-for="tagItem in goods.tags" class="tag">
                         <span class="text">{{tagItem}}</span>
