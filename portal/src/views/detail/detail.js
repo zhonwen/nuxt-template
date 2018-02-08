@@ -47,11 +47,13 @@ export default {
                 }]
             }
     
-             //百度分享重置初始化
-             if (window._bd_share_main) {
-    
-                window._bd_share_main.init();
-            }
+            setTimeout(() => {
+                 //百度分享重置初始化
+                if (window._bd_share_main) {
+        
+                    window._bd_share_main.init();
+                }
+            }, 0);
         });
 
     },
