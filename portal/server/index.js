@@ -118,7 +118,7 @@ function render(req, res) {
                     'var _hmt = _hmt || [];' +
                     '(function() {' +
                     'var hm = document.createElement("script");' +
-                    'hm.src = "https://hm.baidu.com/hm.js?3850a00e0316211afee18063127b6032";' +
+                    'hm.src = "https://hm.baidu.com/hm.js?9afab0c7a88b852b94fa174e75a3c66c";' +
                     'var s = document.getElementsByTagName("script")[0];' +
                     's.parentNode.insertBefore(hm, s);' +
                     '})();</script>'
