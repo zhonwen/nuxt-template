@@ -53,9 +53,45 @@
             </div>
         </div>
     </div>
-    <ul class="iconList">
+    <!-- <ul class="iconList">
         <li><i class="icon home1"></i>搭建平台</li>
         <li><i class="icon home2"></i>供求信息</li>
         <li><i class="icon home3"></i>帮清库存</li>
-    </ul>
+    </ul> -->
+    <div class="main">
+        <div class="information">
+            <div class="left item">
+                <div class="title">
+                    <div class="titleCon">
+                        <div class="h1">最新库存尾货</div>
+                        <div class="text" @click="linkTags('库存')">查看全部>></div>
+                    </div>
+                </div>
+                <div class="con">
+                    <div class="data" v-for="item in inventory.rows"  @click="linkDetail(item.id)">
+                        <span class="time">【{{item.publishAbsTime}}】</span>
+                        <span class="text" v-html="$options.filters.emoji(item.content)"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="right item">
+                <div class="title">
+                    <div class="titleCon">
+                        <div class="h1">最新求购信息</div>
+                        <div class="text" @click="linkTags('收购库存')">查看全部>></div>
+                    </div>
+                </div>
+                <div class="con">
+                    <div class="data" v-for="item in purchase.rows" @click="linkDetail(item.id)">
+                        <span class="time">【{{item.publishAbsTime}}】</span>
+                        <span class="text" v-html="$options.filters.emoji(item.content)"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 类型简介 -->
+        <type-intro title="女装" type="10" :data="womenWear.rows"></type-intro>
+        <type-intro title="男装" type="11" :data="menWear.rows"></type-intro>
+        <type-intro title="童装" type="12" :data="childrenWear.rows"></type-intro>
+    </div>
 </div>

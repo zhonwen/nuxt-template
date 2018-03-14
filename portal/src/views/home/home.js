@@ -1,6 +1,7 @@
 import { actionTypes } from '../../store/home/home-actions'
 import { PageHeader } from '../../components'
 import commomService from '../../services/common'
+import TypeIntro from './typeIntro/index.vue'
 export default {
     name: 'Home',
     data() {
@@ -12,11 +13,49 @@ export default {
                 message: '',
                 showButton: true
             },
-            options: []
+            options: [],
+            query: {
+                page: 1,
+                rows: 48,
+                provinceCode: '',
+                cityCode: '',
+                type: '',
+                tags: '',
+                searchStr: '',
+            }
         }
     },
     components: {
-        PageHeader
+        PageHeader,
+        TypeIntro
+    },
+    computed: {
+        totalCounting() {
+            return this.$store.state.home.totalCounting
+        },
+        todayCounting() {
+            return this.$store.state.home.todayCounting
+        },
+        // 库存
+        inventory(){
+            return this.$store.state.home.inventory;
+        },
+        // 求购
+        purchase (){
+            return this.$store.state.home.purchase;
+        },
+        // 女装
+        womenWear(){
+            return this.$store.state.home.womenWear;
+        },
+        // 男装
+        menWear(){
+            return this.$store.state.home.menWear;
+        },
+        // 童装
+        childrenWear(){
+            return this.$store.state.home.childrenWear;
+        }
     },
     mounted() {
         commomService.loadZone().then(data => {
@@ -44,14 +83,6 @@ export default {
             })
             this.options = arr
         })
-    },
-    computed: {
-        totalCounting() {
-            return this.$store.state.home.totalCounting
-        },
-        todayCounting() {
-            return this.$store.state.home.todayCounting
-        }
     },
     watch: {
 
@@ -90,6 +121,12 @@ export default {
             }).then(data => {
                 this.form.message = "感谢您的信任，我们会尽快与您取得联系！"
             })
+        },
+        linkTags(tags){
+            this.$router.push({ name: "batchList", query: { tags: tags }})
+        },
+        linkDetail(id){
+            this.$router.push({ name: "detail", params: { id: id }})
         }
     },
     beforeRouteEnter(to, from, next) {
