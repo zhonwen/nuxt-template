@@ -1,0 +1,73 @@
+@import '../../../styles/variables.less';
+
+.typeIntro{
+  font-size: 16px;
+  background: #fff;
+  margin-top: 17px;
+  .title{
+    height: 58px;
+    padding: 9px 0 8px;
+    .titleCon{
+      height: 41px;
+      line-height: 41px;
+      padding: 0 32px 0 20px;
+      border-left: 6px solid #ff5733;
+      .h1{
+        float: left;
+        font-size: 32px;
+        font-weight: 600;
+        color: rgb(45, 45, 45);
+      }
+      .button{
+        float: right;
+        cursor:pointer;
+      }
+      .button:hover{
+        color: #ff5733;
+      }
+    }
+  }
+  .con{
+    overflow: hidden;
+    .img{
+      img{
+        display: block;
+        width: 100%;
+      }
+    }
+    .item{
+      float: left;
+      width: 296.25px;
+      height: 375.58px;
+      margin-left: 5px;
+      background-size:cover;
+      position: relative;
+      cursor:pointer;
+      .link{
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        color: #eee;
+        height: 116px;
+        font-size: 16px;
+        padding: 8px 15px 12px;
+        .con{
+          position: relative;
+          height: 100%;
+          width: 100%;
+          .text{
+            overflow: hidden;
+            line-height: 26px;
+            height: 80px;
+          }
+          .time{
+            position: absolute;
+            bottom: 0;
+            right: 0;
+          }
+        }
+      }
+    }
+  }
+}

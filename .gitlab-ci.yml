@@ -18,6 +18,43 @@ build:
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $TEST_IMAGE
 
+release-test-image:
+  stage: release
+  script:
+    - docker tag $TEST_IMAGE $RELEASE_IMAGE
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker push $RELEASE_IMAGE
+  when: manual
+  only:
+    - develop
+deploy-test-staging:
+  image: ubuntu:xenial
+  stage: deploy
+  before_script:
+    # Install ssh-agent if not already installed, it is required by Docker.
+    # (change apt-get to yum if you use a CentOS-based image)
+    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
+
+    # Run ssh-agent (inside the build environment)
+    - eval $(ssh-agent -s)
+
+    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+
+    # In order to properly check the server's host key, assuming you created the
+    # SSH_SERVER_HOSTKEYS variable previously.
+    - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts'
+  script:
+    - export DOCKER_IMAGE=$RELEASE_IMAGE
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
+  environment:
+    name: staging
+    url: https://moments.test.tianxiapai.com
+  when: manual
+  only:
+    - develop
+
 release-image:
   stage: release
   script:
