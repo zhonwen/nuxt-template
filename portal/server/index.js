@@ -88,7 +88,7 @@ function render(req, res) {
         if (deviceAgent.match(/MicroMessenger/i) == "micromessenger") {
             res.redirect('http://h5.huoqingqing.com/')
         }else{
-            res.redirect('http://h5.huoqingqing.com/landing')
+            res.redirect('http://h5.huoqingqing.com/')
         }
         
     } else {
