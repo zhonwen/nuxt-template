@@ -10,6 +10,7 @@ variables:
   TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
   RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
   TENCENTYUN_RELEASE_IMAGE: $TENCENTYUN_REGISTRY_IMAGE:latest
+  PRODUCTION_RELEASE_IMAGE: $PRODUCTION_REGISTRY_IMAGE:latest
 
 build:
   stage: build
@@ -70,6 +71,21 @@ tencentyun_release-image:
     - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
     - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
     - docker push $TENCENTYUN_RELEASE_IMAGE
+  when: manual
+  only:
+    - master
+    
+deploy-production_push-image:
+  stage: release
+  environment:
+    name: production
+    url: https://huoqingqing.com/
+  script:
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker pull $TEST_IMAGE
+    - docker tag $TEST_IMAGE $PRODUCTION_RELEASE_IMAGE
+    - docker login -u $PRODUCTION_REGISTRY_USERNAME -p $PRODUCTION_REGISTRY_PASSWORD $PRODUCTION_REGISTRY
+    - docker push $PRODUCTION_RELEASE_IMAGE
   when: manual
   only:
     - master
