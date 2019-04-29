@@ -1,12 +1,20 @@
 <div>
     <ul v-if="goods && goods.length" class="goods-list">
         <li v-for="(item,itemIndex) in goods" :key="item.id">
-            <p class="top">
+            <div class="top">
                 <router-link :to="{ name: 'merchant', params: {id : item.shopId}}" target="_blank">{{item.shopName}}</router-link>
                 <span v-if="showShop && (item.provinceName) && (item.cityName)">({{item.provinceName}} &nbsp; {{item.cityName}})</span>
                 <!-- <span class="time">{{item.publishAbsTime}}</span> -->
                 <span class="time">{{item.publishTimeFull}}</span>
-            </p>
+
+                <el-popover placement="bottom" width="210" trigger="click">
+                    <span style="font-size:14px;">打开微信扫一扫，立即咨询！</span>
+                    <canvas class="canvas" ref="canvas"></canvas>
+                    <div slot="reference" class="name-right" @click="qrCode(itemIndex,item.id)">
+                        查看电话号码
+                    </div>
+                </el-popover>
+            </div>
             <router-link :to="{ name: 'detail', params: {id : item.id}}" target="_blank" class="des" v-html="$options.filters.emoji(item.content)"></router-link>
             <div v-show="item.tags && item.tags.length > 0" class="tags">
                 <div v-for="tagItem in item.tags" class="tag">

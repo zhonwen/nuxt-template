@@ -39,16 +39,31 @@
 .backTopCon{
   position: absolute;
   top: 0;
-  right: 15px;
+  right: calc(~"(100% - 1200px)/2 - 62px");
   width: 52px;
 }
 
-.backTop{
+.line-con{
   position: fixed;
   bottom: 52px;
-  height: 52px;
-  width: 52px;
+  width: 54px;
   text-align: center;
+  border: 1px solid #ccc;
+  border-bottom: none;
+}
+
+.con{
+  width: 52px;
+  height: 52px;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+}
+
+.share-con{
+
+}
+
+.backTop{
   cursor:pointer;
 }
 
@@ -60,17 +75,15 @@
   background: #fff;
   color: #7f7f7f;
 }
-
-#backTopHover{
-  display: none;
+#backTop:hover:before{
+  content:"返回顶部";
+}
+#backTop:hover{
   background: rgb(255, 238, 241);
   color:rgb(255, 68, 102);
   font-size: 14px;
-  padding: 10px;
-}
-
-#backTopHover:after{
-  content:"返回顶部";
+  padding: 5px 10px;
+  line-height: 20px;
 }
 
 .main{

@@ -1,6 +1,8 @@
 import { actionTypes } from '../../store/detail/detail-actions'
 import { PageHeader } from '../../components'
 import goodsService from '../../services/goods'
+import QRCode from 'qrcode'
+import {url} from "../../assets/config";
 
 export default {
     name: 'detail',
@@ -22,6 +24,14 @@ export default {
         },
         getActiveData(index) {
 
+        },
+        qrCode(){
+            var canvas = this.$refs.canvas
+            QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/detail?id=${this.$route.params.id}`, function (error) {
+                if (error){
+                    
+                }
+            })
         }
     },
     watch:{

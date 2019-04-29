@@ -26,7 +26,7 @@ export function createApp() {
         methods: {
             preFetch({ store, route }) {
                 return store.dispatch(actionTypes.INIT_MODULE)
-            }
+            },
         },
         watch: {
             '$route' (to, from) {
@@ -45,8 +45,6 @@ export function createApp() {
         },
         mounted() {
             this.isMounted = true;
-            
-            Vue.backTop();
         },
         router,
         store,

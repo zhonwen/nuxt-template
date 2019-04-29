@@ -1,3 +1,6 @@
+import QRCode from 'qrcode'
+import {url} from "../../assets/config";
+
 export default {
     name: 'GoodsList',
     props: ['goods', 'showShop', 'total'],
@@ -18,6 +21,14 @@ export default {
         }
     },
     methods: {
+        qrCode(index,id){
+            var canvas = this.$refs.canvas[index]
+            QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/detail?id=${id}`, function (error) {
+                if (error){
+                    
+                }
+            })
+        },
         loading() {
             if (this.stop) {
                 return;

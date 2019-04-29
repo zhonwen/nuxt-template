@@ -1,5 +1,7 @@
 import { actionTypes } from '../../store/merchant/merchant-actions'
 import { GoodsList, Pager, PageHeader } from '../../components'
+import QRCode from 'qrcode'
+import {url} from "../../assets/config";
 
 export default {
     name: 'Merchant',
@@ -36,6 +38,14 @@ export default {
         handleCurrentChange(val) {
             this.query.page = val
             this.$store.dispatch(actionTypes.LOAD_MERCHANT_BATCHS, this.query);
+        },
+        qrCode(){
+            var canvas = this.$refs.canvas
+            QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/shop?shopId=${this.$route.params.id}`, function (error) {
+                if (error){
+                    
+                }
+            })
         }
     },
     created() {
