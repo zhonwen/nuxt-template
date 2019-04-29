@@ -6,12 +6,12 @@ import { createRouter } from './router'
 import Utils from './components/utils'
 import { sync } from 'vuex-router-sync'
 import { PageFooter } from './components'
-// import ElementUI from 'element-ui'
+import ElementUI from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
 import 'font-awesome/css/font-awesome.css'
 
 Vue.use(Utils)
-// Vue.use(ElementUI)
+Vue.use(ElementUI)
 
 export function createApp() {
     const store = createStore()
