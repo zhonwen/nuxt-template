@@ -22,7 +22,8 @@ export default {
     },
     methods: {
         qrCode(index,id){
-            var canvas = this.$refs.canvas[index]
+            console.log(this.$refs['canvas' + id])
+            var canvas = this.$refs['canvas' + id][0]
             QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/detail?id=${id}`, function (error) {
                 if (error){
                     
