@@ -109,6 +109,7 @@ function render(req, res) {
             title: '货清清', // default title
             url: req.url
         }
+        console.log("执行")
         renderer.renderToString(context, (err, html) => {
             if (err) {
                 return handleError(err)
