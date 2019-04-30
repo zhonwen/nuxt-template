@@ -19,33 +19,45 @@ export default {
                 type: '',
                 tags: '',
                 searchStr: '',
+
+                types:'',
+                newTags:'',
+                theme:''
             }
         }
     },
     computed: {
+        theme(){
+            let obj = [
+                { code: '', name: '全部' },
+                { code: '我有好货', name: '好货' },
+                { code: '我要求购', name: '求购' }
+            ]
+            return  obj
+        },
         types() {
-            let newTypes = this.$store.state.batchList.types;
+            let newTypes =this.$store.state.batchList.types
             let all = [{ code: '', name: '全部' }]
             return all.concat(newTypes)
         },
-        provinces() {
-            let newProvinces = this.$store.state.batchList.provinces;
+        newTags() {
+            let newTypes =this.$store.state.batchList.tags
             let all = [{ code: '', name: '全部' }]
-            return all.concat(newProvinces)
+            return all.concat(newTypes)
         },
-        tags() {
-            let newtags = this.$store.state.batchList.tags;
-            let all = [{ id: '', name: '全部' }]
-            return all.concat(newtags)
+        provinceCode() {
+            let newTypes =this.$store.state.batchList.provinces
+            let all = [{ code: '', name: '全部' }]
+            return all.concat(newTypes)
         },
         batchs() {
             return this.$store.state.batchList.batchs;
         },
         typeObj() {
             let obj = {
-                types: {
+                theme:{
                     // url中的key
-                    urlKey: "type",
+                    urlKey: "theme",
                     // 实际显示的key
                     textKey: "类型",
                     // data中的属性名 代表url中的value
@@ -55,40 +67,45 @@ export default {
                     //  第一行显示的数量  空字符串代表不限制
                     showNumber: "",
                     // 数据
+                    data: this.theme,
+                },
+                types: {
+                    // url中的key
+                    urlKey: "types",
+                    // 实际显示的key
+                    textKey: "分类",
+                    // data中的属性名 代表url中的value
+                    urlValue: "name",
+                    // data中的属性名 代表实际显示的value
+                    textValue: "name",
+                    //  第一行显示的数量  空字符串代表不限制
+                    showNumber: "",
+                    // 数据
                     data: this.types,
                 },
-                provinces: {
+                newTags: {
+                    urlKey: "newTags",
+                    textKey: "标签",
+                    urlValue: "name",
+                    textValue: "name",
+                    showNumber: "11",
+                    data: this.newTags,
+                },
+                provinceCode: {
                     urlKey: "provinceCode",
                     textKey: "地区",
                     urlValue: "code",
                     textValue: "name",
-                    showNumber: "11",
-                    data: this.provinces,
-                },
-                tags: {
-                    urlKey: "tags",
-                    textKey: "标签",
-                    urlValue: "name",
-                    textValue: "name",
-                    showNumber: "",
-                    data: this.tags,
+                    showNumber: "14",
+                    data: this.provinceCode,
                 }
             }
 
             return obj;
         },
-        headerIndex() {
-            if (this.$route.query.tags == "收购库存") {
-                return 2
-            } else if (this.$route.query.tags == "库存") {
-                return 1
-            } else {
-                return 3
-            }
-        }
-
     },
     methods: {
+
         seeMoreProvinces() {
             this.filterVisible = !this.filterVisible
         },
@@ -116,9 +133,13 @@ export default {
         },
         change() {
             this.query.page = this.$route.query.page ? this.$route.query.page : 1
-            this.query.type = this.$route.query.type ? this.$route.query.type : ""
+
+            this.query.types = this.$route.query.types ? this.$route.query.types : ""
+            this.query.newTags = this.$route.query.newTags ? this.$route.query.newTags : ""
+            this.query.theme = this.$route.query.theme ? this.$route.query.theme : ""
             this.query.provinceCode = this.$route.query.provinceCode ? this.$route.query.provinceCode : ""
-            this.query.tags = this.$route.query.tags ? this.$route.query.tags : ""
+
+
             this.query.searchStr = this.$route.query.q ? this.$route.query.q : ""
         }
     },

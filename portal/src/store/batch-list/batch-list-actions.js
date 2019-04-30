@@ -11,19 +11,19 @@ import goodsService from '../../services/goods'
 import commonService from '../../services/common'
 
 export const loadTypes = ({ commit }) => {
-    return commonService.loadTypes().then(types => {
+    return commonService.loadTypetag().then(types => {
         commit(mutationTypes.SET_TYPES, types);
     });
 }
 
 export const loadtags = ({ commit }) => {
-    return commonService.loadTags("goodsTag").then(tags => {
+    return commonService.loadTypes().then(tags => {
         commit(mutationTypes.SET_GOODS_TAGS, tags);
     });
 }
 
 export const loadProvinces = ({ commit }) => {
-    return commonService.loadProvince().then(provinces => {
+    return commonService.loadZone().then(provinces => {
         commit(mutationTypes.SET_PROVINCES, provinces);
     });
 }
@@ -44,6 +44,10 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
         type: '',
         tags: '',
         searchStr: '',
+
+        types:'',
+        newTags:'',
+        theme:''
     }
 
     if (rootState.route.query.page) {
@@ -52,10 +56,10 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
         query.page = 1;
     }
 
-    if (rootState.route.query.type) {
-        query.type = rootState.route.query.type
+    if (rootState.route.query.types) {
+        query.types = rootState.route.query.types
     } else {
-        query.type = "";
+        query.types = "";
     }
 
     if (rootState.route.query.provinceCode) {
@@ -65,10 +69,16 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
         query.provinceCode = "";
     }
 
-    if (rootState.route.query.tags) {
-        query.tags = rootState.route.query.tags
+    if (rootState.route.query.newTags) {
+        query.newTags = rootState.route.query.newTags
     } else {
-        query.tags = "";
+        query.newTags = "";
+    }
+
+    if (rootState.route.query.theme) {
+        query.theme = rootState.route.query.theme
+    } else {
+        query.theme = "";
     }
 
     if (rootState.route.query.q) {
@@ -76,7 +86,6 @@ export const initModule = ({ state, dispatch, commit, rootState }) => {
     } else {
         query.searchStr = "";
     }
-
 
     return Promise.all([
         dispatch(actionTypes.LOAD_TYPES),

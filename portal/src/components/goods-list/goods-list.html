@@ -8,7 +8,7 @@
                 <span class="time">{{item.publishTimeFull}}</span>
 
                 <el-popover placement="bottom" width="280" trigger="click" popper-class="zixun">
-                    <span style="font-size:14px;">打开微信扫一扫，立即咨询！</span>
+                    <span>打开微信扫一扫，立即咨询！</span>
                     <canvas class="canvas" :ref="'canvas' + item.id"></canvas>
                     <div slot="reference" class="name-right" @click="qrCode(itemIndex,item.id)">
                         我要咨询

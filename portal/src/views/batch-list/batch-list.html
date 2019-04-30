@@ -1,12 +1,14 @@
 <div class="batch-list">
-    <page-header :index="headerIndex"></page-header>
+    <page-header :index="3"></page-header>
     <div class="main">
             
         <div class="nav" v-if="query.tags == '收购库存'">您当前的位置：货清清 > 全部货源 > 收购库存</div>
         <div class="nav" v-else-if="query.tags == '库存'">您当前的位置：货清清 > 全部货源 > 库存</div>
         <div class="nav" v-else>您当前的位置：货清清 > 全部货源</div>
         <div class="container containerMargin">
+
             <div class="types">
+
                 <div class="filter" v-for="(obj,key,index) in typeObj">
                     <div class="name">{{obj.textKey}}</div>
                     <div class="values">
@@ -24,12 +26,13 @@
                         </div>
                     </div>
                 </div>
+
             </div>
     
-            <goods-list style="margin-top:20px" :goods="batchs.rows" :showShop="true" :total="batchs.total"></goods-list>
+            <goods-list v-if="batchs" style="margin-top:20px" :goods="batchs.rows" :showShop="true" :total="batchs.total"></goods-list>
     
             <div class="pagerBlock">
-                <pager :current="query.page" :pageSize="query.rows" :total="batchs.total" name="batchList"></pager>
+                <pager v-if="batchs" :current="query.page" :pageSize="query.rows" :total="batchs.total" name="batchList"></pager>
             </div>
     
         </div>

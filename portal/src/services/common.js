@@ -1,12 +1,31 @@
 import Fetch from './api'
 
 export default {
-    //获取商品类型
-    loadTypes() {
-        return Fetch('POST', `/pub/common/type/goods/2`).then((response) => {
+
+
+    loadTypetag() {
+        return Fetch('POST', `/pub/common/goodsTypetag/get`).then((response) => {
             return response
         })
     },
+
+    loadTypes() {
+        return Fetch('POST', `/pub/common/goodsNewtag/get`).then((response) => {
+            return response
+        })
+    },
+
+    loadZone() {
+        return Fetch('POST', `/pub/common/zone/province`).then((response) => {
+            return response
+        })
+    },
+
+
+
+
+
+
     //获取省类型
     loadProvince() {
         return Fetch('POST', `/pub/common/zone/province`).then((response) => {
