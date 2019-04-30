@@ -14,7 +14,7 @@ export default {
     },
     methods: {
       linkType(){
-        this.$router.push({ name: "batchList", query: { type: this.type }})
+        this.$router.push({ name: "batchList", query: { types: this.type }})
       },
       linkDetail(id){
         this.$router.push({ name: "detail", params: { id: id }})

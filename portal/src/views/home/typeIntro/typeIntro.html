@@ -7,8 +7,8 @@
     </div>
     <div class="con">
         <div style="margin-left:0;" class="img item" @click="linkType">
-            <img v-if="type == 10" src="../../../assets/images/womenWear.png" alt="">
-            <img v-else-if="type == 11" src="../../../assets/images/menWear.png" alt="">
+            <img v-if="type == '女装'" src="../../../assets/images/womenWear.png" alt="">
+            <img v-else-if="type == '男装'" src="../../../assets/images/menWear.png" alt="">
             <img v-else src="../../../assets/images/childrenWear.png" alt="">
         </div>
         <div class="item" v-for="item in data" :style="{backgroundImage:'url('+ item.cover +')'}"  @click="linkDetail(item.id)">

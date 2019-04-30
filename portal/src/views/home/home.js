@@ -122,8 +122,8 @@ export default {
                 this.form.message = "感谢您的信任，我们会尽快与您取得联系！"
             })
         },
-        linkTags(tags){
-            this.$router.push({ name: "batchList", query: { tags: tags }})
+        linkTags(theme){
+            this.$router.push({ name: "batchList", query: { theme: theme }})
         },
         linkDetail(id){
             this.$router.push({ name: "detail", params: { id: id }})

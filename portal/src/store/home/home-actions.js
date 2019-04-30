@@ -45,7 +45,7 @@ export const loadInventory = ({ commit }) => {
     let query = {
         page:1,
         rows:6,
-        tags:"库存"
+        theme:"我有好货"
     }
     return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_INVENTORY, batches);
@@ -56,7 +56,7 @@ export const loadPurchase  = ({ commit }) => {
     let query = {
         page:1,
         rows:6,
-        tags:"收购库存"
+        theme:"我要求购"
     }
     return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_PURCHASE, batches);
@@ -67,7 +67,7 @@ export const loadWomenWear = ({ commit }) => {
     let query = {
         page:1,
         rows:3,
-        type:10
+        types:"女装"
     }
     return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_WOMENWEAR, batches);
@@ -78,7 +78,7 @@ export const loadMenWear = ({ commit }) => {
     let query = {
         page:1,
         rows:3,
-        type:11
+        types:"男装"
     }
     return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_MENWEAR, batches);
@@ -89,7 +89,7 @@ export const loadChildrenWear = ({ commit }) => {
     let query = {
         page:1,
         rows:3,
-        type:12
+        types:"童装"
     }
     return goodsService.loadGoodsList(query).then(batches => {
         commit(mutationTypes.SET_CHILDRENWEAR, batches);

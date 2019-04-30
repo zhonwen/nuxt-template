@@ -70,7 +70,7 @@
                 <div class="title">
                     <div class="titleCon">
                         <div class="h1">最新库存尾货</div>
-                        <div class="text" @click="linkTags('库存')">查看全部>></div>
+                        <div class="text" @click="linkTags('我有好货')">查看全部>></div>
                     </div>
                 </div>
                 <div class="con">
@@ -84,7 +84,7 @@
                 <div class="title">
                     <div class="titleCon">
                         <div class="h1">最新求购信息</div>
-                        <div class="text" @click="linkTags('收购库存')">查看全部>></div>
+                        <div class="text" @click="linkTags('我要求购')">查看全部>></div>
                     </div>
                 </div>
                 <div class="con">
@@ -96,8 +96,8 @@
             </div>
         </div>
         <!-- 类型简介 -->
-        <type-intro title="女装" type="10" :data="womenWear.rows"></type-intro>
-        <type-intro title="男装" type="11" :data="menWear.rows"></type-intro>
-        <type-intro title="童装" type="12" :data="childrenWear.rows"></type-intro>
+        <type-intro title="女装" type="女装" :data="womenWear.rows"></type-intro>
+        <type-intro title="男装" type="男装" :data="menWear.rows"></type-intro>
+        <type-intro title="童装" type="童装" :data="childrenWear.rows"></type-intro>
     </div>
 </div>
