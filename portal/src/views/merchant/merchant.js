@@ -41,7 +41,7 @@ export default {
         },
         qrCode(){
             var canvas = this.$refs.canvas
-            QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/shop?shopId=${this.$route.params.id}`, function (error) {
+            QRCode.toCanvas(canvas, `${url().shareUrl}?wechatShare=/shop?shopId=${this.$route.params.id}&t=p2w`, function (error) {
                 if (error){
                     
                 }
