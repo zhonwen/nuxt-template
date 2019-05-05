@@ -17,11 +17,13 @@
 
             </div>
             <router-link :to="{ name: 'detail', params: {id : item.id}}" target="_blank" class="des" v-html="$options.filters.emoji(item.content)"></router-link>
-            <div v-show="item.tags && item.tags.length > 0" class="tags">
-                <div v-for="tagItem in item.tags" class="tag">
+            
+            <div v-show="item.newTags && item.newTags.length > 0" class="tags">
+                <div v-for="tagItem in item.newTags" class="tag">
                     <span class="text">{{tagItem}}</span>
                 </div>
             </div>
+
             <div class="imageContainer">
                 <div v-show="item.showLeft" @click="pre(itemIndex)" class="change i-pre"><i class="el-icon-arrow-left"></i></div>
                 <div v-show="(item.showRight) && item.imgs && item.imgs.length >= 7" @click="next(itemIndex)" class="change i-next"><i class="el-icon-arrow-right"></i></div>
