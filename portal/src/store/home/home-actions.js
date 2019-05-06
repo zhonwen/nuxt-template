@@ -27,14 +27,14 @@ export const loadTotoalGoods = ({ commit, state, dispatch }) => {
 
 export const initModule = ({ dispatch }) => {
     return Promise.all([
-        dispatch(actionTypes.LOAD_TOTALGOODS),
-        dispatch(actionTypes.LOAD_TODAYGOODS),
+        // dispatch(actionTypes.LOAD_TOTALGOODS),
+        // dispatch(actionTypes.LOAD_TODAYGOODS),
 
         dispatch(actionTypes.LOAD_INVENTORY),
         dispatch(actionTypes.LOAD_PURCHASE),
-        dispatch(actionTypes.LOAD_WOMENWEAR),
-        dispatch(actionTypes.LOAD_MENWEAR),
-        dispatch(actionTypes.LOAD_CHILDRENWEAR),
+        // dispatch(actionTypes.LOAD_WOMENWEAR),
+        // dispatch(actionTypes.LOAD_MENWEAR),
+        // dispatch(actionTypes.LOAD_CHILDRENWEAR),
     ]).then(() => {
 
     })
