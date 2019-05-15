@@ -90,6 +90,9 @@ export default {
             $('html ,body').animate({ scrollTop: 0 }, 300);
         }
 
-        
+        Vue.prototype.$openKefu = function(){
+            window.__KefuObj__.clickButton()
+        }
+
     },
 }
