@@ -91,7 +91,7 @@ export default {
         }
 
         Vue.prototype.$openKefu = function(){
-            window.__KefuObj__.clickButton()
+            window.openkf({"appId":"2c91808d66ec95be","type":"yk"})
         }
 
     },
