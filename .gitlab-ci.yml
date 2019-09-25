@@ -1,5 +1,10 @@
 image: docker:latest
 
+services:
+  - name: docker:dind
+    command: ["--registry-mirror=https://registry.docker-cn.com"]
+
+
 stages:
   - build
   - release
