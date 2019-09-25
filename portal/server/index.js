@@ -14,6 +14,15 @@ const IsOnlineVersion = process.env.IS_ONLINE_VERSION
 
 const app = express()
 
+//通过req的hearers来获取客户端ip
+var getIp = function(req) {
+    var ip = req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || req.connection.remoteAddres || req.socket.remoteAddress || '';
+    if(ip.split(',').length>0){
+        ip = ip.split(',')[0];
+    }
+    return ip;
+}
+
 var proxyTable = {
     '/pub': {
         target: process.env.MOMENTS_API_URL ? process.env.MOMENTS_API_URL : 'https://test.tianxiapai.com',
@@ -28,9 +37,12 @@ Object.keys(proxyTable).forEach(function(context) {
     }
     options.changeOrigin = true
     options.pathRewrite = function(path, req) {
-        console.log('[PROXY API]: ', path)
+        console.log('ippppp2:',getIp(req))
+        req.headers["x-forwarded-for"]=getIp(req)
+        console.log('[PROXY API]: ', path)        
         return path
     }
+
     app.use(proxyMiddleware(context, options))
 })
 
@@ -70,6 +82,8 @@ const serve = (path, cache) => express.static(resolve(path), {
 
 app.use('/dist', serve('../dist', true))
 app.use('/public', serve('../public', true))
+
+
 
 function render(req, res) {
     var scriptString = ""
@@ -133,6 +147,7 @@ function render(req, res) {
 }
 
 app.get('*', isProd ? render : (req, res) => {
+    console.log('ippppp1:',getIp(req))
     readyPromise.then(() => render(req, res))
 })
 
