@@ -11,11 +11,8 @@ export function createRouter() {
         fallback: false,
         scrollBehavior: () => ({ y: 0 }),
         routes: [
-            { path: '/batchList', component: BatchList, name: 'batchList' },
             { path: '/', component: Home, name: 'home' },
-            { path: '/merchant/:id', component: Merchant, name: 'merchant' },
-            { path: '/about', component: About, name: 'about' },
-            { path: '/detail/:id', component: Detail, name: 'detail' }
+            { path: '/about', component: About, name: 'about' }
         ]
     })
 }
