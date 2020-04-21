@@ -135,11 +135,11 @@ export default {
             // from.name 为 null
             // 该页面的 beforeRouteEnter 不重新加载数据
             if (from.name) {
-                vm.$store.dispatch(actionTypes.INIT_MODULE)
+                // vm.$store.dispatch(actionTypes.INIT_MODULE)
             }
         })
     },
     preFetch({ store, route }) {
-        return store.dispatch(actionTypes.INIT_MODULE)
+        // return store.dispatch(actionTypes.INIT_MODULE)
     }
 }
