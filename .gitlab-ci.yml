@@ -1,8 +1,4 @@
-image: docker:latest
-
-services:
-  - name: docker:dind
-    command: ["--registry-mirror=https://registrycache.zcunsoft.com"]
+image: alpine:latest
 
 
 stages:
@@ -11,27 +7,37 @@ stages:
   - deploy
 
 variables:
-  DOCKER_DRIVER: overlay
   TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
   RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
-  TENCENTYUN_RELEASE_IMAGE: $TENCENTYUN_REGISTRY_IMAGE:latest
+  PRODUCTION_RELEASE_IMAGE: $TENCENTYUN_REGISTRY_IMAGE:latest
+  REGISTRY_MIRROR: docker.repository.zcunsoft.com
 
 build:
   stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]                                                 
   script:
-    - docker build -t $TEST_IMAGE portal
-    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    - docker push $TEST_IMAGE
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor --context $CI_PROJECT_DIR/portal --destination $TEST_IMAGE --cache=true --registry-mirror=$REGISTRY_MIRROR
 
+                              
 release-test-image:
   stage: release
+  variables:
+    GIT_STRATEGY: none
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
   script:
-    - docker tag $TEST_IMAGE $RELEASE_IMAGE
-    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    - docker push $RELEASE_IMAGE
-  when: manual
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}}}" > /kaniko/.docker/config.json
+    - echo "FROM ${TEST_IMAGE}" | /kaniko/executor --context $CI_PROJECT_DIR --dockerfile /dev/stdin --destination $RELEASE_IMAGE
+  # when: manual
   only:
-    - develop
+    - master
+    
 deploy-test-staging:
   image: ubuntu:xenial
   stage: deploy
@@ -60,48 +66,21 @@ deploy-test-staging:
   only:
     - develop
 
-release-image:
-  stage: release
-  script:
-    - docker tag $TEST_IMAGE $RELEASE_IMAGE
-    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    - docker push $RELEASE_IMAGE
-  only:
-    - master
 
-tencentyun_release-image:
-  stage: release
+deploy-production_push-image:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: none
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
   script:
-    - docker tag $TEST_IMAGE $TENCENTYUN_RELEASE_IMAGE
-    - docker login -u $TENCENTYUN_REGISTRY_USERNAME -p $TENCENTYUN_REGISTRY_PASSWORD $TENCENTYUN_REGISTRY
-    - docker push $TENCENTYUN_RELEASE_IMAGE
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}, \"$PRODUCTION_REGISTRY\":{\"username\":\"$PRODUCTION_REGISTRY_USERNAME\",\"password\":\"$PRODUCTION_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - echo "FROM ${TEST_IMAGE}" | /kaniko/executor --context $CI_PROJECT_DIR --dockerfile /dev/stdin --destination $PRODUCTION_RELEASE_IMAGE
+  environment:
+    name: production
+    url: https://huoqingqing.com/
   when: manual
   only:
-    - master
-
-deploy_staging:
-  image: ubuntu:xenial
-  stage: deploy
-  before_script:
-    # Install ssh-agent if not already installed, it is required by Docker.
-    # (change apt-get to yum if you use a CentOS-based image)
-    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
-
-    # Run ssh-agent (inside the build environment)
-    - eval $(ssh-agent -s)
-
-    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
-    - ssh-add <(echo "$SSH_PRIVATE_KEY")
-
-    # In order to properly check the server's host key, assuming you created the
-    # SSH_SERVER_HOSTKEYS variable previously.
-    - mkdir -p ~/.ssh
-    - '[[ -f /.dockerenv ]] && echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts'
-  script:
-    - export DOCKER_IMAGE=$RELEASE_IMAGE
-    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
-  environment:
-    name: staging
-    url: https://moments.test.tianxiapai.com
-  only:
-    - master
+    - master    
