@@ -106,7 +106,7 @@ function render(req, res) {
         }
 
         const context = {
-            title: '货清清', // default title
+            title: '天天货清清', // default title
             url: req.url
         }
         renderer.renderToString(context, (err, html) => {

@@ -44,8 +44,8 @@ export default {
 
             window._bd_share_config = {
                 common: {
-                    bdText: "货清清" + goods.content,
-                    bdDesc: '货清清',
+                    bdText: "天天货清清" + goods.content,
+                    bdDesc: '天天货清清',
                     bdUrl: window.location.href,
                     bdPic: goods.cover,
                     bdMiniList: ['tsina', 'qzone', 'weixin', 'tqq', 'copy', 'mshare'],
