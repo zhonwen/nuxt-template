@@ -113,18 +113,6 @@ function render(req, res) {
             if (err) {
                 return handleError(err)
             }
-            if (IsOnlineVersion == 'true') {
-                scriptString += '<script>' +
-                    'var _hmt = _hmt || [];' +
-                    '(function() {' +
-                    'var hm = document.createElement("script");' +
-                    'hm.src = "https://hm.baidu.com/hm.js?9afab0c7a88b852b94fa174e75a3c66c";' +
-                    'var s = document.getElementsByTagName("script")[0];' +
-                    's.parentNode.insertBefore(hm, s);' +
-                    '})();</script>'
-            }
-            html = html.replace(/<\/head>/, scriptString + '</head>');
-            res.send(html)
             if (!isProd) {
                 console.log(`whole request: ${Date.now() - s}ms`)
             }
