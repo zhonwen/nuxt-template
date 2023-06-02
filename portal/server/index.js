@@ -113,6 +113,8 @@ function render(req, res) {
             if (err) {
                 return handleError(err)
             }
+            html = html.replace(/<\/head>/, scriptString + '</head>');
+            res.send(html)
             if (!isProd) {
                 console.log(`whole request: ${Date.now() - s}ms`)
             }
