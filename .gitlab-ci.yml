@@ -82,7 +82,7 @@ deploy-test-staging:
 
     
 deploy-production_push-image:
-  stage: release
+  stage: production_push
   environment:
     name: production
     url: https://huoqingqing.com/
