@@ -1,48 +1,7 @@
-logs/
-tmp/
 .DS_Store
-
-# vscode setting
-.vscode/
-jsconfig.json
-
-# config
-config.json
-
-# binary executable
-zc
-
-# vendor
-vendor/
-
-# front
-node_modules
-typings
-dist
+node_modules/
+dist/
 npm-debug.log
-selenium-debug.log
-db.json
-test/unit/coverage
-test/e2e/reports
-front/mock/config.js
-front/portal/src/assets/fonts/
-
-# vim swap
-[._]*.s[a-w][a-z]
-[._]s[a-w][a-z]
-# vim session
-Session.vim
-# vim temporary
-.netrwhist
-
-# idea
+yarn-error.log
 .idea
-
-# python
-.python-version
-.env
-regions.json
-
-*.out
-
-# nothing
+*.iml
