@@ -25,19 +25,6 @@ cache:
         export DOCKER_TAG="${CI_COMMIT_REF_NAME}";
     fi
 
-.staging-server-ops:
-  image: kroniak/ssh-client
-  before_script:
-  # Run ssh-agent (inside the build environment)
-  - eval $(ssh-agent -s)
-
-  # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
-  - ssh-add <(echo "$STAGING_SERVER_SSH_PRIVATE_KEY")
-
-  # In order to properly check the server's host key, assuming you created the
-  # SSH_SERVER_HOSTKEYS variable previously.
-  - mkdir -p ~/.ssh
-  - echo "$STAGING_SERVER_SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts
 
 npm-build:
   stage: build
@@ -65,17 +52,25 @@ docker-build:
 
 
 deploy-test-staging:
+  image: ubuntu:xenial
   stage: deploy
-  extends: .staging-server-ops
-  cache: {}
-  variables:
-    GIT_STRATEGY: none
+  before_script:
+    # Install ssh-agent if not already installed, it is required by Docker.
+    # (change apt-get to yum if you use a CentOS-based image)
+    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
+    # Run ssh-agent (inside the build environment)
+    - eval $(ssh-agent -s)
+    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+    # In order to properly check the server's host key, assuming you created the
+    # SSH_SERVER_HOSTKEYS variable previously.
+    - mkdir -p ~/.ssh
+    - echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts
   script:
-  - *set-docker-tag
-  - export DOCKER_IMAGE_PUB=${CI_REGISTRY_IMAGE_WEB}:${DOCKER_TAG}
-  - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY && docker pull $DOCKER_IMAGE_PUB && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
+    - export DOCKER_IMAGE=$RELEASE_IMAGE
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY && docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
   environment:
-    name: deploy
+    name: staging
     url: https://moments.test.tianxiapai.com
   only:
     - master
