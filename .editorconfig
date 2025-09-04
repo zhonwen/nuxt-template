@@ -1,9 +1,63 @@
+# EditorConfig 配置文件
+# 更多信息请访问: https://editorconfig.org
+
+# 根配置文件
 root = true
 
+# 所有文件的通用配置
 [*]
 charset = utf-8
-indent_style = space
-indent_size = 2
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# JavaScript/TypeScript 文件
+[*.{js,jsx,ts,tsx,vue}]
+indent_size = 2
+max_line_length = 100
+
+# JSON 文件
+[*.json]
+indent_size = 2
+
+# YAML 文件 (用于 GitHub Actions, Docker Compose 等)
+[*.{yml,yaml}]
+indent_size = 2
+
+# Markdown 文件 (保留尾随空格，因为两个空格表示换行)
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = 80
+
+# HTML 文件
+[*.html]
+indent_size = 2
+
+# CSS/SCSS/Less 文件
+[*.{css,scss,less,sass}]
+indent_size = 2
+
+# 配置文件
+[*.{toml,ini}]
+indent_size = 4
+
+# Shell 脚本
+[*.{sh,bash}]
+indent_size = 4
+end_of_line = lf
+
+# Python 文件 (如果项目中有)
+[*.py]
+indent_size = 4
+max_line_length = 88
+
+# Makefile (必须使用 tab)
+[Makefile]
+indent_style = tab
+indent_size = 4
+
+# 包管理器锁文件 (不修改格式)
+[{package-lock.json,yarn.lock,pnpm-lock.yaml}]
+insert_final_newline = false
