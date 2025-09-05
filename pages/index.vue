@@ -90,6 +90,9 @@
 </template>
 
 <script setup>
+import {
+    NButton
+} from "naive-ui"
 const newsItems = [
     {
         title: "去义乌淘库存尾货,跑这5个市场就够了",

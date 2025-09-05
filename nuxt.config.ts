@@ -17,13 +17,21 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: [
-    "@/assets/main.css",
-  ],
   modules: [
     "@nuxtjs/tailwindcss",
   ],
+  css: [
+    "@/assets/main.css",
+  ],
+  devServer: {
+    open: true, // 启动时自动打开浏览器
+    port: 3000,
+    host: 'localhost'
+  },
   build: {
+    // optimizeCss: true,
+    // transpile: [], // 只 transpile 必要的依赖
+    // cache: true // 启用构建缓存
   },
   vite: {
     plugins: [
@@ -43,6 +51,8 @@ export default defineNuxtConfig({
     envDir: '~/env', // 指定环境变量目录
     optimizeDeps: {
       include: ['@vicons/ionicons5']
+      // include: [], // 只预构建必要的依赖
+      // exclude: []
     }
   },
   imports: {

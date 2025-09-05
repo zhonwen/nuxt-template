@@ -2,12 +2,15 @@
 
 <template>
   <div>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
+    <NConfigProvider>
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </NConfigProvider>
   </div>
 </template>
 <script setup>
-// 直接在组件中引入CSS文件，使用相对路径
-// import './assets/main.css'
+import {
+  NConfigProvider
+} from "naive-ui"
 </script>

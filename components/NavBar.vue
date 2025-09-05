@@ -6,16 +6,11 @@
         <div class="logo-square">货</div>
         <span class="logo-text">货源平台</span>
       </div>
-      
+
       <!-- 导航菜单 -->
       <nav class="nav-menu">
-        <a 
-          v-for="(item, index) in menus" 
-          :key="index" 
-          :href="item.path"
-          :class="['nav-item', { active: isMenuItemActive(item) }]"
-          @click.prevent="handleOpen(item.path)"
-        >
+        <a v-for="(item, index) in menus" :key="index" :href="item.path"
+          :class="['nav-item', { active: isMenuItemActive(item) }]" @click.prevent="handleOpen(item.path)">
           {{ item.name }}
         </a>
       </nav>
@@ -23,12 +18,7 @@
       <!-- 搜索框和按钮 -->
       <div class="search-section">
         <div class="search-box">
-          <input 
-            type="text" 
-            placeholder="在2万+精选货源里搜索看看"
-            class="search-input"
-            v-model="searchKeyword"
-          />
+          <input type="text" placeholder="在2万+精选货源里搜索看看" class="search-input" v-model="searchKeyword" />
           <button class="search-btn" @click="handleSearch">搜索</button>
         </div>
         <button class="publish-btn" @click="handlePublish">发布信息</button>
@@ -101,15 +91,8 @@ function handlePublish() {
 }
 
 .nav-item {
-  @apply text-gray-700 hover:text-red-500 transition-colors duration-200 font-medium;
-  /* white-space: nowrap;
-  font-size: 14px;
-  color: #333; */
-  /* text-decoration: none;
-  transition: color 0.3s ease;
-  &:hover {
-    color: #e53e3e;
-  } */
+  @apply text-gray-700 hover:text-red-500 transition-colors duration-200 font-medium text-sm;
+  white-space: nowrap;
 }
 
 .nav-item.active {
