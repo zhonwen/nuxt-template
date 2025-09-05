@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+import Components from 'unplugin-vue-components/vite';
+import { NaiveUiResolver } from 'unplugin-vue-components/resolvers';
 export default defineNuxtConfig({
   app: {
     head: {
@@ -21,21 +24,26 @@ export default defineNuxtConfig({
     "@nuxtjs/tailwindcss",
   ],
   build: {
-    transpile: process.env.NODE_ENV === "production"
-      ? [
-        "naive-ui",
-        "vueuc",
-        "@css-render/vue3-ssr",
-        "@juggle/resize-observer",
-      ]
-      : ["@juggle/resize-observer"],
   },
   vite: {
-    optimizeDeps: {
-      include: process.env.NODE_ENV === "development"
-        ? ["naive-ui", "vueuc", "date-fns-tz/esm/formatInTimeZone"]
-        : [],
+    plugins: [
+      Components({
+        resolvers: [NaiveUiResolver()] // 自动注册 components 目录下的组件
+      })
+    ],
+
+    ssr: {
+      noExternal: [
+        'moment',
+        'naive-ui',
+        '@juggle/resize-observer',
+        '@css-render/vue3-ssr'
+      ]
     },
+    envDir: '~/env', // 指定环境变量目录
+    optimizeDeps: {
+      include: ['@vicons/ionicons5']
+    }
   },
   imports: {
     dirs: ["apis"],

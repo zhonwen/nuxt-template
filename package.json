@@ -15,7 +15,10 @@
     "type-check": "nuxt typecheck"
   },
   "dependencies": {
+    "@types/node": "^24.3.1",
+    "naive-ui": "^2.42.0",
     "nuxt": "^3.14.0",
+    "unplugin-vue-components": "^29.0.0",
     "vue": "3.5.20",
     "vue-router": "4.5.1"
   },

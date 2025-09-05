@@ -102,6 +102,14 @@ function handlePublish() {
 
 .nav-item {
   @apply text-gray-700 hover:text-red-500 transition-colors duration-200 font-medium;
+  /* white-space: nowrap;
+  font-size: 14px;
+  color: #333; */
+  /* text-decoration: none;
+  transition: color 0.3s ease;
+  &:hover {
+    color: #e53e3e;
+  } */
 }
 
 .nav-item.active {

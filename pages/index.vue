@@ -62,7 +62,16 @@
         <!-- 找货资讯 -->
         <section class="news-section">
             <div class="container">
-                <h2 class="section-title">更多找货资讯,点击查看</h2>
+                <!-- <h2 class="section-title">更多找货资讯,点击查看</h2> -->
+                <div style="display: flex;justify-content: center;">
+                    <h2 class="section-title">更多找货资讯,点击查看</h2>
+                    <n-button type="success" style="margin-left: 20px;">
+                        Success
+                    </n-button>
+                    <n-button type="warning" style="margin-left: 20px;">
+                        Warning
+                    </n-button>
+                </div>
                 <div class="news-grid">
                     <div class="news-item" v-for="(item, index) in newsItems" :key="index">
                         <div class="news-image">
@@ -72,9 +81,6 @@
                             <h3 class="news-title">{{ item.title }}</h3>
                             <p class="news-desc">{{ item.description }}</p>
                             <a href="#" class="news-link">阅读全文></a>
-                            <!-- <n-button type="success">
-                                Success
-                            </n-button> -->
                         </div>
                     </div>
                 </div>
