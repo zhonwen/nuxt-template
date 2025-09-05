@@ -65,10 +65,10 @@
                 <!-- <h2 class="section-title">更多找货资讯,点击查看</h2> -->
                 <div style="display: flex;justify-content: center;">
                     <h2 class="section-title">更多找货资讯,点击查看</h2>
-                    <n-button type="success" style="margin-left: 20px;">
+                    <n-button type="success" style="margin-left: 20px;width: 100px;">
                         Success
                     </n-button>
-                    <n-button type="warning" style="margin-left: 20px;">
+                    <n-button type="warning" style="margin-left: 20px;width: 100px;">
                         Warning
                     </n-button>
                 </div>

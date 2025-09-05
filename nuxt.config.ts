@@ -2,6 +2,7 @@
 
 import Components from 'unplugin-vue-components/vite';
 import { NaiveUiResolver } from 'unplugin-vue-components/resolvers';
+import { resolve } from 'path';
 export default defineNuxtConfig({
   app: {
     head: {
@@ -18,8 +19,19 @@ export default defineNuxtConfig({
     },
   },
   modules: [
+    "@nuxt/content",
     "@nuxtjs/tailwindcss",
   ],
+  content: {
+    dir: 'content',  // 模块会扫描项目根目录下的 content 文件夹
+    // 配置markdown解析
+    // markdown: {
+    //   // 启用代码高亮
+    //   highlight: {
+    //     theme: 'github-dark'
+    //   }
+    // }
+  },
   css: [
     "@/assets/main.css",
   ],
