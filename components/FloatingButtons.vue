@@ -12,7 +12,7 @@
     
     <div class="floating-item" @click="scrollToTop" v-show="showBackToTop">
       <div class="floating-icon">↑</div>
-      <div class="floating-text">回顶部</div>
+      <div class="floating-text">回到顶部</div>
     </div>
   </div>
 </template>

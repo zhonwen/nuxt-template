@@ -46,6 +46,13 @@ export default defineNuxtConfig({
     // cache: true // 启用构建缓存
   },
   vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          // 不再需要全局导入，使用 @use 替代
+        }
+      }
+    },
     plugins: [
       Components({
         resolvers: [NaiveUiResolver()] // 自动注册 components 目录下的组件

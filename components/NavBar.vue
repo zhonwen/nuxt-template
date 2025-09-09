@@ -71,11 +71,13 @@ function handlePublish() {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  height: 76.46px;
+  /* padding: 0 20px; */
 }
 
 .logo {
   @apply flex items-center mr-8;
+  white-space: nowrap;
 }
 
 .logo-square {

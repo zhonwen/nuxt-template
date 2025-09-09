@@ -10,9 +10,10 @@
       >
         <div class="article-card">
           <div class="article-icon">
-            <n-icon size="24" color="#1890ff">
+            <!-- <n-icon size="24" color="#1890ff">
               <DocumentTextOutline />
-            </n-icon>
+            </n-icon> -->
+            <n-icon :component="DocumentTextOutline" size="24" :depth="1" color="#1890ff"/>
           </div>
           <div class="article-content">
             <h3 class="article-title">{{ article.title }}</h3>
