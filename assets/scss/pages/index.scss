@@ -10,10 +10,10 @@
 
 // Hero Section
 .hero-section {
-    @include gradient-bg($primary-color, $primary-hover);
+    // @include gradient-bg($primary-color, $primary-hover);
     color: white;
     padding: $spacing-20 0;
-    height: 400px;
+    height: 450px;
     @include flex-center;
     position: relative;
     overflow: hidden;
@@ -25,21 +25,46 @@
         left: 0;
         right: 0;
         bottom: 0;
-        opacity: 0.1;
-        background-image: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+        // opacity: 0.1;
+        background-image: url('@/assets/images/home-banner.png');
+        z-index: 0;
+        background-size: cover;
+        background-position: center;
     }
 }
 
-
-.hero-title {
-    font-size: $text-4xl;
-    font-weight: bold;
-    margin-bottom: $spacing-6;
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1128px;
+    display: flex;
+    flex-direction: column;
 }
 
-.hero-stats p {
+.hero-title p {
+    font-size: $text-4xl;
+    line-height: $spacing-4;
+    font-weight: bold;
+    font-family: 'Noto Serif SC', serif;
+    margin-bottom: $spacing-8;
+}
+
+.hero-stats {
     font-size: $text-lg;
     margin-bottom: $spacing-2;
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: $spacing-2;
+        font-size: $text-lg;
+
+        span {
+            flex: 1; // 让文字占据剩余空间
+        }
+    }
 }
 
 // 找货方式部分
@@ -54,7 +79,7 @@
 
 .container-content {
     max-width: 1200px;
-    margin: 50px auto;
+    margin: 50px auto 0;
     background: $bg-primary;
     border-radius: $rounded-lg;
 }
@@ -108,7 +133,7 @@
 }
 
 .container-inner {
-    padding: $spacing-4;
+    padding: $spacing-6;
 }
 
 .supply-header {

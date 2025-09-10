@@ -1,24 +1,36 @@
 <template>
   <div class="floating-buttons">
-    <div class="floating-item" @click="handleMobileView">
-      <div class="floating-icon">📱</div>
+    <div class="floating-item" @click="handleMobileView"
+      @mouseenter="hoveredItem = 'mobile'"
+      @mouseleave="hoveredItem = null">
+      <n-icon :component="Phone24Regular" size="36" 
+        :color="hoveredItem === 'mobile' ? '#F6535D' : '#4B5563'" />
       <div class="floating-text">手机看货</div>
     </div>
     
-    <div class="floating-item" @click="handleContact">
-      <div class="floating-icon">🎧</div>
+    <div class="floating-item" @click="handleContact"
+      @mouseenter="hoveredItem = 'contact'"
+      @mouseleave="hoveredItem = null">
+      <n-icon :component="Headset16Regular" size="36" 
+        :color="hoveredItem === 'contact' ? '#F6535D' : '#4B5563'" />
       <div class="floating-text">联系客服</div>
     </div>
     
-    <div class="floating-item" @click="scrollToTop" v-show="showBackToTop">
-      <div class="floating-icon">↑</div>
+    <div class="floating-item" @click="scrollToTop" v-show="showBackToTop"
+      @mouseenter="hoveredItem = 'top'"
+      @mouseleave="hoveredItem = null">
+      <n-icon :component="ArrowUpload16Regular" size="36" 
+        :color="hoveredItem === 'top' ? '#F6535D' : '#4B5563'" />
       <div class="floating-text">回到顶部</div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { Phone24Regular, ArrowUpload16Regular, Headset16Regular } from '@vicons/fluent';
+
 const showBackToTop = ref(false)
+const hoveredItem = ref(null)
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
@@ -52,22 +64,47 @@ function scrollToTop() {
 
 <style scoped>
 .floating-buttons {
-  @apply fixed right-4 top-1/2 transform -translate-y-1/2 z-50 flex flex-col space-y-3;
+  position: fixed;
+  right: 1.5rem;
+  top: 80%;
+  transform: translateY(-80%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .floating-item {
-  @apply bg-white shadow-lg rounded-lg p-3 cursor-pointer hover:shadow-xl transition-all duration-200 flex flex-col items-center space-y-1 min-w-[80px];
+  background-color: white;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 80px;
 }
 
 .floating-item:hover {
-  @apply bg-red-50;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 .floating-icon {
-  @apply text-xl;
+  font-size: 1.25rem;
 }
 
 .floating-text {
-  @apply text-xs text-gray-600 font-medium;
+  font-size: 0.8rem; 
+  color: #4B5563; 
+  font-weight: 500; 
+}
+
+.floating-item:hover .floating-text {
+  color: #F6535D;
 }
 </style>

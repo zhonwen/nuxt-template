@@ -27,8 +27,8 @@ assets/scss/
 
 ### 颜色变量
 ```scss
-$primary-color: #ef4444;     // 主色调
-$primary-hover: #dc2626;     // 主色调悬停
+$primary-color: #F6535D;     // 主色调
+$primary-hover: #e75975;     // 主色调悬停
 $text-primary: #111827;      // 主要文字颜色
 $text-secondary: #6b7280;    // 次要文字颜色
 $bg-primary: #ffffff;        // 主背景色

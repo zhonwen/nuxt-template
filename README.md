@@ -1,13 +1,23 @@
-# Nuxt Minimal Starter
+# 货清清官网
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+基于 Nuxt 3 构建的天天货清清项目官网
 
-## Setup
+## 环境要求
 
-Make sure to install dependencies:
+- **Node.js**: >= 20.0.0 (推荐使用 LTS 版本)
+- **npm**: >= 10.0.0
+- **操作系统**: macOS, Linux, Windows
 
+## 快速开始
+
+### 1. 检查环境
 ```bash
-# npm
+node --version  # 应该 >= v20.0.0
+npm --version   # 应该 >= 10.0.0
+```
+
+### 2. 安装依赖
+```bash
 npm install
 
 # pnpm
@@ -20,56 +30,30 @@ yarn install
 bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
+pnpm install
 ```bash
 # npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
+# bun
+bun install
 npm run build
 
-# pnpm
-pnpm build
+### 3. 启动开发服务器
 
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run dev
 ```
 
-Locally preview production build:
+### 4. 构建生产版本
+bash
 
-```bash
-# npm
-npm run preview
 
-# pnpm
-pnpm preview
 
-# yarn
-yarn preview
 
-# bun
-bun run preview
-```
+- **框架**: Nuxt 3.14.0
+- **UI 库**: Naive UI
+- **样式**: Tailwind CSS
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- **语言**: TypeScript
+

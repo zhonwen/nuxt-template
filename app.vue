@@ -1,5 +1,3 @@
-
-
 <template>
   <div>
     <NConfigProvider>
@@ -9,8 +7,7 @@
     </NConfigProvider>
   </div>
 </template>
+
 <script setup>
-import {
-  NConfigProvider
-} from "naive-ui"
+import { NConfigProvider } from "naive-ui"
 </script>

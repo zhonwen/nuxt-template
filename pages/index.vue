@@ -3,10 +3,19 @@
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="hero-content">
-                <h1 class="hero-title">帮助地摊、电商、直播、外贸的买家进货</h1>
+                <div class="hero-title">
+                    <p>专业的库存尾货信息平台</p>
+                    <p>让找货、清货更高效</p>
+                </div>
                 <div class="hero-stats">
-                    <p>200W+货源,每日更新</p>
-                    <p>10W+供应商,支持在线对接、线下看货</p>
+                    <div class="stat-item">
+                        <n-icon :component="CheckmarkCircleOutline" size="20" color="#ffffff" />
+                        <span>为30万+行业用户提供海量、精准的全品类库存尾货供求信息</span>
+                    </div>
+                    <div class="stat-item">
+                        <n-icon :component="CheckmarkCircleOutline" size="20" color="#ffffff" />
+                        <span>1万+行业群聊、10万+行业名录、2000+批发市场档口</span>
+                    </div>
                 </div>
             </div>
 
@@ -15,20 +24,11 @@
             <!-- 货源信息部分 -->
             <section class="supply-section">
                 <div class="container-inner">
-                    <div class="supply-header">
-                        <div class="supply-title-section">
-                            <div class="supply-wrapper-item">
-                                <div class="supply-title-icon"></div>
-                                <div class="supply-title">200W+货源信息</div>
-                            </div>
-                            <p class="supply-desc">货源每日更新,第一时间掌握市场动态;专供电商、地摊、直播、外贸;货源便宜、质量好</p>
-                        </div>
-                        <div class="find-goods-btn">
-                            <!-- <n-icon :component="markRaw(SearchOutline)" size="18" /> -->
-                            <span>马上找货</span>
-                        </div>
-                    </div>
-
+                    <SectionTitle 
+                        title="200W+货源信息" 
+                        description="货源每日更新，第一时间掌握市场动态；专供电商、地摊、直播、外贸；货源便宜、质量好"
+                        button-text="更多精选货源 >" 
+                    />
                     <div class="supply-nav">
                         <div class="category-tabs">
                             <button v-for="(category, index) in categories" :key="category.id"
@@ -137,16 +137,16 @@
             </section>
 
             <!-- 找货资讯 -->
-            <section class="news-section">
+            <!-- <section class="news-section">
                 <div class="container">
                     <div style="display: flex;justify-content: center;">
                         <h2 class="section-title">更多找货资讯,点击查看</h2>
-                        <!-- <n-button type="success" style="margin-left: 20px;width: 100px;">
+                        <n-button type="success" style="margin-left: 20px;width: 100px;">
                             Success
                         </n-button>
                         <n-button type="warning" style="margin-left: 20px;width: 100px;">
                             Warning
-                        </n-button> -->
+                        </n-button>
                     </div>
                     <div class="news-grid">
                         <div class="news-item" v-for="(item, index) in newsItems" :key="index">
@@ -161,7 +161,7 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> -->
         </div>
     </div>
 </template>
@@ -175,6 +175,7 @@ import {
     ColorPaletteOutline,
     BagOutline,
     DiamondOutline,
+    CheckmarkCircleOutline,
     AppsOutline,
     SearchOutline
 } from '@vicons/ionicons5'
