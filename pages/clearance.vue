@@ -23,24 +23,34 @@
 
 <style scoped>
 .clearance-page {
-  @apply py-16;
+  padding: 4rem 0;
 }
 
 .container {
   max-width: 1200px;
+  min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .page-title {
-  @apply text-3xl font-bold text-center mb-8 text-gray-800;
+  font-size: 1.875rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #1f2937;
 }
 
 .page-intro {
-  @apply text-center mb-12;
+  text-align: center;
+  margin-bottom: 3rem;
 }
 
 .intro-text {
-  @apply text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed;
+  font-size: 1.125rem;
+  color: #4b5563;
+  max-width: 48rem;
+  margin: 0 auto;
+  line-height: 1.625;
 }
 </style>

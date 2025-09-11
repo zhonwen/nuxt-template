@@ -247,7 +247,7 @@ onMounted(() => {
     justify-content: center;
     height: 300px;
     width: 100%;
-    background-color: $bg-light;
+    background-color: $bg-primary;
     border-radius: $rounded-lg;
 }
 
@@ -255,5 +255,195 @@ onMounted(() => {
     color: $text-secondary;
     font-size: $text-sm;
     margin-top: $spacing-2;
+}
+
+// 从 index.scss 移过来的样式
+.supply-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-6;
+    flex-wrap: nowrap; /* 防止换行 */
+    min-width: 0; /* 防止收缩 */
+}
+
+.supply-title-section {
+    flex: 1;
+}
+
+.supply-wrapper-item {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    .supply-title-icon {
+        width: 3px;
+        height: 16px;
+        border-radius: 15px;
+        background-color: $primary-color;
+    }
+
+    .supply-title {
+        margin-left: 8px;
+        font-size: $text-base;
+        line-height: 20px;
+        font-weight: bold;
+        color: $text-primary;
+    }
+}
+
+.supply-desc {
+    color: $secondary-color;
+    font-size: $text-sm;
+    margin-top: 10px;
+}
+
+.find-goods-btn {
+    background-color: #fff;
+    border-radius: $rounded-lg;
+    border: 1px solid $primary-color;
+    font-weight: 400;
+    font-size: $text-sm;
+    color: $primary-color;
+    padding: $spacing-2 $spacing-4;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+        background-color: #e63939;
+        border-color: #e63939;
+    }
+}
+
+.supply-content {
+    width: 100%;
+}
+
+.supply-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: $spacing-2;
+
+    // 自定义滚动条样式
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $bg-light;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $border-color;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: $text-light;
+    }
+}
+
+.supply-scroll-list {
+    display: flex;
+    gap: $spacing-4;
+    padding: $spacing-2 0;
+    min-width: max-content;
+}
+
+.supply-item {
+    @include card;
+    border: 1px solid $border-color;
+    overflow: hidden;
+    width: 200px;
+    flex-shrink: 0;
+    transition: all $transition-normal;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.supply-image {
+    height: 160px;
+    background-color: $bg-light;
+    position: relative;
+    overflow: hidden;
+}
+
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-light;
+    font-size: $text-sm;
+
+    &::before {
+        content: '商品图片';
+    }
+}
+
+.supply-info {
+    padding: $spacing-3;
+}
+
+.supply-item-title {
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: $spacing-2;
+    line-height: 1.4;
+    height: 2.8em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.supply-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: $spacing-2;
+}
+
+.price {
+    color: #ff4444;
+    font-weight: bold;
+    font-size: $text-lg;
+}
+
+.quantity {
+    color: $text-light;
+    font-size: $text-xs;
+    background-color: $bg-light;
+    padding: $spacing-1 $spacing-2;
+    border-radius: $rounded;
+}
+
+.supply-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    width: 8rem; // 128px
+}
+
+.sidebar-btn {
+    background-color: $bg-light;
+    color: $text-secondary;
+    padding: $spacing-2 $spacing-4;
+    border-radius: $rounded-lg;
+    border: none;
+    cursor: pointer;
+    transition: background-color $transition-normal;
+    font-size: $text-sm;
+
+    &:hover {
+        background-color: $border-color;
+    }
 }
 </style>

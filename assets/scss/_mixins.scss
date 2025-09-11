@@ -192,3 +192,9 @@
     box-shadow: $shadow-lg;
   }
 }
+
+//公共样式
+.container-inner{
+  padding:$spacing-6;
+  background-color: $bg-primary;
+}

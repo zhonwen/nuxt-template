@@ -29,8 +29,11 @@
                     </div>
                 </div>
 
-                <!-- 右侧二维码区域 -->
-                <div class="procurement-right">
+                
+            </div>
+        </div>
+        <!-- 右侧二维码区域 -->
+        <div class="procurement-right">
                     <div class="qr-section">
                         <div v-if="isLoading" class="loading-container">
                             <n-spin size="large">
@@ -43,8 +46,6 @@
                             @load="onImageLoad" alt="扫码发布" />
                     </div>
                 </div>
-            </div>
-        </div>
     </section>
 </template>
 
@@ -227,6 +228,17 @@ onUnmounted(() => {
 .procurement-section {
     padding: $spacing-12 0;
     background-color: $bg-secondary;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+}
+.container-hot{
+    background-color: $bg-primary;
+    padding: $spacing-6;
+    padding-bottom: 0;
+    border-radius: $rounded-lg;
+    width: calc(100% - 252px - 15px);
+    height: 409px;
 }
 
 .procurement-content {
@@ -248,10 +260,10 @@ onUnmounted(() => {
 
 .image-scroll-container {
     position: relative;
-    height: 410px; // 与右侧二维码高度对齐
+    height: 334px; // 与右侧二维码高度对齐
     overflow: hidden;
     border-radius: $rounded-lg;
-    @include shadow-level(1);
+    // @include shadow-level(1);
 }
 
 .image-scroll-list {
@@ -285,7 +297,7 @@ onUnmounted(() => {
     border-radius: $rounded-lg;
     margin-bottom: $spacing-4;
     @include shadow-level(1);
-    transition: box-shadow $transition-normal;
+    // transition: box-shadow $transition-normal;
 
     &:hover {
         @include shadow-level(2);
@@ -360,7 +372,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 410px; // 与左侧滚动容器高度对齐
+    height: 409px; // 与左侧滚动容器高度对齐
     width: 100%;
 }
 
@@ -380,7 +392,8 @@ onUnmounted(() => {
     justify-content: center;
     height: 100%;
     width: 100%;
-    background-color: $bg-light;
+    // background-color: $bg-light;
+    background-color: $bg-primary;
     border-radius: $rounded-lg;
 }
 
@@ -406,5 +419,86 @@ onUnmounted(() => {
     &.loaded {
         opacity: 1;
     }
+}
+
+// 从 index.scss 移过来的样式
+.procurement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-8;
+}
+
+.procurement-title {
+    font-size: $text-3xl;
+    font-weight: bold;
+    color: $text-primary;
+}
+
+.procurement-subtitle {
+    color: $text-secondary;
+    font-size: $text-lg;
+}
+
+.quote-btn {
+    @include button-primary;
+}
+
+.procurement-container {
+    position: relative;
+    height: 20rem; // 320px
+    overflow: hidden;
+}
+
+.procurement-list {
+    transition: transform 0.1s ease-linear;
+}
+
+.procurement-item {
+    @include flex-center;
+    align-items: flex-start;
+    gap: $spacing-4;
+    padding: $spacing-4;
+    background-color: $bg-primary;
+    border-radius: $rounded-lg;
+    margin-bottom: $spacing-4;
+    @include shadow-level(1);
+    transition: box-shadow $transition-normal;
+
+    &:hover {
+        @include shadow-level(2);
+    }
+}
+
+.user-avatar {
+    width: 2.5rem; // 40px
+    height: 2.5rem; // 40px
+    background-color: $primary-color;
+    color: white;
+    border-radius: 50%;
+    @include flex-center;
+    font-weight: bold;
+    font-size: $text-sm;
+    flex-shrink: 0;
+}
+
+.procurement-content {
+    flex: 1;
+}
+
+.procurement-text {
+    color: $text-primary;
+    font-size: $text-sm;
+    margin-bottom: $spacing-2;
+}
+
+.procurement-details {
+    display: flex;
+    gap: $spacing-4;
+}
+
+.detail-item {
+    color: $text-light;
+    font-size: $text-xs;
 }
 </style>

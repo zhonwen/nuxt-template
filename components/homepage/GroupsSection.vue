@@ -1,6 +1,6 @@
 <template>
     <div class="groups-section">
-        <div class="container-inner">
+        <div class="container-groups" style="background-color: #f9f9f9;">
             <div class="groups-grid">
                 <!-- 库存尾货群 -->
                 <div class="groups-column">
@@ -37,18 +37,23 @@
 .groups-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: $spacing-12;
-
-    @include mobile {
-        grid-template-columns: 1fr;
-        gap: $spacing-8;
-    }
+    gap: $spacing-6;
+    min-width: 0; /* 防止网格收缩 */
 }
 
 .groups-column {
     display: flex;
     flex-direction: column;
     gap: $spacing-6;
+    background-color: $bg-primary;
+    border-radius: $rounded-lg;
+    padding: $spacing-6;
+    @include shadow-level(1);
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
 }
 
 .groups-header {
@@ -93,18 +98,75 @@
     height: 308px;
     object-fit: cover;
     border-radius: $rounded-lg;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    transition: transform $transition-normal;
+   
+    
+}
+
+// 从 index.scss 移过来的样式
+.groups-header {
+    @include flex-between;
+    align-items: flex-start;
+}
+
+.groups-title {
+    font-size: $text-2xl;
+    font-weight: bold;
+    color: $text-primary;
+}
+
+.groups-subtitle {
+    color: $text-secondary;
+    font-size: $text-sm;
+    margin-top: $spacing-2;
+}
+
+.more-btn {
+    color: $primary-color;
+    cursor: pointer;
+    transition: color $transition-normal;
+    font-size: $text-sm;
+    background: none;
+    border: none;
 
     &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        color: $primary-hover;
     }
+}
 
-    @include mobile {
-        width: 100%;
-        height: auto;
-        max-width: 554px;
+.groups-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-4;
+}
+
+.group-item {
+    @include flex-center;
+    gap: $spacing-3;
+    padding: $spacing-3;
+    background-color: $bg-light;
+    border-radius: $rounded-lg;
+    transition: background-color $transition-normal;
+
+    &:hover {
+        background-color: $border-color;
     }
+}
+
+.group-icon {
+    font-size: $text-lg;
+}
+
+.group-name {
+    font-size: $text-sm;
+    color: $text-secondary;
+    flex: 1;
+}
+
+.group-badge {
+    background-color: #fef2f2; // red-50
+    color: $primary-color;
+    font-size: $text-xs;
+    padding: $spacing-1 $spacing-2;
+    border-radius: $rounded;
 }
 </style>

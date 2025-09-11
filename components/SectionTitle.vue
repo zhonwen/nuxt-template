@@ -137,24 +137,4 @@ function handleButtonClick() {
   transform: translateY(0);
 }
 
-/* 移动端适配 */
-@media (max-width: 768px) {
-  .section-title {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  
-  .button-section {
-    margin-left: 0;
-    align-self: flex-start;
-  }
-  
-  .title {
-    font-size: 0.9rem;
-  }
-  
-  .description {
-    font-size: 0.8rem;
-  }
-}
 </style>

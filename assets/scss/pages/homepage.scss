@@ -28,9 +28,6 @@
     padding: $spacing-16 0;
     background-color: $bg-secondary;
 
-    @include mobile {
-        padding: $spacing-8 0;
-    }
 }
 
 .methods-grid {
@@ -38,10 +35,6 @@
     grid-template-columns: 1fr 1fr;
     gap: $spacing-8;
 
-    @include mobile {
-        grid-template-columns: 1fr;
-        gap: $spacing-4;
-    }
 }
 
 .left-column,
@@ -81,9 +74,6 @@
 .news-grid {
     @include grid-responsive(300px);
 
-    @include mobile {
-        grid-template-columns: 1fr;
-    }
 }
 
 .news-item {

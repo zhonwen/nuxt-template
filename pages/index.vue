@@ -68,5 +68,127 @@ const newsItems = [
 </script>
 
 <style lang="scss" scoped>
-// @use "@/assets/scss/pages/homepage.scss";
+// 导入变量和mixins
+@use "@/assets/scss/_variables" as *;
+@use "@/assets/scss/_mixins" as *;
+
+// 首页整体样式
+.homepage {
+    width: 100%;
+    background: #F9F9F9;
+}
+
+.container-content {
+    max-width: 1200px;
+    min-width: 1200px; /* 确保最小宽度 */
+    margin: 50px auto 0;
+    background: $bg-primary;
+    border-radius: $rounded-lg;
+}
+
+.section-title {
+    font-size: $text-3xl;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: $spacing-12;
+    color: $text-primary;
+}
+
+// 找货方式部分
+.sourcing-methods {
+    padding: $spacing-16 0;
+    background-color: $bg-secondary;
+}
+
+.methods-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-8;
+    min-width: 0; /* 防止网格收缩 */
+}
+
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-8;
+}
+
+.method-card {
+    @include card;
+    padding: $spacing-8;
+}
+
+.card-title {
+    font-size: $text-xl;
+    font-weight: bold;
+    margin-bottom: $spacing-4;
+    color: $text-primary;
+}
+
+.card-desc {
+    color: $text-secondary;
+    margin-bottom: $spacing-2;
+}
+
+.card-btn {
+    @include button-secondary;
+    margin-top: $spacing-4;
+}
+
+.container-inner {
+    padding: $spacing-6;
+}
+
+// 新闻部分样式
+.news-section {
+    padding: $spacing-16 0;
+}
+
+.news-grid {
+    @include grid-responsive(300px);
+}
+
+.news-item {
+    @include card;
+    overflow: hidden;
+}
+
+.news-image {
+    height: 12rem; // 192px
+    background-color: $bg-light;
+}
+
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, $bg-light 0%, $border-color 100%);
+}
+
+.news-content {
+    padding: $spacing-6;
+}
+
+.news-title {
+    font-size: $text-lg;
+    font-weight: bold;
+    margin-bottom: $spacing-2;
+    color: $text-primary;
+}
+
+.news-desc {
+    color: $text-secondary;
+    font-size: $text-sm;
+    margin-bottom: $spacing-4;
+}
+
+.news-link {
+    color: $primary-color;
+    cursor: pointer;
+    transition: color $transition-normal;
+
+    &:hover {
+        color: $primary-hover;
+    }
+}
 </style>

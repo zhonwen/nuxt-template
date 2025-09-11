@@ -13,6 +13,7 @@ export default defineNuxtConfig({
         lang: "zh-cn",
       },
       meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" },
         { name: "description", content: "帮助地摊、电商、直播、外贸的买家进货，200W+货源，10W+供应商" },
         { name: "keywords", content: "货源,批发,进货,电商,直播,外贸,库存尾货" },
       ],
@@ -26,10 +27,8 @@ export default defineNuxtConfig({
   },
   modules: [
     "@nuxt/content",
-    "@nuxtjs/tailwindcss",
   ],
   content: {
-    dir: 'content',  // 模块会扫描项目根目录下的 content 文件夹
     // 配置markdown解析
     // markdown: {
     //   // 启用代码高亮
@@ -40,16 +39,13 @@ export default defineNuxtConfig({
   },
   css: [
     "@/assets/main.css",
-    "@/assets/scss/pages/index.scss",
   ],
   postcss: {
     plugins: {
-      tailwindcss: {},
       autoprefixer: {},
     },
   },
   devServer: {
-    open: true, // 启动时自动打开浏览器
     port: 3000,
     host: 'localhost'
   },
@@ -59,6 +55,7 @@ export default defineNuxtConfig({
     // cache: true // 启用构建缓存
   },
   vite: {
+    logLevel: 'error', // 只显示错误，不显示警告
     css: {
       preprocessorOptions: {
         scss: {
