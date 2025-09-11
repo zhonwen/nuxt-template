@@ -507,12 +507,6 @@
     font-size: $text-xs;
 }
 
-// 群组和公司部分样式
-.groups-section {
-    padding: $spacing-16 0;
-    background-color: $bg-primary;
-}
-
 .groups-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -1,5 +1,5 @@
 // 导入变量
-@use "variables" as *;
+@use "_variables" as *;
 
 // 响应式断点 mixins
 @mixin mobile {

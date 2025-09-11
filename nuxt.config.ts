@@ -40,7 +40,14 @@ export default defineNuxtConfig({
   },
   css: [
     "@/assets/main.css",
+    "@/assets/scss/pages/index.scss",
   ],
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
+  },
   devServer: {
     open: true, // 启动时自动打开浏览器
     port: 3000,
