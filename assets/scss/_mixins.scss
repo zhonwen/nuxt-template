@@ -1,5 +1,5 @@
 // 导入变量
-@use "variables" as *;
+@use "_variables" as *;
 
 // 响应式断点 mixins
 @mixin mobile {
@@ -191,4 +191,10 @@
   } @else if $level == 4 {
     box-shadow: $shadow-lg;
   }
+}
+
+//公共样式
+.container-inner{
+  padding:$spacing-6;
+  background-color: $bg-primary;
 }

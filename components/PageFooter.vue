@@ -33,35 +33,49 @@
 
 .container {
   max-width: 1200px;
+  min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .footer-content {
-  @apply py-8 text-center;
+  padding: 2rem 0;
+  text-align: center;
 }
 
 .copyright {
-  @apply mb-4;
+  margin-bottom: 1rem;
 }
 
 .copyright p {
-  @apply text-sm text-gray-300;
+  font-size: 0.875rem;
+  color: #d1d5db;
 }
 
 .legal-info {
-  @apply flex items-center justify-center space-x-6 text-xs text-gray-400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
 }
 
 .icp, .security {
-  @apply hover:text-white transition-colors duration-200;
+  transition: color 0.2s;
+}
+
+.icp:hover, .security:hover {
+  color: white;
 }
 
 .license {
-  @apply flex items-center space-x-1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .shield-icon {
-  @apply text-sm;
+  font-size: 0.875rem;
 }
 </style>

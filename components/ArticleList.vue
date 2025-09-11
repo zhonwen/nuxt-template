@@ -50,61 +50,96 @@ const navigateToArticle = (title, path) => {
 
 <style scoped>
 .article-list {
-  @apply w-full;
+  width: 100%;
 }
 
 .list-title {
-  @apply text-2xl font-bold text-gray-800 mb-6 text-center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .articles-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  min-width: 0; /* 防止网格收缩 */
 }
 
 .article-item {
-  @apply cursor-pointer transition-all duration-300 hover:transform hover:scale-105;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.article-item:hover {
+  transform: scale(1.05);
 }
 
 .article-card {
-  @apply bg-white rounded-lg shadow-md hover:shadow-lg border border-gray-200 p-6 h-full flex flex-col transition-all duration-300;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
 }
 
 .article-card:hover {
-  @apply border-blue-300 shadow-lg;
+  border-color: #93c5fd;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .article-icon {
-  @apply flex justify-center mb-4;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
 }
 
 .article-content {
-  @apply flex-1 flex flex-col;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .article-title {
-  @apply text-lg font-semibold text-gray-800 mb-2 line-clamp-2;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .article-description {
-  @apply text-gray-600 text-sm mb-4 flex-1 line-clamp-3;
+  color: #4b5563;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .article-meta {
-  @apply flex justify-between items-center text-xs text-gray-500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #6b7280;
 }
 
 .article-date {
-  @apply bg-gray-100 px-2 py-1 rounded;
+  background-color: #f3f4f6;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .articles-grid {
-    @apply grid-cols-1;
-  }
-  
-  .article-card {
-    @apply p-4;
-  }
-}
 </style>

@@ -31,5 +31,6 @@
 .main-content {
   flex: 1;
   padding-top: 4rem; /* 为固定导航栏留出空间 */
+  background-color: #f9f9f9;
 }
 </style>

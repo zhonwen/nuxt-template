@@ -1,18 +1,18 @@
 <template>
   <div class="navbar">
-    <div class="container flex items-center h-[60px]">
+    <div class="container">
       <!-- Logo -->
-      <div class="logo cursor-pointer" @click="handleOpen('/')">
-        <img src="@/public/images/logo.png" alt="logo" class="w-[30px] h-[30px]">
+      <div class="logo" @click="handleOpen('/')">
+        <img src="@/public/images/logo.png" alt="logo" class="logo-img">
         <span class="logo-text">天天货清清</span>
       </div>
 
       <!-- 导航菜单 -->
       <nav class="nav-menu">
-        <a v-for="(item, index) in menus" :key="index" :href="item.path"
+        <div class="nav-item-taxt" v-for="(item, index) in menus" :key="index" :href="item.path"
           :class="['nav-item', { active: isMenuItemActive(item) }]" @click.prevent="handleOpen(item.path)">
           {{ item.name }}
-        </a>
+        </div>
       </nav>
 
       <!-- 搜索框和按钮 -->
@@ -71,14 +71,18 @@ function handlePublish() {
   left: 0;
   right: 0;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  overflow-x: auto; /* 允许横向滚动 */
+  overflow-y: hidden; /* 隐藏纵向滚动 */
 }
 
 .container {
   max-width: 1200px;
+  min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
   height: 76.46px;
   display: flex;
   align-items: center;
+  flex-shrink: 0; /* 防止容器被压缩 */
 }
 
 .logo {
@@ -86,10 +90,16 @@ function handlePublish() {
   align-items: center;
   gap: 2px;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .logo:hover {
   opacity: 0.8;
+}
+
+.logo-img {
+  width: 30px;
+  height: 30px;
 }
 
 .logo-text {
@@ -103,6 +113,7 @@ function handlePublish() {
   display: flex;
   align-items: center;
   gap: 20px;
+  flex-shrink: 0; /* 防止菜单被压缩 */
 }
 
 .nav-item {
@@ -110,6 +121,7 @@ function handlePublish() {
   font-weight: 500;
   color: #333;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .nav-item:hover {
@@ -125,22 +137,29 @@ function handlePublish() {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: nowrap; /* 防止换行 */
+  flex-shrink: 0; /* 防止搜索区域被压缩 */
 }
 
 .search-box {
   display: flex;
   align-items: center;
   overflow: hidden;
+  flex-shrink: 0; /* 防止搜索框被压缩 */
 }
 
 .search-input {
   padding: 8px 12px;
   width: 240px;
+  min-width: 240px; /* 确保搜索框最小宽度 */
   border-radius: 8px 0 0 8px;
   border-top: 1px solid #D1D5DB;
   border-left: 1px solid #D1D5DB;
   border-bottom: 1px solid #D1D5DB;
+  border-right: 1px solid #fff;
+  height: 36.5px;
   outline: none;
+  flex-shrink: 0; /* 防止输入框被压缩 */
 }
 
 .search-btn {
@@ -150,6 +169,7 @@ function handlePublish() {
   border: 1px solid #EF4444;
   border-radius: 0 8px 8px 0;
   cursor: pointer;
+  flex-shrink: 0; /* 防止按钮被压缩 */
 }
 
 .publish-btn {
@@ -159,5 +179,24 @@ function handlePublish() {
   border: 1px solid #EF4444;
   border-radius: 8px;
   cursor: pointer;
+  flex-shrink: 0; /* 防止按钮被压缩 */
+}
+
+/* 导航栏横向滚动条样式 */
+.navbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.navbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.navbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
+
+.navbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }
 </style>

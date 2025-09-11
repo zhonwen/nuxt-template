@@ -79,124 +79,180 @@ useHead({
 
 <style scoped>
 .article-detail-page {
-  @apply py-8 min-h-screen bg-gray-50;
+  padding: 2rem 0;
+  min-height: 100vh;
+  background-color: #f9fafb;
 }
 
 .container {
   max-width: 1000px;
+  min-width: 1000px; /* 确保最小宽度 */
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .back-button {
-  @apply mb-6;
+  margin-bottom: 1.5rem;
 }
 
 .article-content {
-  @apply bg-white rounded-lg shadow-md p-8;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
 }
 
 .article-header {
-  @apply border-b border-gray-200 pb-6 mb-8;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .article-title {
-  @apply text-3xl font-bold text-gray-800 mb-4;
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1rem;
 }
 
 .article-meta {
-  @apply flex items-center text-gray-500;
+  display: flex;
+  align-items: center;
+  color: #6b7280;
 }
 
 .article-date {
-  @apply bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
 }
 
 .article-body {
-  @apply text-gray-700 leading-relaxed;
+  color: #374151;
+  line-height: 1.625;
 }
 
 .loading-container {
-  @apply flex justify-center items-center min-h-96;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24rem;
 }
 
 /* Markdown内容样式 */
 :deep(.markdown-content) {
-  @apply text-gray-700 leading-relaxed;
+  color: #374151;
+  line-height: 1.625;
 }
 
 :deep(.markdown-content h1) {
-  @apply text-3xl font-bold text-gray-800 mt-8 mb-4 border-b border-gray-200 pb-2;
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
 }
 
 :deep(.markdown-content h2) {
-  @apply text-2xl font-semibold text-gray-800 mt-6 mb-3;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
 :deep(.markdown-content h3) {
-  @apply text-xl font-semibold text-gray-800 mt-5 mb-2;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
 :deep(.markdown-content p) {
-  @apply mb-4 text-gray-700 leading-relaxed;
+  margin-bottom: 1rem;
+  color: #374151;
+  line-height: 1.625;
 }
 
 :deep(.markdown-content ul) {
-  @apply mb-4 pl-6;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
 }
 
 :deep(.markdown-content ol) {
-  @apply mb-4 pl-6;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
 }
 
 :deep(.markdown-content li) {
-  @apply mb-2 text-gray-700;
+  margin-bottom: 0.5rem;
+  color: #374151;
 }
 
 :deep(.markdown-content table) {
-  @apply w-full border-collapse border border-gray-300 mb-4;
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d1d5db;
+  margin-bottom: 1rem;
 }
 
 :deep(.markdown-content th) {
-  @apply bg-gray-100 border border-gray-300 px-4 py-2 text-left font-semibold;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
 }
 
 :deep(.markdown-content td) {
-  @apply border border-gray-300 px-4 py-2;
+  border: 1px solid #d1d5db;
+  padding: 1rem;
 }
 
 :deep(.markdown-content img) {
-  @apply max-w-full h-auto rounded-lg shadow-md my-4;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  margin: 1rem 0;
 }
 
 :deep(.markdown-content blockquote) {
-  @apply border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 my-4 italic;
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  background-color: #eff6ff;
+  margin: 1rem 0;
+  font-style: italic;
 }
 
 :deep(.markdown-content code) {
-  @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+  background-color: #f3f4f6;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 :deep(.markdown-content pre) {
-  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-4;
+  background-color: #111827;
+  color: #f3f4f6;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
 }
 
 :deep(.markdown-content pre code) {
-  @apply bg-transparent p-0 text-sm;
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.875rem;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-  .container {
-    @apply px-4;
-  }
-  
-  .article-content {
-    @apply p-4;
-  }
-  
-  .article-title {
-    @apply text-2xl;
-  }
-}
 </style>
