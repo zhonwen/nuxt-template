@@ -18,12 +18,12 @@
                         <div v-else class="image-scroll-list" :style="{ transform: `translateY(${scrollOffset}px)` }">
                             <div class="scroll-image-item" v-for="image in scrollImages" :key="image.id">
                                 <img :src="image.src" :alt="image.alt"
-                                    :class="['scroll-image', { loaded: isImageLoaded }]" @load="onImageLoad" />
+                                    class="scroll-image" @load="onImageLoad" />
                             </div>
                             <!-- 复制一份用于无缝滚动 -->
                             <div class="scroll-image-item" v-for="image in scrollImages" :key="`copy-${image.id}`">
                                 <img :src="image.src" :alt="image.alt"
-                                    :class="['scroll-image', { loaded: isImageLoaded }]" @load="onImageLoad" />
+                                    class="scroll-image" @load="onImageLoad" />
                             </div>
                         </div>
                     </div>
@@ -42,7 +42,7 @@
                                 </template>
                             </n-spin>
                         </div>
-                        <img v-else :src="qrCodeImage" :class="['qr-code', { loaded: isImageLoaded }]"
+                        <img v-else :src="qrCodeImage" class="qr-code"
                             @load="onImageLoad" alt="扫码发布" />
                     </div>
                 </div>
@@ -50,7 +50,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 
 // 图片映射
 const imageMap = {
@@ -90,37 +90,43 @@ const loadImages = async () => {
         // 设置总图片数量（滚动图片 + 二维码图片）
         totalImageCount.value = imageKeys.length + 1
 
-        for (const key of imageKeys) {
+        // 并行加载所有图片
+        const imagePromises = imageKeys.map(async (key) => {
             const imageModule = await imageMap[key]()
-            loadedImages.push({
+            return {
                 id: key,
                 src: imageModule.default,
                 alt: `热门采购图片 ${key}`
-            })
-        }
+            }
+        })
 
-        scrollImages.value = loadedImages
+        // 同时加载二维码图片
+        const qrPromise = imageMap['qr_code']().then(module => module.default)
 
-        // 加载二维码图片
-        const qrModule = await imageMap['qr_code']()
-        qrCodeImage.value = qrModule.default
+        // 等待所有图片加载完成
+        const [loadedImagesResult, qrImageResult] = await Promise.all([
+            Promise.all(imagePromises),
+            qrPromise
+        ])
+
+        scrollImages.value = loadedImagesResult
+        qrCodeImage.value = qrImageResult
         
-        // 图片资源加载完成后，立即显示图片
+        // 图片资源加载完成后，立即显示
         isLoading.value = false
         isImageLoaded.value = true
+        
+        console.log('所有图片资源加载完成')
     } catch (error) {
         console.error('图片加载失败:', error)
         isLoading.value = false
     }
 }
 
-// 图片加载完成回调
+// 图片加载完成回调（用于调试）
 const onImageLoad = () => {
     loadedImageCount.value++
-    // 当所有图片都加载完成时，设置图片加载完成状态
-    if (loadedImageCount.value >= totalImageCount.value) {
-        isImageLoaded.value = true
-    }
+    // console.log(`图片DOM加载完成: ${loadedImageCount.value}/${totalImageCount.value}`)
 }
 
 // 热门采购数据
@@ -274,18 +280,15 @@ onUnmounted(() => {
     height: auto;
     margin-bottom: 0;
     overflow: hidden;
+    border-radius: $rounded-lg;
 }
 
 .scroll-image {
     width: 100%;
     height: 100%;
     object-fit: contain; // 改为contain确保图片完整显示不变形
-    opacity: 0;
+    opacity: 1;
     transition: opacity 0.3s ease-in-out;
-
-    &.loaded {
-        opacity: 1;
-    }
 }
 
 .procurement-item {
@@ -382,6 +385,8 @@ onUnmounted(() => {
     object-fit: cover;
     border-radius: $rounded-md;
     @include shadow-level(1);
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
 }
 
 // 加载状态样式
@@ -403,23 +408,6 @@ onUnmounted(() => {
     margin-top: $spacing-2;
 }
 
-.procurement-image {
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-
-    &.loaded {
-        opacity: 1;
-    }
-}
-
-.qr-code {
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-
-    &.loaded {
-        opacity: 1;
-    }
-}
 
 // 从 index.scss 移过来的样式
 .procurement-header {
