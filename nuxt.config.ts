@@ -6,7 +6,7 @@ import { resolve } from 'path';
 export default defineNuxtConfig({
   app: {
     head: {
-      titleTemplate: "%s - 货源平台",
+      titleTemplate: "货清清 - %s",
       title: "货清清",
       charset: "utf-8",
       htmlAttrs: {
@@ -21,6 +21,11 @@ export default defineNuxtConfig({
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@200..900&display=swap'
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/images/logo.png'
         }
       ],
     },

@@ -11,9 +11,11 @@
     
     <!-- 右侧按钮区域 -->
     <div v-if="buttonText" class="button-section">
-      <button class="action-btn" @click="handleButtonClick">
-        <span>{{ buttonText }}</span>
-      </button>
+      <ActionButton 
+        :text="buttonText" 
+        variant="primary"
+        @click="handleButtonClick"
+      />
     </div>
   </div>
 </template>
@@ -109,32 +111,5 @@ function handleButtonClick() {
   flex-shrink: 0; /* 防止按钮被压缩 */
 }
 
-/* 按钮样式 */
-.action-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background-color: #EF4444;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* 按钮悬停效果 */
-.action-btn:hover {
-  background-color: #dc2626;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
-}
-
-/* 按钮点击效果 */
-.action-btn:active {
-  transform: translateY(0);
-}
 
 </style>

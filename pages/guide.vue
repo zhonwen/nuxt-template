@@ -11,6 +11,10 @@
 
 <script setup>
 // 找货指南页面逻辑
+// 设置页面标题
+useHead({
+  title: '找货指南'
+})
 </script>
 
 <style scoped>

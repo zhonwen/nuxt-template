@@ -11,6 +11,10 @@
 
 <script setup>
 // 关于我们页面逻辑
+// 设置页面标题
+useHead({
+  title: '关于我们'
+})
 </script>
 
 <style scoped>

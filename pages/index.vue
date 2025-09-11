@@ -50,6 +50,11 @@ import SupplySection from '@/components/homepage/SupplySection.vue'
 import ProcurementSection from '@/components/homepage/ProcurementSection.vue'
 import GroupsSection from '@/components/homepage/GroupsSection.vue'
 
+// 设置页面标题
+useHead({
+  title: '首页'
+})
+
 // 新闻数据（保留以备将来使用）
 const newsItems = [
     {

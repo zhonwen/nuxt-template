@@ -245,6 +245,7 @@ onUnmounted(() => {
     border-radius: $rounded-lg;
     width: calc(100% - 252px - 15px);
     height: 409px;
+    overflow-y: auto;
 }
 
 .procurement-content {

@@ -11,6 +11,10 @@
 
 <script setup>
 // 批发市场页面逻辑
+// 设置页面标题
+useHead({
+  title: '批发市场'
+})
 </script>
 
 <style scoped>

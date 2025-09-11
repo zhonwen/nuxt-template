@@ -19,6 +19,10 @@
 
 <script setup>
 // 清货指南页面逻辑
+// 设置页面标题
+useHead({
+  title: '清货指南'
+})
 </script>
 
 <style scoped>
