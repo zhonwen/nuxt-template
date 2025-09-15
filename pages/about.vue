@@ -1,10 +1,8 @@
 <template>
   <div class="about-page">
+    <img src="@/assets/images/about-banner.png" alt="关于我们" class="about-image">
     <div class="container">
-      <h1 class="page-title">关于我们</h1>
-      <div class="content-placeholder">
-        <p>关于我们页面内容将在这里显示</p>
-      </div>
+      <img src="@/assets/images/about-us.png" class="about-us">
     </div>
   </div>
 </template>
@@ -17,29 +15,28 @@ useHead({
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .about-page {
-  padding: 4rem 0;
+  box-sizing: border-box;
+
+  .about-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .container {
+  padding:0 50px;
   max-width: 1200px;
-  min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
-  padding: 0 20px;
+  margin-top: -10px;
+  background-color: #ffffff;
+  .about-us{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
-.page-title {
-  font-size: 1.875rem;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 2rem;
-  color: #1f2937;
-}
-
-.content-placeholder {
-  text-align: center;
-  color: #6b7280;
-  padding: 5rem 0;
-}
 </style>

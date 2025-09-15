@@ -31,7 +31,9 @@ body {
   margin: 0;
   padding: 0;
 }
-
+p {
+  margin: 0;
+}
 /* 自定义滚动条 */
 ::-webkit-scrollbar {
   width: 8px;

@@ -1,6 +1,5 @@
 <template>
   <div class="article-list">
-    <h2 class="list-title">相关文章</h2>
     <div class="articles-grid">
       <div 
         v-for="article in articles" 
@@ -9,17 +8,19 @@
         @click="navigateToArticle(article.title, article.path)"
       >
         <div class="article-card">
-          <div class="article-icon">
-            <!-- <n-icon size="24" color="#1890ff">
-              <DocumentTextOutline />
-            </n-icon> -->
-            <n-icon :component="DocumentTextOutline" size="24" :depth="1" color="#1890ff"/>
+          <!-- 顶部标题区域 -->
+          <div class="article-header">
+            <h3 class="article-main-title">{{ article.title }}</h3>
           </div>
+          
+          <!-- 底部内容区域 -->
           <div class="article-content">
-            <h3 class="article-title">{{ article.title }}</h3>
-            <p class="article-description">{{ article.description }}</p>
-            <div class="article-meta">
-              <span class="article-date">{{ article.date }}</span>
+            <h4 class="article-subtitle">{{ article.subTitle }}</h4>
+            <div class="article-description">{{ article.description }}</div>
+            <span class="article-date">{{ article.date }}</span>
+            <div class="article-footer">
+              <span class="read-more">阅读全文 ></span>
+              
             </div>
           </div>
         </div>
@@ -31,40 +32,55 @@
 <script setup>
 import { DocumentTextOutline } from '@vicons/ionicons5'
 
-// 获取所有文章并按日期排序
-const allPosts = await queryCollection('blog').order('date', 'DESC').all()
+/**
+ * ArticleList 组件 - 文章列表组件
+ * 支持根据文章类型显示不同分类的文章
+ * 
+ * @param {string} collection - 文章集合类型：'blog' | 'clearance'（默认：'blog'）
+ */
+const props = defineProps({
+  collection: {
+    type: String,
+    default: 'blog',
+    validator: (value) => ['blog', 'clearance'].includes(value)
+  }
+})
+
+// 根据传入的collection类型获取对应的文章并按日期排序
+let allPosts = []
+try {
+  allPosts = await queryCollection(props.collection).order('date', 'DESC').all()
+  console.log(allPosts, `看一下${props.collection}类型的文章`)
+} catch (error) {
+  console.error(`获取${props.collection}类型文章时出错:`, error)
+  allPosts = []
+}
 
 // 处理文章数据，提取需要的字段
 const articles = allPosts.map(post => ({
   title: post.title || '',
   description: post.description || '',
   date: post.date || '',
-  path: post.path || ''
+  path: post.path || '',
+  subTitle: post.subTitle || post.meta?.subTitle || ''
 })) || []
 
 // 导航到文章详情页
 const navigateToArticle = (title, path) => {
-  navigateTo(`/article/${title}?path=${path}`)
+  navigateTo(`/article/${title}?path=${path}&collection=${props.collection}`)
 }
 </script>
 
 <style scoped>
 .article-list {
   width: 100%;
-}
-
-.list-title {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #1f2937;
-  margin-bottom: 1.5rem;
-  text-align: center;
+  margin-top: 20px;
 }
 
 .articles-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   min-width: 0; /* 防止网格收缩 */
 }
 
@@ -74,72 +90,121 @@ const navigateToArticle = (title, path) => {
 }
 
 .article-item:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px);
 }
 
 .article-card {
   background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e7eb;
-  padding: 1.5rem;
-  height: 100%;
+  height: 280px;
   display: flex;
   flex-direction: column;
   transition: all 0.3s;
+  overflow: hidden;
 }
 
 .article-card:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-.article-icon {
+/* 顶部标题区域 - 橙色背景 */
+.article-header {
+  background-color: #fb6c41;
+  font-size: 25px;
+  font-weight: bold;
+  padding: 20px;
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  
+  
 }
 
+.article-main-title {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 底部内容区域 - 白色背景 */
 .article-content {
+  padding: 20px;
   flex: 1;
   display: flex;
   flex-direction: column;
+  background-color: white;
 }
 
-.article-title {
-  font-size: 1.125rem;
+.article-subtitle {
+  color: #000000;
+  font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 0.5rem;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .article-description {
-  color: #4b5563;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
+  color: #666666;
+  font-size: 13px;
+  margin: 0 0 10px 0;
   flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  line-height: 1.5;
 }
 
-.article-meta {
-  display: flex;
-  justify-content: space-between;
+.article-footer {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.read-more {
+  color: #000000;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
   align-items: center;
-  font-size: 0.75rem;
-  color: #6b7280;
+  gap: 4px;
 }
 
-.article-date {
-  background-color: #f3f4f6;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+.read-more:hover {
+  color: #ff8c69;
 }
 
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .article-card {
+    height: auto;
+    min-height: 240px;
+  }
+}
 </style>

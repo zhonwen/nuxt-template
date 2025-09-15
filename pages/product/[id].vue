@@ -5,29 +5,31 @@
       <div class="product-main">
         <!-- 商品描述 -->
         <div class="product-description">
-          <h1>{{ productData?.description || '商品描述' }}</h1>
+          <h1>{{ productData?.description || "商品描述" }}</h1>
           <div class="price-info">
-            <span class="price">{{ productData?.price ? `¥ ${productData.price}` : '价格私聊' }}</span>
+            <span class="price">{{
+              productData?.price ? `¥ ${productData.price}` : "价格私聊"
+            }}</span>
           </div>
         </div>
 
         <!-- 商品图片/视频网格 -->
-        <div 
+        <div
           class="product-media-grid"
           :class="getGridLayoutClass(mediaList.length)"
         >
-          <div 
-            v-for="(media, index) in mediaList" 
+          <div
+            v-for="(media, index) in mediaList"
             :key="index"
             class="media-item"
             @click="handleMediaClick(media, index)"
           >
-            <div 
+            <div
               class="media-bg"
-              :style="{ 
+              :style="{
                 backgroundImage: `url(${getMediaUrl(media)})`,
                 backgroundSize: 'cover',
-                backgroundPosition: '50% 50%'
+                backgroundPosition: '50% 50%',
               }"
             ></div>
             <!-- 视频播放图标 -->
@@ -55,36 +57,68 @@
           </div>
           <div class="seller-details">
             <h3>{{ sellerName }}</h3>
-            <p class="seller-location">📍 {{ sellerLocation }}</p>
+            <div class="seller-location">
+              <n-icon
+                :component="LocationOutline"
+                size="16"
+                :depth="1"
+                color="#1890ff"
+              />
+              <p style="margin-left: 5px">{{ sellerLocation }}</p>
+            </div>
           </div>
-          <ActionButton 
-            text="联系他" 
+
+          <ActionButton
+            text="联系他"
             variant="primary"
             @click="handleButtonClick"
           />
+          
+          <!-- 二维码弹窗 -->
+          <n-modal v-model:show="showQRCode" preset="card" title="扫码联系商家" style="width: 300px">
+            <div style="text-align: center;">
+              <div style="margin-bottom: 16px;">
+                <img 
+                  v-if="qrCodeDataUrl" 
+                  :src="qrCodeDataUrl" 
+                  alt="商家二维码" 
+                  style="width: 200px; height: 200px;"
+                />
+              </div>
+              <p style="color: #666; font-size: 14px; margin-bottom: 16px;">
+                扫描二维码进入商家店铺
+              </p>
+              <n-button @click="showQRCode = false" type="primary" block>
+                关闭
+              </n-button>
+            </div>
+          </n-modal>
         </div>
 
         <!-- 更多精选货源 -->
         <div class="recommended-products">
-          <h4>更多他的精选货源</h4>
+          <div class="recommended-title">更多他的精选货源</div>
           <div class="recommended-list">
-            <div 
-              v-for="item in recommendedProducts" 
+            <div
+              v-for="item in recommendedProducts"
               :key="item.id"
               class="recommended-item"
               @click="goToProductDetail(item)"
             >
               <div class="recommended-image">
-                <div 
+                <div
                   class="recommended-bg"
-                  :style="{ 
+                  :style="{
                     backgroundImage: `url(${item.image})`,
                     backgroundSize: 'cover',
-                    backgroundPosition: '50% 50%'
+                    backgroundPosition: '50% 50%',
                   }"
                 ></div>
                 <!-- 视频播放图标 -->
-                <div v-if="item.mediaType === 'video'" class="video-play-icon-small">
+                <div
+                  v-if="item.mediaType === 'video'"
+                  class="video-play-icon-small"
+                >
                   <n-icon size="16" color="rgba(255, 255, 255, 0.9)">
                     <PlayOutline />
                   </n-icon>
@@ -92,27 +126,22 @@
               </div>
               <div class="recommended-info">
                 <p>{{ item.description }}</p>
-                <div class="recommended-actions">
-                  <span class="mobile-icon">📱 手机看货</span>
-                  <span class="contact-icon">💬 联系客服</span>
-                  <span class="top-icon">⬆️ 回到顶部</span>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    
+
     <!-- 图片查看器 -->
-    <ImageViewer 
+    <ImageViewer
       ref="imageViewerRef"
-      :images="mediaList.filter(item => item.type === 'image')"
+      :images="mediaList.filter((item) => item.type === 'image')"
       @close="() => {}"
     />
-    
+
     <!-- 视频播放器 -->
-    <VideoPlayer 
+    <VideoPlayer
       ref="videoPlayerRef"
       :video-url="getCurrentVideoUrl()"
       :title="productData?.description || '商品视频'"
@@ -122,272 +151,299 @@
 </template>
 
 <script setup>
-import { PlayOutline, EyeOutline } from '@vicons/ionicons5'
-import { useGoodsSearchApiWithFetch, useGoodsDetailApi } from '~/apis/goods.js'
-import { useImageUrl, useAvatarUrl } from '~/composables/useUtil.js'
-import ImageViewer from '~/components/ImageViewer.vue'
-import VideoPlayer from '~/components/VideoPlayer.vue'
+import { PlayOutline, EyeOutline, LocationOutline } from "@vicons/ionicons5";
+import { useGoodsSearchApiWithFetch, useGoodsDetailApi } from "~/apis/goods.js";
+import {
+  useImageUrl,
+  useAvatarUrl,
+  fotmatTimeLongScope,
+} from "~/composables/useUtil.js";
+import ImageViewer from "~/components/ImageViewer.vue";
+import VideoPlayer from "~/components/VideoPlayer.vue";
+import QRCode from 'qrcode';
 
 // 设置页面标题
 useHead({
-  title: '商品详情'
-})
+  title: "商品详情",
+});
 
 // 获取路由参数
-const route = useRoute()
-const productId = route.params.id
+const route = useRoute();
+const productId = route.params.id;
 
 // 响应式数据
-const productData = ref(null)
-const mediaList = ref([])
-const sellerName = ref('')
-const sellerLocation = ref('')
-const sellerAvatar = ref('/images/logo.png')
-const recommendedProducts = ref([])
-const isLoading = ref(true)
+const productData = ref(null);
+const mediaList = ref([]);
+const sellerName = ref("");
+const sellerLocation = ref("");
+const sellerAvatar = ref("/images/logo.png");
+const recommendedProducts = ref([]);
+const isLoading = ref(true);
+const qrCodeDataUrl = ref("");
+const showQRCode = ref(false);
+
+const handleButtonClick = () => {
+  // 获取shopId
+  const shopId = productData.value?.seller?.shopId || productData.value?.shopId;
+  
+  if (shopId) {
+    // 生成小程序二维码
+    generateMiniProgramQRCode(shopId);
+  } else {
+    console.error("无法获取shopId");
+    // 可以显示错误提示
+    $message?.error("无法获取商家信息");
+  }
+};
+
+// 生成小程序二维码
+const generateMiniProgramQRCode = async (shopId) => {
+  try {
+    const url = `https://h5.huoqingqing.com/#/shop?shopId=${shopId}`;
+    
+    // 生成二维码
+    const qrCodeData = await QRCode.toDataURL(url, {
+      width: 200,
+      margin: 2,
+      color: {
+        dark: '#000000',
+        light: '#FFFFFF'
+      }
+    });
+    
+    qrCodeDataUrl.value = qrCodeData;
+    showQRCode.value = true;
+    
+  } catch (error) {
+    console.error("生成二维码失败:", error);
+    $message?.error("生成二维码失败");
+  }
+};
 
 // 组件引用
-const imageViewerRef = ref(null)
-const videoPlayerRef = ref(null)
+const imageViewerRef = ref(null);
+const videoPlayerRef = ref(null);
 
 // 处理媒体数据
 const getMediaUrl = (media) => {
   // 优先使用fileId字段
-  const mediaUrl = media.fileId || media.url
-  console.log('getMediaUrl - media:', media, 'mediaUrl:', mediaUrl)
-  
-  if (media.type === 'video' && mediaUrl.includes('.mp4')) {
-    const videoThumbnail = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`
-    console.log('视频缩略图URL:', videoThumbnail)
-    return videoThumbnail
+  const mediaUrl = media.fileId || media.url;
+
+  if (media.type === "video" && mediaUrl.includes(".mp4")) {
+    const videoThumbnail = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`;
+    return videoThumbnail;
   }
-  
+
   // 处理图片URL - 如果是fileId路径，需要添加完整的前缀
-  let imageUrl = mediaUrl
-  if (imageUrl && !imageUrl.startsWith('http')) {
+  let imageUrl = mediaUrl;
+  if (imageUrl && !imageUrl.startsWith("http")) {
     // 如果fileId不是完整URL，添加图片服务器前缀
-    imageUrl = `https://image.huoqingqing.com/${imageUrl}`
+    imageUrl = `https://image.huoqingqing.com/${imageUrl}`;
   }
-  
-  console.log('最终图片URL:', imageUrl)
-  return imageUrl
-}
+  return imageUrl;
+};
 
 // 根据图片数量获取网格布局类名
 const getGridLayoutClass = (count) => {
-  if (count === 1) return 'single-image'
-  if (count === 2) return 'two-images'
-  if (count === 3) return 'three-images'
-  if (count === 4) return 'four-images'
-  if (count === 5) return 'five-images'
-  if (count === 6) return 'six-images'
-  if (count === 7) return 'seven-images'
-  if (count === 8) return 'eight-images'
-  if (count === 9) return 'nine-images'
-  return 'default-layout'
-}
+  if (count === 1) return "single-image";
+  if (count === 2) return "two-images";
+  if (count === 3) return "three-images";
+  if (count === 4) return "four-images";
+  if (count === 5) return "five-images";
+  if (count === 6) return "six-images";
+  if (count === 7) return "seven-images";
+  if (count === 8) return "eight-images";
+  if (count === 9) return "nine-images";
+  return "default-layout";
+};
 
 // 处理商品数据格式转换
 const processGoodsData = (goodsData) => {
-  if (!goodsData || !Array.isArray(goodsData)) return []
-  
-  return goodsData.map(item => {
+  if (!goodsData || !Array.isArray(goodsData)) return [];
+
+  return goodsData.map((item) => {
     // 处理媒体数据
-    let mediaUrl = ''
-    let mediaType = 'image'
+    let mediaUrl = "";
+    let mediaType = "image";
     try {
       if (item.media) {
-        const mediaArray = JSON.parse(item.media)
+        const mediaArray = JSON.parse(item.media);
         if (mediaArray && mediaArray.length > 0) {
-          const mediaItem = mediaArray[0]
-          mediaUrl = mediaItem.url
-          mediaType = mediaItem.type || 'image'
-          
+          const mediaItem = mediaArray[0];
+          mediaUrl = mediaItem.url;
+          mediaType = mediaItem.type || "image";
+
           // 如果是视频，生成第一帧缩略图URL
-          if (mediaType === 'video' && mediaUrl.includes('.mp4')) {
-            const videoThumbnailUrl = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`
-            mediaUrl = videoThumbnailUrl
+          if (mediaType === "video" && mediaUrl.includes(".mp4")) {
+            const videoThumbnailUrl = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`;
+            mediaUrl = videoThumbnailUrl;
           }
         }
       }
     } catch (e) {
-      console.warn('解析媒体数据失败:', e)
+      console.warn("解析媒体数据失败:", e);
     }
-    
+
     // 处理用户头像URL
-    const avatarUrl = useAvatarUrl(item.shopLogo)
-    
+    const avatarUrl = useAvatarUrl(item.shopLogo);
+
     // 处理价格显示
-    let price = null
+    let price = null;
     if (item.clearPrice && item.clearPrice > 0) {
-      price = item.clearPrice
+      price = item.clearPrice;
     } else if (item.batchPrice && item.batchPrice > 0) {
-      price = item.batchPrice
+      price = item.batchPrice;
     }
-    
-    // 处理时间显示
-    const publishTime = new Date(item.publishTime)
-    const now = new Date()
-    const diffHours = Math.floor((now - publishTime) / (1000 * 60 * 60))
-    const timeAgo = diffHours < 24 ? `${diffHours}小时前` : `${Math.floor(diffHours / 24)}天前`
-    
+
     return {
       id: item.id,
-      name: item.content || '商品',
-      description: item.content || '暂无描述',
+      name: item.content || "",
+      description: item.content || "",
       image: mediaUrl,
       mediaType: mediaType,
       price: price,
-      timeAgo: timeAgo,
+      timeAgo: item.publishTime && fotmatTimeLongScope(item.publishTime),
       seller: {
-        name: item.shopName || '未知商家',
+        name: item.shopName || "",
         avatar: avatarUrl,
-        location: `${item.provinceName || ''} ${item.cityName || ''}`.trim() || '未知地区'
+        location:
+          `${item.provinceName || ""} ${item.cityName || ""}`.trim() || "",
       },
-      originalData: item
-    }
-  })
-}
+      originalData: item,
+    };
+  });
+};
 
 // 加载商品详情
 const loadProductDetail = async () => {
   try {
-    isLoading.value = true
-    
-    console.log('开始加载商品详情，商品ID:', productId)
-    
+    isLoading.value = true;
+
     // 调用商品详情接口获取基本信息
-    const detailRes = await useGoodsDetailApi(productId)
-    console.log('商品详情接口返回:', detailRes)
-    
+    const detailRes = await useGoodsDetailApi(productId);
+
     if (detailRes.code === 0 && detailRes.returnData) {
-      const detailData = detailRes.returnData
-      
+      const detailData = detailRes.returnData;
+
       // 设置商品基本信息
       productData.value = {
         id: productId,
-        description: detailData.content || '商品描述',
+        description: detailData.content || "商品描述",
         price: detailData.clearPrice || detailData.batchPrice || null,
+        shopId: detailData.shopId, // 添加shopId到productData
         seller: {
-          name: detailData.shopName || '未知商家',
+          name: detailData.shopName || "未知商家",
           avatar: useAvatarUrl(detailData.shopLogo),
-          location: `${detailData.provinceName || ''} ${detailData.cityName || ''}`.trim() || '未知地区'
-        }
-      }
-      
+          location:
+            `${detailData.provinceName || ""} ${
+              detailData.cityName || ""
+            }`.trim() || "未知地区",
+          shopId: detailData.shopId, // 添加shopId到seller对象
+        },
+      };
+
       // 设置商家信息
-      sellerName.value = detailData.shopName || '未知商家'
-      sellerLocation.value = `${detailData.provinceName || ''} ${detailData.cityName || ''}`.trim() || '未知地区'
-      sellerAvatar.value = useAvatarUrl(detailData.shopLogo)
-      
+      sellerName.value = detailData.shopName || "未知商家";
+      sellerLocation.value =
+        `${detailData.provinceName || ""} ${
+          detailData.cityName || ""
+        }`.trim() || "未知地区";
+      sellerAvatar.value = useAvatarUrl(detailData.shopLogo);
+
       // 处理图片列表 - 根据imgs数组进行正方形布局
       if (detailData.imgs && Array.isArray(detailData.imgs)) {
-        console.log('原始imgs数据:', detailData.imgs)
-        mediaList.value = detailData.imgs.map(img => ({
+        mediaList.value = detailData.imgs.map((img) => ({
           fileId: img.fileId, // fileId是图片/视频路径
-          type: img.type || 'image', // 使用原始type字段，默认为image
-          url: img.fileId // 保持兼容性
-        }))
-        console.log('处理后的mediaList:', mediaList.value)
+          type: img.type || "image", // 使用原始type字段，默认为image
+          url: img.fileId, // 保持兼容性
+        }));
       } else {
         // 如果没有imgs数组，尝试从media字段解析
         try {
           if (detailData.media) {
-            mediaList.value = JSON.parse(detailData.media)
+            mediaList.value = JSON.parse(detailData.media);
           } else {
-            mediaList.value = []
+            mediaList.value = [];
           }
         } catch (e) {
-          console.warn('解析媒体数据失败:', e)
-          mediaList.value = []
+          console.warn("解析媒体数据失败:", e);
+          mediaList.value = [];
         }
       }
-      
+
       // 获取推荐商品（同商家的其他商品）
       if (detailData.shopId) {
-        await loadRecommendedProducts(detailData.shopId)
+        await loadRecommendedProducts(detailData.shopId);
       }
     }
   } catch (error) {
-    console.error('加载商品详情失败:', error)
+    console.error("加载商品详情失败:", error);
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-}
+};
 
 // 加载推荐商品
 const loadRecommendedProducts = async (shopId) => {
   try {
-    console.log('加载推荐商品，shopId:', shopId)
-    
     const searchParams = {
       page: 1,
-      rows: 20,
+      rows: 50, // 修改为50条，与featured页面保持一致
       direction: "desc",
       sortProp: "createTime",
       newTags: "",
       shopId: shopId, // 使用商品详情接口返回的shopId
       searchList: [],
-      typeList: []
-    }
-    
-    console.log('推荐商品搜索参数:', searchParams)
-    
-    const res = await useGoodsSearchApiWithFetch(searchParams)
-    console.log('推荐商品接口返回:', res)
-    
+      typeList: [],
+    };
+
+    const res = await useGoodsSearchApiWithFetch(searchParams);
+
     if (res.code === 0 && res.returnData) {
-      const { rows } = res.returnData
-      console.log('推荐商品原始数据:', rows)
-      
-      // // 先过滤掉当前商品，保持原始顺序
-      // const filteredRows = rows.filter(item => item.id !== productId)
-      const filteredRows = rows
-      // console.log('过滤后的商品数据:', filteredRows)
-      
+      const { rows } = res.returnData;
+      const filteredRows = rows;
+
       // // 处理数据格式
-      const processedGoods = processGoodsData(filteredRows)
-      // console.log('处理后的商品数据:', processedGoods)
-      
+      const processedGoods = processGoodsData(filteredRows);
       // 取前6个商品，保持接口返回的顺序
-      recommendedProducts.value = processedGoods.slice(0, 6)
+      recommendedProducts.value = processedGoods.slice(0, 20);
       // recommendedProducts.value = rows && rows.length > 0 ? rows.slice(0, 6) : []
     }
   } catch (error) {
-    console.error('加载推荐商品失败:', error)
+    console.error("加载推荐商品失败:", error);
   }
-}
+};
 
 // 获取当前视频URL
 const getCurrentVideoUrl = () => {
-  const videoItem = mediaList.value.find(item => item.type === 'video')
-  return videoItem ? videoItem.fileId : ''
-}
+  const videoItem = mediaList.value.find((item) => item.type === "video");
+  return videoItem ? videoItem.fileId : "";
+};
 
 // 处理媒体点击事件
 const handleMediaClick = (media, index) => {
-  if (media.type === 'video') {
+  if (media.type === "video") {
     // 打开视频播放器
     if (videoPlayerRef.value) {
-      videoPlayerRef.value.open()
+      videoPlayerRef.value.open();
     }
   } else {
     // 打开图片查看器
     if (imageViewerRef.value) {
-      imageViewerRef.value.open(index)
+      imageViewerRef.value.open(index);
     }
   }
-}
+};
 
 // 跳转到商品详情页
 const goToProductDetail = (product) => {
-  navigateTo(`/product/${product.id}`)
-}
+  navigateTo(`/product/${product.id}`);
+};
 
 // 页面加载时获取数据
 onMounted(() => {
-  loadProductDetail()
-})
+  loadProductDetail();
+});
 </script>
 
 <style scoped lang="scss">
@@ -404,8 +460,8 @@ onMounted(() => {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 30px;
+  grid-template-columns: 1fr 320px;
+  gap: 15px;
 }
 
 /* 左侧商品信息区域 */
@@ -418,7 +474,7 @@ onMounted(() => {
 
 .product-description {
   margin-bottom: 20px;
-  
+
   h1 {
     font-size: 18px;
     font-weight: 600;
@@ -426,7 +482,7 @@ onMounted(() => {
     margin-bottom: 10px;
     line-height: 1.4;
   }
-  
+
   .price-info {
     .price {
       font-size: 16px;
@@ -436,70 +492,73 @@ onMounted(() => {
   }
 }
 
-/* 商品图片/视频网格 - 自适应正方形布局 */
+/* 商品图片/视频网格 - 紧凑正方形布局 */
 .product-media-grid {
   display: grid;
-  gap: 8px;
-  max-height: 600px;
-  
-  /* 根据图片数量自动调整布局 */
+  gap: 6px;
+  max-width: 100%;
+
+  /* 根据图片数量自动计算紧凑布局 */
   &.single-image {
     grid-template-columns: 1fr;
-    aspect-ratio: 1;
+    max-width: 100%; /* 单张图片时撑满整个容器宽度 */
   }
-  
+
   &.two-images {
     grid-template-columns: 1fr 1fr;
-    aspect-ratio: 1;
   }
-  
+
   &.three-images {
-    grid-template-columns: 1fr 1fr 1fr;
-    aspect-ratio: 1;
-  }
-  
-  &.four-images {
-    grid-template-columns: 1fr 1fr;
-    aspect-ratio: 1;
-  }
-  
-  &.five-images {
-    grid-template-columns: 2fr 1fr 1fr;
-    aspect-ratio: 1;
-    
-    .media-item:first-child {
-      grid-row: span 2;
-    }
-  }
-  
-  &.six-images {
-    grid-template-columns: 1fr 1fr 1fr;
-    aspect-ratio: 1;
-  }
-  
-  &.seven-images {
-    grid-template-columns: 2fr 1fr 1fr;
-    aspect-ratio: 1;
-    
-    .media-item:first-child {
-      grid-row: span 2;
-    }
-  }
-  
-  &.eight-images {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    aspect-ratio: 1;
-  }
-  
-  &.nine-images {
-    grid-template-columns: 1fr 1fr 1fr;
-    aspect-ratio: 1;
-  }
-  
-  /* 默认布局（10张以上图片） */
-  &:not(.single-image):not(.two-images):not(.three-images):not(.four-images):not(.five-images):not(.six-images):not(.seven-images):not(.eight-images):not(.nine-images) {
     grid-template-columns: repeat(3, 1fr);
-    aspect-ratio: 1;
+  }
+
+  &.four-images {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  &.five-images {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    .media-item:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  &.six-images {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  &.seven-images {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+    .media-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+
+  &.eight-images {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  &.nine-images {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  /* 10张以上图片使用自动布局 */
+  &:not(.single-image):not(.two-images):not(.three-images):not(
+      .four-images
+    ):not(.five-images):not(.six-images):not(.seven-images):not(
+      .eight-images
+    ):not(.nine-images) {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    grid-auto-rows: minmax(100px, 1fr);
   }
 }
 
@@ -509,6 +568,28 @@ onMounted(() => {
   overflow: hidden;
   background-color: #f5f5f5;
   aspect-ratio: 1; /* 确保每个图片项都是正方形 */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* 单张图片/视频时的特殊样式 */
+.product-media-grid.single-image .media-item {
+  aspect-ratio: 16/9; /* 单张时使用16:9的宽高比，更美观 */
+  max-height: 400px; /* 限制最大高度 */
+  min-height: 200px; /* 设置最小高度 */
+}
+
+/* 响应式：在移动设备上调整单张图片的宽高比 */
+@media (max-width: 768px) {
+  .product-media-grid.single-image .media-item {
+    aspect-ratio: 4/3; /* 移动设备上使用4:3比例 */
+    max-height: 300px;
+    min-height: 150px;
+  }
 }
 
 .media-bg {
@@ -577,45 +658,52 @@ onMounted(() => {
 .seller-info {
   background: white;
   border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  // padding: 20px;
+
+  padding-top: 50px;
+  height: 328px;
   text-align: center;
-  display:flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  
+  // justify-content: center;
+
   .seller-avatar {
-    width: 60px;
-    height: 60px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     overflow: hidden;
-    margin: 0 auto 15px;
     background-color: #f5f5f5;
-    
+    border-bottom: 1px solid rgba(237, 237, 237, 1);
+
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      flex-shrink: 0;
     }
   }
-  
+
   .seller-details {
     margin-bottom: 0;
-    
+
     h3 {
       font-size: 16px;
       font-weight: 600;
       color: #333;
       margin-bottom: 5px;
     }
-    
+
     .seller-location {
       font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #666;
+      margin-bottom: 20px;
     }
   }
-  
+
   .contact-btn {
     width: 100%;
   }
@@ -624,31 +712,35 @@ onMounted(() => {
 .recommended-products {
   background: white;
   border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  
-  h4 {
-    font-size: 16px;
-    font-weight: 600;
+  padding: 15px;
+  height: 512px;
+
+  .recommended-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    height: 22px;
     color: #333;
-    margin-bottom: 15px;
+    margin-bottom: 0px;
   }
 }
 
 .recommended-list {
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  height: 465px;
+  // gap: 12px;
 }
 
 .recommended-item {
   display: flex;
   gap: 12px;
-  padding: 8px;
-  border-radius: 6px;
+  padding: 10px 0;
   cursor: pointer;
   transition: background-color 0.2s;
-  
+  border-bottom: 1px solid rgba(237, 237, 237, 1);
+
   &:hover {
     background-color: #f8f9fa;
   }
@@ -689,7 +781,7 @@ onMounted(() => {
 
 .recommended-info {
   flex: 1;
-  
+
   p {
     font-size: 13px;
     color: #333;
@@ -706,7 +798,7 @@ onMounted(() => {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  
+
   span {
     font-size: 11px;
     color: #666;
@@ -722,7 +814,7 @@ onMounted(() => {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
+
   .seller-sidebar {
     order: -1;
   }
@@ -730,24 +822,44 @@ onMounted(() => {
 
 @media (max-width: 768px) {
   .product-media-grid {
-    /* 在平板设备上，所有布局都改为2列 */
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 6px;
-    
-    .media-item:first-child {
-      grid-row: span 1 !important;
+    gap: 4px;
+
+    /* 在平板设备上优化布局 */
+    &.three-images,
+    &.six-images,
+    &.nine-images {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &.four-images,
+    &.eight-images {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &.five-images,
+    &.seven-images {
+      grid-template-columns: repeat(2, 1fr);
+
+      .media-item:first-child {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+      }
     }
   }
 }
 
 @media (max-width: 480px) {
   .product-media-grid {
-    /* 在手机设备上，所有布局都改为1列 */
-    grid-template-columns: 1fr !important;
-    gap: 4px;
-    
-    .media-item:first-child {
-      grid-row: span 1 !important;
+    gap: 3px;
+
+    /* 在手机设备上统一为2列布局 */
+    &:not(.single-image) {
+      grid-template-columns: repeat(2, 1fr) !important;
+
+      .media-item:first-child {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+      }
     }
   }
 }

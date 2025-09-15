@@ -94,8 +94,8 @@ const buttonClass = computed(() => {
 }
 
 .action-btn--large {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.875rem;
 }
 
 /* 主要样式变体 */

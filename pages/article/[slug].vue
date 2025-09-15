@@ -7,7 +7,7 @@
           <template #icon>
             <n-icon><ArrowBackOutline /></n-icon>
           </template>
-          返回清货指南
+          返回上一页
         </n-button>
       </div>
       <!-- 文章内容 -->
@@ -35,8 +35,7 @@ import { ArrowBackOutline } from '@vicons/ionicons5'
 const route = useRoute()
 const slug = route.params.slug
 const path = route.query.path
-
-// 文章映射 - 现在直接使用slug作为路径
+const collection = route.query.collection || 'blog' // 从查询参数获取集合类型
 
 // 检查slug是否有效
 if (!slug) {
@@ -46,13 +45,24 @@ if (!slug) {
   })
 }
 
-// console.log(slug, "看一下slug")
-// 根据slug动态构建路径
-const { data: article } = await useAsyncData(() => {
-  // return queryCollection('blog').path(`/blog/3`).first()
-  return queryCollection('blog').path(`${path}`).first()
+console.log(slug, path, collection, "看一下参数")
+
+// 根据集合类型和路径动态获取文章
+const { data: article } = await useAsyncData(async () => {
+  try {
+    // 根据集合类型选择正确的collection
+    const validCollections = ['blog', 'clearance']
+    const targetCollection = validCollections.includes(collection) ? collection : 'blog'
+    
+    console.log(`正在从${targetCollection}集合查找文章: ${path}`)
+    return await queryCollection(targetCollection).path(`${path}`).first()
+  } catch (error) {
+    console.error('获取文章时出错:', error)
+    return null
+  }
 })
-// console.log(article, "看一下文档")
+
+console.log(article.value, "看一下文章数据")
 
 // 如果文章不存在，抛出404错误
 if (!article.value) {
@@ -68,7 +78,26 @@ const articleDate = article.value.date
 
 // 返回上一页
 const goBack = () => {
-  navigateTo('/clearance')
+  // 方法1: 使用浏览器历史记录返回
+  if (window.history.length > 1) {
+    window.history.back()
+  } else {
+    // 如果没有历史记录，返回默认页面
+    navigateTo('/')
+  }
+  
+  // 方法2: 使用Nuxt的useRouter (备选方案)
+  // const router = useRouter()
+  // router.back()
+  
+  // 方法3: 根据collection参数返回对应页面 (备选方案)
+  // if (collection === 'clearance') {
+  //   navigateTo('/clearance')
+  // } else if (collection === 'blog') {
+  //   navigateTo('/guide')
+  // } else {
+  //   navigateTo('/')
+  // }
 }
 
 // 设置页面标题

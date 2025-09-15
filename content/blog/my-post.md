@@ -2,7 +2,7 @@
 title: "my-post"
 date: "2024-01-15"
 description: "本商城购物网站是一款基于现代化技术栈开发的全功能电商平台"
-slug: "shopping-website-intro"
+subTitle: "本商城购物网站是一款基于现代化技术栈开发的全功能电商平台"
 ---
 
 # 商城购物网站项目介绍

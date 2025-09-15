@@ -9,6 +9,13 @@ export default defineContentConfig({
       schema: z.object({
         date: z.string()
       })
+    }),
+    clearance: defineCollection({
+      type: 'page',
+      source: 'clearance/*.md',
+      schema: z.object({
+        date: z.string()
+      })
     })
   }
 })

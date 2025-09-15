@@ -1,30 +1,45 @@
 <template>
   <div class="featured-page">
-    
-    
     <!-- 主容器 -->
     <div class="main-container">
       <!-- 背景遮盖层 -->
-    <div class="background-cover"></div>
+      <div class="background-cover"></div>
       <!-- 顶部分类筛选区域 -->
       <div class="top-controls">
         <div class="category-tabs">
-          <div 
-            v-for="category in categories" 
+          <div
+            v-for="category in categories"
             :key="category.id"
-            :class="['category-tab', { active: activeCategory === category.id }]"
+            :class="[
+              'category-tab',
+              { active: activeCategory === category.id },
+            ]"
             @click="switchCategory(category.id)"
           >
             {{ category.name }}
           </div>
         </div>
         <div class="view-all-btn">
-          <ActionButton 
-            text="精选货源不够看?→全部货源" 
+          <!-- <ActionButton
+            text="精选货源不够看?→全部货源"
             variant="primary"
             @click="handleAllGoods"
-          />
-          
+          /> -->
+
+          <n-popover trigger="hover" placement="bottom">
+            <template #trigger>
+              <ActionButton
+                text="精选货源不够看?→全部货源"
+                variant="primary"
+                @click="handleAllGoods"
+              />
+            </template>
+            <img
+              src="@/assets/images/smkh-code.png"
+              alt="精选货源不够看?→全部货源"
+              style="width: 180px;"
+            />
+          </n-popover>
         </div>
       </div>
 
@@ -36,34 +51,41 @@
             <n-spin size="large" />
             <p>正在加载商品数据...</p>
           </div>
-          
+
           <!-- 错误状态 -->
           <div v-else-if="error" class="error-state">
             <n-alert type="error" :title="error" />
-            <n-button @click="initAllGoods" type="primary" style="margin-top: 16px;">
+            <n-button
+              @click="initAllGoods"
+              type="primary"
+              style="margin-top: 16px"
+            >
               重新加载
             </n-button>
           </div>
-          
+
           <!-- 商品网格 -->
           <div v-else-if="currentPageProducts.length > 0" class="products-grid">
-            <div 
-              v-for="product in currentPageProducts" 
+            <div
+              v-for="product in currentPageProducts"
               :key="product.id"
               class="product-card"
               @click="goToProductDetail(product)"
             >
               <div class="product-image">
-                <div 
+                <div
                   class="product-image-bg"
-                  :style="{ 
+                  :style="{
                     backgroundImage: `url(${product.image})`,
                     backgroundSize: 'cover',
-                    backgroundPosition: '50% 50%'
+                    backgroundPosition: '50% 50%',
                   }"
                 ></div>
                 <!-- 视频播放图标 -->
-                <div v-if="product.mediaType === 'video'" class="video-play-icon">
+                <div
+                  v-if="product.mediaType === 'video'"
+                  class="video-play-icon"
+                >
                   <n-icon size="32" color="rgba(255, 255, 255, 0.9)">
                     <PlayOutline />
                   </n-icon>
@@ -71,13 +93,22 @@
               </div>
               <div class="product-info">
                 <div class="product-description">{{ product.description }}</div>
-                <div class="product-time">{{ product.timeAgo }}</div>
-                <div class="product-price" :class="{ 'price-private': !product.price }">
-                  {{ product.price ? `¥ ${product.price}` : '价格私聊' }}
+                <div class="product-block">
+                  <div class="product-time">{{ product.timeAgo }}</div>
+                  <div
+                    class="product-price"
+                    :class="{ 'price-private': !product.price }"
+                  >
+                    {{ product.price ? `¥ ${product.price}` : "价格私聊" }}
+                  </div>
                 </div>
+
                 <div class="seller-info">
                   <div class="seller-avatar">
-                    <img :src="product.seller.avatar" :alt="product.seller.name" />
+                    <img
+                      :src="product.seller.avatar"
+                      :alt="product.seller.name"
+                    />
                   </div>
                   <div class="seller-details">
                     <div class="seller-name">{{ product.seller.name }}</div>
@@ -89,7 +120,7 @@
               </div>
             </div>
           </div>
-          
+
           <!-- 暂无数据状态 -->
           <div v-else class="empty-state">
             <div class="empty-icon">📦</div>
@@ -97,13 +128,20 @@
             <div class="empty-description">
               {{ getEmptyStateMessage() }}
             </div>
-            <n-button @click="initAllGoods" type="primary" style="margin-top: 16px;">
+            <n-button
+              @click="initAllGoods"
+              type="primary"
+              style="margin-top: 16px"
+            >
               重新加载
             </n-button>
           </div>
-          
+
           <!-- 分页控件在内容下方 -->
-          <div v-if="!isLoading && !error && totalProducts > 0" class="pagination-wrapper">
+          <div
+            v-if="!isLoading && !error && totalProducts > 0"
+            class="pagination-wrapper"
+          >
             <n-pagination
               :page="currentPage"
               :page-size="pageSize"
@@ -113,7 +151,7 @@
               @update:page="handlePageChange"
             />
           </div>
-          
+
           <template #fallback>
             <!-- 服务端渲染时的占位符 -->
             <div class="loading-state">
@@ -131,230 +169,229 @@
 </template>
 
 <script setup>
-import { PlayOutline } from '@vicons/ionicons5'
-import { useGoodsSearchApiWithFetch, CACHE_TIMES } from '~/apis/goods.js'
-import goodsData from '~/composables/goods-data.js'
+import SMKHImageSrc from "@/assets/images/smkh-code.png";
+import { PlayOutline } from "@vicons/ionicons5";
+import { useGoodsSearchApiWithFetch, CACHE_TIMES } from "~/apis/goods.js";
+import goodsData from "~/composables/goods-data.js";
+import { fotmatTimeLongScope } from "~/composables/useUtil.js";
 // 设置页面标题
 useHead({
-  title: '精选货源'
-})
+  title: "精选货源",
+});
 
 // 响应式数据
-const activeCategory = ref('latest')
-const currentPage = ref(1)
-const pageSize = 50
+const activeCategory = ref("latest");
+const currentPage = ref(1);
+const pageSize = 50;
 
 // 分类数据 - 使用中文分类
 const categories = [
-  { id: 'latest', name: '最新精选' },
-  { id: '服装内衣', name: '服装内衣' },
-  { id: '鞋靴', name: '鞋靴' },
-  { id: '服装配饰', name: '服装配饰' },
-  { id: '首饰饰品', name: '首饰饰品' },
-  { id: '箱包皮具', name: '箱包皮具' },
-  { id: '彩妆护肤', name: '彩妆护肤' },
-  { id: '日用百货', name: '日用百货' },
-  { id: '其他', name: '其他' }
-]
+  { id: "latest", name: "最新精选" },
+  { id: "服装内衣", name: "服装内衣" },
+  { id: "鞋靴", name: "鞋靴" },
+  { id: "服装配饰", name: "服装配饰" },
+  { id: "首饰饰品", name: "首饰饰品" },
+  { id: "箱包皮具", name: "箱包皮具" },
+  { id: "彩妆护肤", name: "彩妆护肤" },
+  { id: "日用百货", name: "日用百货" },
+  { id: "其他", name: "其他" },
+];
 
 // 搜索参数
 const searchParams = reactive({
   page: 1,
   rows: 50, // 增加每页显示数量
   direction: "desc",
-  sortProp: "createTime",
+  sortProp: "",
   newTags: "",
   shopId: "",
   searchList: [],
-  typeList: []
-})
+  typeList: [],
+});
 // 处理商品数据格式转换
 const processGoodsData = (goodsData) => {
-  if (!goodsData || !Array.isArray(goodsData)) return []
-  
-  return goodsData.map(item => {
+  if (!goodsData || !Array.isArray(goodsData)) return [];
+
+  return goodsData.map((item) => {
     // 处理媒体数据
-    let mediaUrl = '' // 默认图片
-    let mediaType = 'image' // 媒体类型
+    let mediaUrl = ""; // 默认图片
+    let mediaType = "image"; // 媒体类型
     try {
       if (item.media) {
-        const mediaArray = JSON.parse(item.media)
+        const mediaArray = JSON.parse(item.media);
         if (mediaArray && mediaArray.length > 0) {
-          const mediaItem = mediaArray[0]
-          mediaUrl = mediaItem.url
-          mediaType = mediaItem.type || 'image'
-          
+          const mediaItem = mediaArray[0];
+          mediaUrl = mediaItem.url;
+          mediaType = mediaItem.type || "image";
+
           // 如果是视频，生成第一帧缩略图URL
-          if (mediaType === 'video' && mediaUrl.includes('.mp4')) {
+          if (mediaType === "video" && mediaUrl.includes(".mp4")) {
             // 使用七牛云的视频截帧功能
-            const videoThumbnailUrl = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`
-            mediaUrl = videoThumbnailUrl
+            const videoThumbnailUrl = `${mediaUrl}?vframe/jpg/offset/0&imageMogr2/format/webp/thumbnail/!500x500r/gravity/Center/crop/500x500`;
+            mediaUrl = videoThumbnailUrl;
           }
         }
       }
     } catch (e) {
-      console.warn('解析媒体数据失败:', e)
+      console.warn("解析媒体数据失败:", e);
     }
-    
+
     // 处理用户头像URL
-    let avatarUrl = '/images/logo.png' // 默认头像
+    let avatarUrl = "/images/logo.png"; // 默认头像
     if (item.shopLogo) {
-      if (item.shopLogo.startsWith('http')) {
-        avatarUrl = item.shopLogo
+      if (item.shopLogo.startsWith("http")) {
+        avatarUrl = item.shopLogo;
       } else {
-        avatarUrl = `https://image.huoqingqing.com/${item.shopLogo}`
+        avatarUrl = `https://image.huoqingqing.com/${item.shopLogo}`;
       }
     }
-    
+
     // 处理价格显示
-    let price = null
+    let price = null;
     if (item.clearPrice && item.clearPrice > 0) {
-      price = item.clearPrice
+      price = item.clearPrice;
     } else if (item.batchPrice && item.batchPrice > 0) {
-      price = item.batchPrice
+      price = item.batchPrice;
     }
-    
-    // 处理时间显示
-    const publishTime = new Date(item.publishTime)
-    const now = new Date()
-    const diffHours = Math.floor((now - publishTime) / (1000 * 60 * 60))
-    const timeAgo = diffHours < 24 ? `${diffHours}小时前` : `${Math.floor(diffHours / 24)}天前`
-    
+
     return {
       id: item.id,
-      name: item.content || '商品',
-      description: item.content || '暂无描述',
+      name: item.content || "",
+      description: item.content || "",
       image: mediaUrl,
       mediaType: mediaType, // 保存媒体类型
       price: price,
-      timeAgo: timeAgo,
+      timeAgo: item.publishTime && fotmatTimeLongScope(item.publishTime),
       seller: {
-        name: item.shopName || '未知商家',
+        name: item.shopName || "",
         avatar: avatarUrl,
-        location: `${item.provinceName || ''} ${item.cityName || ''}`.trim() || '未知地区'
+        location:
+          `${item.provinceName || ""} ${item.cityName || ""}`.trim() || "",
       },
       // 保留原始数据用于其他用途
-      originalData: item
-    }
-  })
-}
+      originalData: item,
+    };
+  });
+};
 
-const handleAllGoods = async () => {
-  
-}
-
-
+const handleAllGoods = async () => {};
 
 // 所有产品数据 - 改为响应式数据
-const allProducts = ref([])
-const totalProducts = ref(0)
-const isLoading = ref(false)
-const error = ref(null)
+const allProducts = ref([]);
+const totalProducts = ref(0);
+const isLoading = ref(false);
+const error = ref(null);
 
 // 通用的数据加载函数
 const loadGoodsData = async () => {
   try {
-    isLoading.value = true
-    error.value = null
-    const res = await useGoodsSearchApiWithFetch(searchParams)
+    isLoading.value = true;
+    error.value = null;
+    console.log(searchParams, "看一下搜索参数");
+    
+    const res = await useGoodsSearchApiWithFetch(searchParams);
     if (res.code === 0 && res.returnData) {
-      const { total, rows } = res.returnData
+      const { total, rows } = res.returnData;
       // 处理商品数据
-      const processedGoods = processGoodsData(rows)
+      const processedGoods = processGoodsData(rows);
       // 更新数据
-      allProducts.value = processedGoods
-      totalProducts.value = total
+      allProducts.value = processedGoods;
+      totalProducts.value = total;
     } else {
-      error.value = res.errorMessage || '获取数据失败'
+      error.value = res.errorMessage || "获取数据失败";
     }
   } catch (err) {
-
-    error.value = err.message || '网络请求失败'
+    error.value = err.message || "网络请求失败";
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-}
+};
 
 // 初始化商品数据
 const initAllGoods = async () => {
   // 重置搜索参数
-  searchParams.page = 1
-  currentPage.value = 1
-  await loadGoodsData()
-}
+  searchParams.page = 1;
+  currentPage.value = 1;
+  await loadGoodsData();
+};
 // 页面加载时立即初始化数据
 initAllGoods();
 
 // 跳转到商品详情页
 const goToProductDetail = (product) => {
-  navigateTo(`/product/${product.id}`)
-}
+  navigateTo(`/product/${product.id}`);
+};
 
 // 当前页产品 - 直接从接口获取的数据，不需要切片
 const currentPageProducts = computed(() => {
-  return allProducts.value
-})
+  return allProducts.value;
+});
 
 // 获取空状态提示信息
 const getEmptyStateMessage = () => {
-  const category = categories.find(cat => cat.id === activeCategory.value)
+  const category = categories.find((cat) => cat.id === activeCategory.value);
   if (category) {
-    return `当前${category.name}分类下暂无商品，请尝试其他分类或稍后再试`
+    return `当前${category.name}分类下暂无商品，请尝试其他分类或稍后再试`;
   }
-  return '暂无商品数据，请稍后再试'
-}
+  return "暂无商品数据，请稍后再试";
+};
 
 // 切换分类
 const switchCategory = async (categoryId) => {
   // 滚动到顶部
-  window.scrollTo({ top: 0, behavior: 'auto' })
-  activeCategory.value = categoryId
-  currentPage.value = 1 // 重置到第一页
-  
+  window.scrollTo({ top: 0, behavior: "auto" });
+  activeCategory.value = categoryId;
+  currentPage.value = 1; // 重置到第一页
+
   // 根据分类更新搜索参数
-  searchParams.page = 1
-  
+  searchParams.page = 1;
+
   // 获取分类对应的小类列表
-  if (categoryId === 'latest') {
+  if (categoryId === "latest") {
     // 最新精选不需要类型过滤
-    searchParams.typeList = []
+    searchParams.typeList = [];
   } else {
     // 获取大类下的所有小类
-    const subCategories = goodsData[categoryId] || []
-    searchParams.typeList = subCategories
+    const subCategories = goodsData[categoryId] || [];
+    searchParams.typeList = subCategories;
   }
-  
-  console.log('切换分类:', categoryId, '小类列表:', searchParams.typeList, '搜索参数:', searchParams)
-  
+
+  console.log(
+    "切换分类:",
+    categoryId,
+    "小类列表:",
+    searchParams.typeList,
+    "搜索参数:",
+    searchParams
+  );
+
   // 调用接口获取新数据
-  await loadGoodsData()
-}
+  await loadGoodsData();
+};
 
 // 分页变化
 const handlePageChange = async (page) => {
-  console.log('用户点击翻页，目标页码:', page, '当前页码:', currentPage.value)
-  
+  console.log("用户点击翻页，目标页码:", page, "当前页码:", currentPage.value);
+
   // 防止重复请求
   if (page === currentPage.value) {
-    console.log('页码相同，跳过请求')
-    return
+    console.log("页码相同，跳过请求");
+    return;
   }
-  
+
   // 更新当前页码
-  currentPage.value = page
+  currentPage.value = page;
   // 更新搜索参数中的页码
-  searchParams.page = page
-  
-  console.log('更新后的搜索参数:', searchParams)
-  
+  searchParams.page = page;
+
+  console.log("更新后的搜索参数:", searchParams);
+
   // 调用接口获取新数据
-  await loadGoodsData()
-  
+  await loadGoodsData();
+
   // 滚动到顶部
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 </script>
 
 <style scoped lang="scss" >
@@ -363,7 +400,7 @@ const handlePageChange = async (page) => {
 .featured-page {
   box-sizing: border-box;
   margin: $spacing-6;
-  
+
   display: flex;
   justify-content: center;
   position: relative;
@@ -378,7 +415,7 @@ const handlePageChange = async (page) => {
   width: 100%;
   height: 15px;
   background-color: $bg-secondary;
-  z-index: 9999;
+  z-index: 1000;
 }
 
 /* 主容器 */
@@ -549,6 +586,12 @@ const handlePageChange = async (page) => {
   min-height: 36px;
 }
 
+.product-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .product-time {
   font-size: 12px;
   color: #9ca3af;
@@ -617,7 +660,7 @@ const handlePageChange = async (page) => {
   align-items: center;
   justify-content: center;
   padding: 60px 20px;
-  margin-top:80px;
+  margin-top: 80px;
   color: #6b7280;
 }
 
@@ -681,18 +724,18 @@ const handlePageChange = async (page) => {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .top-controls {
     flex-direction: column;
     gap: 16px;
     align-items: stretch;
   }
-  
+
   .category-tabs {
     justify-content: center;
     flex-wrap: wrap;
   }
-  
+
   .view-all-btn {
     margin: 0;
     text-align: center;
@@ -703,7 +746,7 @@ const handlePageChange = async (page) => {
   .products-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .category-tabs {
     gap: 16px;
   }

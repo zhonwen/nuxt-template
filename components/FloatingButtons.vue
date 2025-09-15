@@ -1,64 +1,97 @@
 <template>
   <div class="floating-buttons">
-    <div class="floating-item" @click="handleMobileView"
-      @mouseenter="hoveredItem = 'mobile'"
-      @mouseleave="hoveredItem = null">
-      <n-icon :component="Phone24Regular" size="36" 
-        :color="hoveredItem === 'mobile' ? '#F6535D' : '#4B5563'" />
-      <div class="floating-text">手机看货</div>
-    </div>
-    
-    <div class="floating-item" @click="handleContact"
-      @mouseenter="hoveredItem = 'contact'"
-      @mouseleave="hoveredItem = null">
-      <n-icon :component="Headset16Regular" size="36" 
-        :color="hoveredItem === 'contact' ? '#F6535D' : '#4B5563'" />
-      <div class="floating-text">联系客服</div>
-    </div>
-    
-    <div class="floating-item" @click="scrollToTop" v-show="showBackToTop"
+    <n-popover trigger="hover" placement="left-start">
+      <template #trigger>
+        <div
+          class="floating-item"
+          @click="handleMobileView"
+          @mouseenter="hoveredItem = 'mobile'"
+          @mouseleave="hoveredItem = null"
+        >
+          <n-icon
+            :component="Phone24Regular"
+            size="36"
+            :color="hoveredItem === 'mobile' ? '#F6535D' : '#4B5563'"
+          />
+          <div class="floating-text">手机看货</div>
+        </div>
+      </template>
+      <img src="@/assets/images/smkh-code.png" style="width: 180px" />
+    </n-popover>
+
+    <n-popover trigger="hover" placement="left-start">
+      <template #trigger>
+        <div
+          class="floating-item"
+          @click="handleContact"
+          @mouseenter="hoveredItem = 'contact'"
+          @mouseleave="hoveredItem = null"
+        >
+          <n-icon
+            :component="Headset16Regular"
+            size="36"
+            :color="hoveredItem === 'contact' ? '#F6535D' : '#4B5563'"
+          />
+          <div class="floating-text">联系客服</div>
+        </div>
+      </template>
+      <img src="@/assets/images/gf-kf.png" style="width: 180px" />
+    </n-popover>
+
+    <div
+      class="floating-item"
+      @click="scrollToTop"
+      v-show="showBackToTop"
       @mouseenter="hoveredItem = 'top'"
-      @mouseleave="hoveredItem = null">
-      <n-icon :component="ArrowUpload16Regular" size="36" 
-        :color="hoveredItem === 'top' ? '#F6535D' : '#4B5563'" />
+      @mouseleave="hoveredItem = null"
+    >
+      <n-icon
+        :component="ArrowUpload16Regular"
+        size="36"
+        :color="hoveredItem === 'top' ? '#F6535D' : '#4B5563'"
+      />
       <div class="floating-text">回到顶部</div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { Phone24Regular, ArrowUpload16Regular, Headset16Regular } from '@vicons/fluent';
+import {
+  Phone24Regular,
+  ArrowUpload16Regular,
+  Headset16Regular,
+} from "@vicons/fluent";
 
-const showBackToTop = ref(false)
-const hoveredItem = ref(null)
+const showBackToTop = ref(false);
+const hoveredItem = ref(null);
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-})
+  window.addEventListener("scroll", handleScroll);
+});
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
+  window.removeEventListener("scroll", handleScroll);
+});
 
 function handleScroll() {
-  showBackToTop.value = window.scrollY > 300
+  showBackToTop.value = window.scrollY > 300;
 }
 
 function handleMobileView() {
   // 手机看货功能
-  console.log('手机看货')
+  console.log("手机看货");
 }
 
 function handleContact() {
   // 联系客服功能
-  console.log('联系客服')
+  console.log("联系客服");
 }
 
 function scrollToTop() {
   window.scrollTo({
     top: 0,
-    behavior: 'smooth'
-  })
+    behavior: "smooth",
+  });
 }
 </script>
 
@@ -91,7 +124,8 @@ function scrollToTop() {
 }
 
 .floating-item:hover {
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 .floating-icon {
@@ -99,12 +133,12 @@ function scrollToTop() {
 }
 
 .floating-text {
-  font-size: 0.8rem; 
-  color: #4B5563; 
-  font-weight: 500; 
+  font-size: 0.8rem;
+  color: #4b5563;
+  font-weight: 500;
 }
 
 .floating-item:hover .floating-text {
-  color: #F6535D;
+  color: #f6535d;
 }
 </style>

@@ -21,7 +21,25 @@
           <input type="text" placeholder="在2万+精选货源里搜索看看~" class="search-input" v-model="searchKeyword" />
           <button class="search-btn" @click="handleSearch">搜索</button>
         </div>
-        <button class="publish-btn" @click="handlePublish">发布信息</button>
+        <!-- 使用PublishInfoButton组件 -->
+        <!-- <PublishInfoButton 
+          button-title="发布信息" 
+          :image-src="publishImageSrc"
+          image-alt="发布信息" 
+        /> -->
+        <n-popover trigger="hover" placement="bottom">
+            <template #trigger>
+              <ActionButton
+                text="发布信息"
+                size="large"
+                variant="primary"
+              />
+            </template>
+            <img
+              src="@/assets/images/fbxx-code.png"
+              style="width: 180px;"
+            />
+          </n-popover>
       </div>
     </div>
   </div>
@@ -32,6 +50,11 @@ const route = useRoute()
 const router = useRouter()
 
 const searchKeyword = ref('')
+
+// 引入发布信息图片
+import publishImageSrc from '@/assets/images/fbxx-code.png'
+
+// 发布信息功能已移至PublishInfoButton组件
 
 const menus = [
   { name: "首页", path: "/" },
@@ -56,15 +79,12 @@ function handleSearch() {
   }
 }
 
-function handlePublish() {
-  // 发布信息功能
-  console.log('发布信息')
-}
+// 发布信息相关函数已移至PublishInfoButton组件
 </script>
 
 <style scoped>
 .navbar {
-  z-index: 1000;
+  z-index: 1100;
   background-color: white;
   position: fixed;
   top: 0;
@@ -72,7 +92,7 @@ function handlePublish() {
   right: 0;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   overflow-x: auto; /* 允许横向滚动 */
-  overflow-y: hidden; /* 隐藏纵向滚动 */
+  overflow-y: visible; /* 允许纵向溢出，确保提示框可见 */
 }
 
 .container {
@@ -172,15 +192,7 @@ function handlePublish() {
   flex-shrink: 0; /* 防止按钮被压缩 */
 }
 
-.publish-btn {
-  background-color: #EF4444;
-  color: white;
-  padding: 8px 16px;
-  border: 1px solid #EF4444;
-  border-radius: 8px;
-  cursor: pointer;
-  flex-shrink: 0; /* 防止按钮被压缩 */
-}
+/* 发布信息相关样式已移至PublishInfoButton组件 */
 
 /* 导航栏横向滚动条样式 */
 .navbar::-webkit-scrollbar {
@@ -198,5 +210,39 @@ function handlePublish() {
 
 .navbar::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 </style>

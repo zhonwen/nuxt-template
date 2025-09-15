@@ -1,10 +1,20 @@
 <template>
   <div class="wholesale-page">
     <div class="container">
-      <h1 class="page-title">批发市场</h1>
-      <div class="content-placeholder">
-        <p>批发市场页面内容将在这里显示</p>
-      </div>
+      <img src="@/assets/images/pfsc.png" class="wholesale-image">
+
+      
+      <n-popover trigger="hover" placement="top">
+            <template #trigger>
+              <div class="position-image"/>
+            </template>
+            <img
+              src="@/assets/images/customer.png"
+              alt="精选货源不够看?→全部货源"
+              style="width: 180px;"
+            />
+          </n-popover>
+      
     </div>
   </div>
 </template>
@@ -19,27 +29,32 @@ useHead({
 
 <style scoped>
 .wholesale-page {
-  padding: 4rem 0;
+  box-sizing: border-box; 
 }
 
 .container {
+  /* padding:0 50px; */
   max-width: 1200px;
-  min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
-  padding: 0 20px;
+  margin-top: -10px;
+  position: relative;
 }
 
-.page-title {
-  font-size: 1.875rem;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 2rem;
-  color: #1f2937;
+.wholesale-image{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.content-placeholder {
-  text-align: center;
-  color: #6b7280;
-  padding: 5rem 0;
+.position-image{
+  position: absolute;
+  bottom: 143px;
+  left:50%;
+  transform: translate(-50%, 0);
+  width:225px ;
+  height:52px ;
+  border-radius: 52px;
+  background: rgb(255, 255, 255,0.1);
+  cursor: pointer;
 }
 </style>

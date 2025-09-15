@@ -11,16 +11,32 @@
     
     <!-- 右侧按钮区域 -->
     <div v-if="buttonText" class="button-section">
-      <ActionButton 
-        :text="buttonText" 
-        variant="primary"
-        @click="handleButtonClick"
-      />
+      <n-popover trigger="hover" placement="bottom">
+            <template #trigger>
+              <ActionButton
+                :text="buttonText"
+                variant="primary"
+              />
+            </template>
+            <img
+              src="@/assets/images/smkh-code.png"
+              style="width: 180px;"
+            />
+          </n-popover>
+      <!-- <PublishInfoButton 
+          :button-title="buttonText" 
+          :image-src="SMKHImageSrc"
+          image-alt="buttonText" 
+        /> -->
     </div>
   </div>
 </template>
 
 <script setup>
+import SMKHImageSrc from '@/assets/images/smkh-code.png'
+import FBXXImageSrc from '@/assets/images/fbxx-code.png'
+
+const publicImgSrc = ref('')
 /**
  * SectionTitle 组件 - 统一的区块标题组件
  * 使用货源信息部分的样式设计，支持自定义文案内容
@@ -42,6 +58,13 @@ const props = defineProps({
     type: String,
     default: ''
   }
+})
+
+onMounted(() => {
+  console.log(props.buttonText, "看一下按钮文字")
+//  if (buttonText.) {
+  
+//  }
 })
 
 // 定义事件，当按钮被点击时触发
