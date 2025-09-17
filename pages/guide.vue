@@ -1,37 +1,21 @@
 <template>
-  <div class="guide-page">
-    <div class="container">
-      <!-- 切换组件 -->
-      <div class="tab-container">
-        <div class="tab-buttons">
-          <button
-            v-for="tab in tabs"
-            :key="tab.id"
-            :class="['tab-button', { active: activeTab === tab.id }]"
-            @click="activeTab = tab.id"
-          >
-            {{ tab.label }}
-          </button>
-        </div>
-
-        <div class="tab-content">
-          <div v-if="activeTab === 'zhfs'" class="tab-panel">
-            <div class="image-container">
-              <img
-                src="@/assets/images/zhfs.png"
-                alt="找活方式介绍"
-                class="guide-image"
-              />
-            </div>
-          </div>
-
-          <div v-if="activeTab === 'other1'" class="tab-panel">
-            <div class="article-container">
-              <div class="article-item">
-                <p class="article-title">
-                  /* 找货系列文章，入门、进阶都适用 */
-                </p>
-                <ArticleList collection="blog" />
+  <div>
+    <bannerSection 
+      :title-texts="guideTitleTexts"
+      :stat-items="guideStatItems"
+    />
+    <div class="guide-page">
+      <div class="container">
+        <!-- 切换组件 -->
+        <div class="tab-container">
+          <div class="tab-content">
+            <div v-if="activeTab === 'zhfs'" class="tab-panel">
+              <div class="image-container">
+                <img
+                  src="@/assets/images/zhfs.png"
+                  alt="找活方式介绍"
+                  class="guide-image"
+                />
               </div>
             </div>
           </div>
@@ -56,12 +40,23 @@ const tabs = [
 
 // 默认选中的标签页
 const activeTab = ref("zhfs");
+
+// 传递给 bannerSection 组件的标题文本
+const guideTitleTexts = ref([
+  '帮助地摊、电商、直播、外贸的买家找货'
+]);
+
+// 传递给 bannerSection 组件的统计项
+const guideStatItems = ref([
+  '200W+ 货源，每日更新',
+  '10W+供应商，支持在线对接、线下看货',
+]);
 </script>
 
 <style scoped lang="scss">
 .guide-page {
   box-sizing: border-box;
-  margin: 15px 0;
+  // margin: 15px 0;
 }
 
 .article-container {
@@ -80,7 +75,7 @@ const activeTab = ref("zhfs");
   min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
   background-color: #ffffff;
-  border-radius: 8px;
+  // border-radius: 8px;
 }
 
 .page-title {
@@ -92,9 +87,6 @@ const activeTab = ref("zhfs");
 }
 
 /* 切换组件样式 */
-.tab-container {
-  /* 切换容器样式 */
-}
 
 .tab-buttons {
   display: flex;

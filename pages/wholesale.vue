@@ -1,4 +1,9 @@
 <template>
+  <div>
+    <bannerSection
+      :title-texts="guideTitleTexts"
+      :button-text="buttonText"
+    />
   <div class="wholesale-page">
     <div class="container">
       <img src="@/assets/images/pfsc.png" class="wholesale-image">
@@ -17,6 +22,7 @@
       
     </div>
   </div>
+  </div>
 </template>
 
 <script setup>
@@ -25,6 +31,14 @@
 useHead({
   title: '批发市场'
 })
+// 传递给 bannerSection 组件的标题文本
+const guideTitleTexts = ref([
+  '批发市场货源，每日实时更新',
+  '免费看货源'
+
+]);
+
+const buttonText = ref('查看批发档口及实时货源');
 </script>
 
 <style scoped>

@@ -173,7 +173,7 @@ const toggleMute = () => {
 }
 
 const toggleFullscreen = () => {
-  if (videoRef.value) {
+  if (videoRef.value && process.client && typeof document !== 'undefined') {
     if (document.fullscreenElement) {
       document.exitFullscreen()
     } else {
@@ -191,7 +191,7 @@ const retry = () => {
 }
 
 const downloadVideo = () => {
-  if (props.videoUrl) {
+  if (props.videoUrl && process.client && typeof document !== 'undefined') {
     const link = document.createElement('a')
     link.href = props.videoUrl
     link.download = `商品视频_${props.title || 'video'}.mp4`
@@ -288,11 +288,15 @@ const handleKeydown = (e) => {
 
 // 生命周期
 onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
+  if (process.client && typeof document !== 'undefined') {
+    document.addEventListener('keydown', handleKeydown)
+  }
 })
 
 onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown)
+  if (process.client && typeof document !== 'undefined') {
+    document.removeEventListener('keydown', handleKeydown)
+  }
 })
 
 // 监听props变化

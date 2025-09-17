@@ -1,36 +1,21 @@
 <template>
-  <div class="clearance-page">
-    <div class="container">
-      <div class="tab-container">
-        <div class="tab-buttons">
-          <button
-            v-for="tab in tabs"
-            :key="tab.id"
-            :class="['tab-button', { active: activeTab === tab.id }]"
-            @click="activeTab = tab.id"
-          >
-            {{ tab.label }}
-          </button>
-        </div>
-
-        <div class="tab-content">
-          <div v-if="activeTab === 'qhfzjs'" class="tab-panel">
-            <div class="image-container">
-              <img
-                src="@/assets/images/qhfs.png"
-                alt="找活方式介绍"
-                class="guide-image"
-              />
-            </div>
-          </div>
-
-          <div v-if="activeTab === 'qhmjwz'" class="tab-panel">
-            <div class="article-container">
-              <div class="article-item">
-                <p class="article-title">
-                  /* 清货系列文章，更详尽的清货、获客秘籍 */
-                </p>
-                <ArticleList collection="clearance" />
+  <div>
+    <bannerSection
+      :title-texts="guideTitleTexts"
+      :stat-items="guideStatItems"
+    />
+    <div class="clearance-page">
+      <div class="container">
+        <div class="tab-container">
+        
+          <div class="tab-content">
+            <div v-if="activeTab === 'qhfzjs'" class="tab-panel">
+              <div class="image-container">
+                <img
+                  src="@/assets/images/qhfs.png"
+                  alt="找活方式介绍"
+                  class="guide-image"
+                />
               </div>
             </div>
           </div>
@@ -44,13 +29,23 @@
 // 清货指南页面逻辑
 // 设置页面标题
 useHead({
-  title: '清货指南'
-})
+  title: "清货指南",
+});
 // 切换标签页数据
 const tabs = [
   { id: "qhfzjs", label: "清货方式介绍" },
   { id: "qhmjwz", label: "清货秘籍文章" },
 ];
+// 传递给 bannerSection 组件的标题文本
+const guideTitleTexts = ref([
+  '解决库存商清货/获客的问题'
+]);
+
+// 传递给 bannerSection 组件的统计项
+const guideStatItems = ref([
+  '加入天天货清清，连接20W+精准买家',
+  '涵盖地摊、直播、电商、实体、外贸等终端客户',
+]);
 
 // 默认选中的标签页
 const activeTab = ref("qhfzjs");
@@ -59,9 +54,8 @@ const activeTab = ref("qhfzjs");
 <style scoped lang="scss">
 .clearance-page {
   box-sizing: border-box;
-  margin: 15px 0;
+  // margin: 15px 0;
 }
-
 
 .article-container {
   min-height: 800px;
@@ -79,7 +73,7 @@ const activeTab = ref("qhfzjs");
   min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
   background-color: #ffffff;
-  border-radius: 8px;
+  // border-radius: 8px;
 }
 
 .page-title {

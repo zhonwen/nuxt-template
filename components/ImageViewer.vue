@@ -197,20 +197,22 @@ const retryLoad = () => {
   error.value = false
   loading.value = true
   // 重新加载当前图片
-  const img = new Image()
-  img.onload = () => {
-    loading.value = false
-    error.value = false
+  if (process.client && typeof Image !== 'undefined') {
+    const img = new Image()
+    img.onload = () => {
+      loading.value = false
+      error.value = false
+    }
+    img.onerror = () => {
+      loading.value = false
+      error.value = true
+    }
+    img.src = currentImageUrl.value
   }
-  img.onerror = () => {
-    loading.value = false
-    error.value = true
-  }
-  img.src = currentImageUrl.value
 }
 
 const downloadImage = () => {
-  if (currentImageUrl.value) {
+  if (currentImageUrl.value && process.client && typeof document !== 'undefined') {
     const link = document.createElement('a')
     link.href = currentImageUrl.value
     link.download = `商品图片_${currentIndex.value + 1}.jpg`
@@ -245,11 +247,15 @@ const handleKeydown = (e) => {
 
 // 生命周期
 onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
+  if (process.client && typeof document !== 'undefined') {
+    document.addEventListener('keydown', handleKeydown)
+  }
 })
 
 onUnmounted(() => {
-  document.removeEventListener('keydown', handleKeydown)
+  if (process.client && typeof document !== 'undefined') {
+    document.removeEventListener('keydown', handleKeydown)
+  }
 })
 
 // 监听props变化

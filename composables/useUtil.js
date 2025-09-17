@@ -21,8 +21,16 @@ export function useEnterEvent(event) {
     }
   }
 
-  onBeforeMount(() => document.addEventListener("keydown", handleEnterEvent));
-  onUnmounted(() => document.removeEventListener("keydown", handleEnterEvent));
+  onBeforeMount(() => {
+    if (process.client && typeof document !== 'undefined') {
+      document.addEventListener("keydown", handleEnterEvent);
+    }
+  });
+  onUnmounted(() => {
+    if (process.client && typeof document !== 'undefined') {
+      document.removeEventListener("keydown", handleEnterEvent);
+    }
+  });
 }
 
 // 时间状态判断

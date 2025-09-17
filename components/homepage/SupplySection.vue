@@ -94,9 +94,13 @@ const loadImage = async (categoryId) => {
         currentImage.value = defaultImageModule.default
     } finally {
         // 添加最小加载时间，确保loading效果可见
-        setTimeout(() => {
+        if (process.client && typeof setTimeout !== 'undefined') {
+            setTimeout(() => {
+                isLoading.value = false
+            }, 0)
+        } else {
             isLoading.value = false
-        }, 0)
+        }
     }
 }
 

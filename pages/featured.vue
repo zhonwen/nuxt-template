@@ -208,6 +208,19 @@ const searchParams = reactive({
   searchList: [],
   typeList: [],
 });
+
+// 获取路由参数
+const route = useRoute();
+
+// 分割搜索词函数 - 按逗号分隔搜索词（支持中文逗号和英文逗号）
+const splitSearchWords = (searchText) => {
+  if (!searchText) return [];
+  
+  // 按中文逗号和英文逗号分割搜索词
+  const words = searchText.split(/[,，]/).map(word => word.trim()).filter(word => word !== '');
+  
+  return words;
+};
 // 处理商品数据格式转换
 const processGoodsData = (goodsData) => {
   if (!goodsData || !Array.isArray(goodsData)) return [];
@@ -287,7 +300,7 @@ const loadGoodsData = async () => {
   try {
     isLoading.value = true;
     error.value = null;
-    console.log(searchParams, "看一下搜索参数");
+    // console.log(searchParams, "看一下搜索参数");
     
     const res = await useGoodsSearchApiWithFetch(searchParams);
     if (res.code === 0 && res.returnData) {
@@ -312,10 +325,44 @@ const initAllGoods = async () => {
   // 重置搜索参数
   searchParams.page = 1;
   currentPage.value = 1;
+  
+  // 处理URL中的搜索参数
+  const searchListParam = route.query.searchList;
+  if (searchListParam && searchListParam.trim() !== '') {
+    // 将搜索关键词按逗号分割并转换为数组
+    const searchWords = splitSearchWords(searchListParam);
+    searchParams.searchList = searchWords;
+    console.log('从URL获取搜索关键词:', searchListParam, '按逗号分割后:', searchWords);
+  } else {
+    // 清空搜索列表
+    searchParams.searchList = [];
+    console.log('搜索参数为空，清空searchList');
+  }
+  
   await loadGoodsData();
 };
+
 // 页面加载时立即初始化数据
 initAllGoods();
+
+// 监听路由参数变化
+watch(() => route.query.searchList, async (newSearchList) => {
+  if (newSearchList && newSearchList.trim() !== '') {
+    // 将搜索关键词按逗号分割并转换为数组
+    const searchWords = splitSearchWords(newSearchList);
+    searchParams.searchList = searchWords;
+    console.log('路由参数变化，更新搜索关键词:', newSearchList, '按逗号分割后:', searchWords);
+  } else {
+    // 清空搜索列表
+    searchParams.searchList = [];
+    console.log('路由参数变化，搜索参数为空，清空searchList');
+  }
+  
+  // 重置到第一页并重新加载数据
+  searchParams.page = 1;
+  currentPage.value = 1;
+  await loadGoodsData();
+}, { immediate: false });
 
 // 跳转到商品详情页
 const goToProductDetail = (product) => {
@@ -339,7 +386,9 @@ const getEmptyStateMessage = () => {
 // 切换分类
 const switchCategory = async (categoryId) => {
   // 滚动到顶部
-  window.scrollTo({ top: 0, behavior: "auto" });
+  if (process.client && typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
   activeCategory.value = categoryId;
   currentPage.value = 1; // 重置到第一页
 
@@ -390,7 +439,9 @@ const handlePageChange = async (page) => {
   await loadGoodsData();
 
   // 滚动到顶部
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (process.client && typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 };
 </script>
 

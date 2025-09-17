@@ -162,17 +162,31 @@ import ImageViewer from "~/components/ImageViewer.vue";
 import VideoPlayer from "~/components/VideoPlayer.vue";
 import QRCode from 'qrcode';
 
-// 设置页面标题
-useHead({
-  title: "商品详情",
-});
-
 // 获取路由参数
 const route = useRoute();
 const productId = route.params.id;
 
 // 响应式数据
 const productData = ref(null);
+
+// 动态设置页面标题和SEO
+useHead(() => ({
+  title: productData.value?.description ? `${productData.value.description} - 货清清` : "商品详情 - 货清清",
+  meta: [
+    {
+      name: "description",
+      content: productData.value?.description ? 
+        `${productData.value.description} - 精选货源，价格优惠，品质保证` : 
+        "精选货源，价格优惠，品质保证"
+    },
+    {
+      name: "keywords",
+      content: productData.value?.description ? 
+        `${productData.value.description},货源,批发,进货` : 
+        "货源,批发,进货,精选商品"
+    }
+  ]
+}));
 const mediaList = ref([]);
 const sellerName = ref("");
 const sellerLocation = ref("");
@@ -440,10 +454,8 @@ const goToProductDetail = (product) => {
   navigateTo(`/product/${product.id}`);
 };
 
-// 页面加载时获取数据
-onMounted(() => {
-  loadProductDetail();
-});
+// 服务端渲染时获取数据
+await loadProductDetail();
 </script>
 
 <style scoped lang="scss">

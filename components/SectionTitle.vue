@@ -8,39 +8,33 @@
       </div>
       <p v-if="description" class="description">{{ description }}</p>
     </div>
-    
+
     <!-- 右侧按钮区域 -->
     <div v-if="buttonText" class="button-section">
-      <n-popover trigger="hover" placement="bottom">
-            <template #trigger>
-              <ActionButton
-                :text="buttonText"
-                variant="primary"
-              />
-            </template>
-            <img
-              src="@/assets/images/smkh-code.png"
-              style="width: 180px;"
-            />
-          </n-popover>
-      <!-- <PublishInfoButton 
-          :button-title="buttonText" 
-          :image-src="SMKHImageSrc"
-          image-alt="buttonText" 
-        /> -->
+      <ActionButton v-if="buttonText == '更多精选货源 >'" @click="handleButtonClick" :text="buttonText" variant="primary" />
+      <div v-else>
+        <n-popover trigger="hover" placement="bottom">
+          <template #trigger>
+            <ActionButton :text="buttonText" variant="primary" />
+          </template>
+          <img src="@/assets/images/smkh-code.png" style="width: 180px" />
+        </n-popover>
+      </div>
+      
+
     </div>
   </div>
 </template>
 
 <script setup>
-import SMKHImageSrc from '@/assets/images/smkh-code.png'
-import FBXXImageSrc from '@/assets/images/fbxx-code.png'
+import SMKHImageSrc from "@/assets/images/smkh-code.png";
+import FBXXImageSrc from "@/assets/images/fbxx-code.png";
 
-const publicImgSrc = ref('')
+const publicImgSrc = ref("");
 /**
  * SectionTitle 组件 - 统一的区块标题组件
  * 使用货源信息部分的样式设计，支持自定义文案内容
- * 
+ *
  * @param {string} title - 主标题文字（必填）
  * @param {string} description - 描述文字（可选）
  * @param {string} buttonText - 按钮文字（可选，不传则不显示按钮）
@@ -48,34 +42,36 @@ const publicImgSrc = ref('')
 const props = defineProps({
   title: {
     type: String,
-    required: true
+    required: true,
   },
   description: {
     type: String,
-    default: ''
+    default: "",
   },
   buttonText: {
     type: String,
-    default: ''
-  }
-})
+    default: "",
+  },
+});
 
 onMounted(() => {
-  console.log(props.buttonText, "看一下按钮文字")
-//  if (buttonText.) {
-  
-//  }
-})
+  console.log(props.buttonText, "看一下按钮文字");
+  //  if (buttonText.) {
+
+  //  }
+});
+
+
 
 // 定义事件，当按钮被点击时触发
-const emit = defineEmits(['button-click'])
+const emit = defineEmits(["button-click"]);
 
 /**
  * 处理按钮点击事件
  * 向父组件发送点击事件
  */
-function handleButtonClick() {
-  emit('button-click')
+const handleButtonClick = () => {
+  navigateTo("/featured");
 }
 </script>
 
@@ -104,7 +100,7 @@ function handleButtonClick() {
   width: 4px;
   height: 22px;
   border-radius: 15px;
-  background-color: #EF4444;
+  background-color: #ef4444;
   flex-shrink: 0; /* 防止压缩 */
 }
 
@@ -133,6 +129,4 @@ function handleButtonClick() {
   margin-left: 1rem;
   flex-shrink: 0; /* 防止按钮被压缩 */
 }
-
-
 </style>

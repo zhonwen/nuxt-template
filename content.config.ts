@@ -3,18 +3,15 @@ import { defineCollection, defineContentConfig, z } from '@nuxt/content'
  
 export default defineContentConfig({
   collections: {
-    blog: defineCollection({
+    content: defineCollection({
       type: 'page',
-      source: 'blog/*.md',
+      source: '*.md',
       schema: z.object({
-        date: z.string()
-      })
-    }),
-    clearance: defineCollection({
-      type: 'page',
-      source: 'clearance/*.md',
-      schema: z.object({
-        date: z.string()
+        title: z.string(),
+        date: z.string(),
+        type: z.string(),
+        description: z.string().optional(),
+        subTitle: z.string().optional()
       })
     })
   }

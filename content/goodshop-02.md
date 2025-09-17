@@ -1,9 +1,9 @@
 ---
-title: "清货文章1.md"
-subTitle: "清货文章1.副标题"
-date: "2024-01-16"
+title: "shopping-website-intro-4"
+subTitle: "商城购物副标题111"
+date: "2024-01-18"
 description: "本商城购物网站是一款基于现代化技术栈开发的全功能电商平台"
-slug: "shopping-website-intro-2"
+type: "找货"
 ---
 
 # 商城购物网站项目介绍

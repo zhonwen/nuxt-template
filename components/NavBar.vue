@@ -54,6 +54,22 @@ const searchKeyword = ref('')
 // 引入发布信息图片
 import publishImageSrc from '@/assets/images/fbxx-code.png'
 
+// 页面加载时从URL参数恢复搜索框的值
+onMounted(() => {
+  if (route.query.searchList) {
+    searchKeyword.value = route.query.searchList
+  }
+})
+
+// 监听路由参数变化，同步更新搜索框
+watch(() => route.query.searchList, (newSearchList) => {
+  if (newSearchList) {
+    searchKeyword.value = newSearchList
+  } else {
+    searchKeyword.value = ''
+  }
+})
+
 // 发布信息功能已移至PublishInfoButton组件
 
 const menus = [
@@ -62,6 +78,7 @@ const menus = [
   { name: "找货指南", path: "/guide" },
   { name: "清货指南", path: "/clearance" },
   { name: "批发市场", path: "/wholesale" },
+  { name: "知识库", path: "/knowledge" },
   { name: "关于我们", path: "/about" }
 ]
 
@@ -75,7 +92,11 @@ const isMenuItemActive = (item) => {
 
 function handleSearch() {
   if (searchKeyword.value.trim()) {
-    navigateTo(`/search?q=${encodeURIComponent(searchKeyword.value)}`)
+    // 将搜索关键词作为searchList参数传递
+    navigateTo(`/featured?searchList=${encodeURIComponent(searchKeyword.value)}`)
+  } else {
+    // 如果没有搜索关键词，跳转到featured页面但不带搜索参数
+    navigateTo('/featured')
   }
 }
 
@@ -185,7 +206,7 @@ function handleSearch() {
 .search-btn {
   background-color: #EF4444;
   color: white;
-  padding: 8px 16px;
+  padding: 8.8px 16px;
   border: 1px solid #EF4444;
   border-radius: 0 8px 8px 0;
   cursor: pointer;

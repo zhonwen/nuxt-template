@@ -183,7 +183,7 @@ let scrollTimer = null
 // 暂停滚动
 const pauseScroll = () => {
     isScrolling.value = false
-    if (scrollTimer) {
+    if (scrollTimer && process.client && typeof clearInterval !== 'undefined') {
         clearInterval(scrollTimer)
     }
 }
@@ -196,30 +196,35 @@ const resumeScroll = () => {
 
 // 开始滚动
 const startScroll = () => {
-    if (scrollTimer) {
+    if (scrollTimer && process.client && typeof clearInterval !== 'undefined') {
         clearInterval(scrollTimer)
     }
 
-    scrollTimer = setInterval(() => {
-        if (isScrolling.value) {
-            scrollOffset.value -= 1
-            // 当滚动到一半时重置位置，实现无缝滚动
-            // 每张图片高度205px，5张图片总高度1025px，滚动一半512.5px重置
-            // if (Math.abs(scrollOffset.value) >= 512) {
-            //     scrollOffset.value = 0
-            // }
-        }
-    }, 50)
+    if (process.client && typeof setInterval !== 'undefined') {
+        scrollTimer = setInterval(() => {
+            if (isScrolling.value) {
+                scrollOffset.value -= 1
+                // 当滚动到一半时重置位置，实现无缝滚动
+                // 每张图片高度205px，5张图片总高度1025px，滚动一半512.5px重置
+                // if (Math.abs(scrollOffset.value) >= 512) {
+                //     scrollOffset.value = 0
+                // }
+            }
+        }, 50)
+    }
 }
 
 // 生命周期
 onMounted(() => {
-    loadImages()
-    startScroll()
+    // 确保在客户端环境才执行
+    if (process.client) {
+        loadImages()
+        startScroll()
+    }
 })
 
 onUnmounted(() => {
-    if (scrollTimer) {
+    if (scrollTimer && process.client) {
         clearInterval(scrollTimer)
     }
 })

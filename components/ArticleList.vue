@@ -5,7 +5,7 @@
         v-for="article in articles" 
         :key="article.title"
         class="article-item"
-        @click="navigateToArticle(article.title, article.path)"
+        @click="navigateToArticle(article)"
       >
         <div class="article-card">
           <!-- 顶部标题区域 -->
@@ -36,23 +36,27 @@ import { DocumentTextOutline } from '@vicons/ionicons5'
  * ArticleList 组件 - 文章列表组件
  * 支持根据文章类型显示不同分类的文章
  * 
- * @param {string} collection - 文章集合类型：'blog' | 'clearance'（默认：'blog'）
+ * @param {string} type - 文章类型：'找货' | '清货'（默认：'找货'）
  */
 const props = defineProps({
-  collection: {
+  type: {
     type: String,
-    default: 'blog',
-    validator: (value) => ['blog', 'clearance'].includes(value)
+    default: '找货',
+    validator: (value) => ['找货', '清货'].includes(value)
   }
 })
 
-// 根据传入的collection类型获取对应的文章并按日期排序
+// 从content集合中获取所有文章，然后通过JavaScript过滤
 let allPosts = []
 try {
-  allPosts = await queryCollection(props.collection).order('date', 'DESC').all()
-  console.log(allPosts, `看一下${props.collection}类型的文章`)
+  allPosts = await queryCollection('content').order('date', 'DESC').all()
+  console.log(allPosts, `看一下所有文章`)
+  
+  // 通过JavaScript过滤出指定类型的文章
+  allPosts = allPosts.filter(post => post.type === props.type)
+  console.log(allPosts, `看一下${props.type}类型的文章`)
 } catch (error) {
-  console.error(`获取${props.collection}类型文章时出错:`, error)
+  console.error(`获取文章时出错:`, error)
   allPosts = []
 }
 
@@ -62,12 +66,14 @@ const articles = allPosts.map(post => ({
   description: post.description || '',
   date: post.date || '',
   path: post.path || '',
+  slug: post.slug || '',
   subTitle: post.subTitle || post.meta?.subTitle || ''
 })) || []
 
 // 导航到文章详情页
-const navigateToArticle = (title, path) => {
-  navigateTo(`/article/${title}?path=${path}&collection=${props.collection}`)
+const navigateToArticle = (item) => {
+  console.log(item, `item`)
+  navigateTo(`/article${item.path}`)
 }
 </script>
 

@@ -33,9 +33,9 @@ import { ArrowBackOutline } from '@vicons/ionicons5'
 
 // 获取路由参数
 const route = useRoute()
+console.log(route.params, `看一下route====> (来自 /article/[slug].vue)`)
+console.log(route.path, `当前路径====>`)
 const slug = route.params.slug
-const path = route.query.path
-const collection = route.query.collection || 'blog' // 从查询参数获取集合类型
 
 // 检查slug是否有效
 if (!slug) {
@@ -45,17 +45,13 @@ if (!slug) {
   })
 }
 
-console.log(slug, path, collection, "看一下参数")
+console.log(slug, "看一下slug参数")
 
-// 根据集合类型和路径动态获取文章
+// 根据slug从content集合中查找文章，使用path方式
 const { data: article } = await useAsyncData(async () => {
   try {
-    // 根据集合类型选择正确的collection
-    const validCollections = ['blog', 'clearance']
-    const targetCollection = validCollections.includes(collection) ? collection : 'blog'
-    
-    console.log(`正在从${targetCollection}集合查找文章: ${path}`)
-    return await queryCollection(targetCollection).path(`${path}`).first()
+    console.log(`正在从content集合查找文章: /${slug}`)
+    return await queryCollection('content').path(`/${slug}`).first()
   } catch (error) {
     console.error('获取文章时出错:', error)
     return null
@@ -78,26 +74,26 @@ const articleDate = article.value.date
 
 // 返回上一页
 const goBack = () => {
-  // 方法1: 使用浏览器历史记录返回
-  if (window.history.length > 1) {
-    window.history.back()
+  // 使用Nuxt的useRouter进行客户端路由导航
+  const router = useRouter()
+  
+  // 检查是否在客户端环境
+  if (process.client && typeof window !== 'undefined') {
+    // 在客户端使用浏览器历史记录
+    if (window.history.length > 1) {
+      router.back()
+    } else {
+      // 如果没有历史记录，根据文章类型返回对应页面
+      if (article.value?.type === 'clearance') {
+        navigateTo('/knowledge')
+      } else {
+        navigateTo('/knowledge')
+      }
+    }
   } else {
-    // 如果没有历史记录，返回默认页面
-    navigateTo('/')
+    // 在服务端直接导航到知识库页面
+    navigateTo('/knowledge')
   }
-  
-  // 方法2: 使用Nuxt的useRouter (备选方案)
-  // const router = useRouter()
-  // router.back()
-  
-  // 方法3: 根据collection参数返回对应页面 (备选方案)
-  // if (collection === 'clearance') {
-  //   navigateTo('/clearance')
-  // } else if (collection === 'blog') {
-  //   navigateTo('/guide')
-  // } else {
-  //   navigateTo('/')
-  // }
 }
 
 // 设置页面标题
