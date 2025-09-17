@@ -95,7 +95,8 @@ export default defineNuxtConfig({
         '@css-render/vue3-ssr',
         '@vicons/ionicons5',
         '@vicons/fluent',
-        'css-render'
+        'css-render',
+        'vueuc'
       ]
     },
     envDir: '~/env', // 指定环境变量目录

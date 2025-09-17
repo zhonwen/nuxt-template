@@ -439,9 +439,7 @@ const handlePageChange = async (page) => {
   await loadGoodsData();
 
   // 滚动到顶部
-  if (process.client && typeof window !== 'undefined') {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 };
 </script>
 

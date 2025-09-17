@@ -1,5 +1,5 @@
 <template>
-  <section class="hero-section">
+  <section class="hero-section" :style="{ backgroundImage: `url(${bannerImage})` }">
     <div class="hero-content">
       <div class="hero-title">
         <p v-for="(title, index) in titleTexts" :key="index">{{ title }}</p>
@@ -30,6 +30,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { CheckmarkCircleOutline } from "@vicons/ionicons5";
+import defaultBannerImage from "@/assets/images/default-banner.png";
 
 // 定义 props
 const props = defineProps({
@@ -45,11 +46,16 @@ const props = defineProps({
     type: String,
     default: "",
   },
+  bannerImage: {
+    type: String,
+    default: defaultBannerImage,
+  },
 });
 
 // 使用 props 或默认值
 const titleTexts = computed(() => props.titleTexts);
 const statItems = computed(() => props.statItems);
+const bannerImage = computed(() => props.bannerImage);
 </script>
 
 <style lang="scss" scoped>
@@ -74,7 +80,7 @@ const statItems = computed(() => props.statItems);
     right: 0;
     bottom: 0;
     // background-image: url('@/assets/images/home-banner.png');
-    background-color: #f6535d;
+    // background-color: #f6535d;
     // z-index: 0;
     // background-size: cover;
     // background-position: center;

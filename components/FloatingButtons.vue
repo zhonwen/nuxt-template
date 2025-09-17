@@ -1,60 +1,58 @@
 <template>
-  <ClientOnly>
-    <div class="floating-buttons">
-      <n-popover trigger="hover" placement="left-start">
-        <template #trigger>
-          <div
-            class="floating-item"
-            @click="handleMobileView"
-            @mouseenter="hoveredItem = 'mobile'"
-            @mouseleave="hoveredItem = null"
-          >
-            <n-icon
-              :component="Phone24Regular"
-              size="36"
-              :color="hoveredItem === 'mobile' ? '#F6535D' : '#4B5563'"
-            />
-            <div class="floating-text">手机看货</div>
-          </div>
-        </template>
-        <img src="@/assets/images/smkh-code.png" style="width: 180px" />
-      </n-popover>
+  <div class="floating-buttons">
+    <n-popover trigger="hover" placement="left-start">
+      <template #trigger>
+        <div
+          class="floating-item"
+          @click="handleMobileView"
+          @mouseenter="hoveredItem = 'mobile'"
+          @mouseleave="hoveredItem = null"
+        >
+          <n-icon
+            :component="Phone24Regular"
+            size="36"
+            :color="hoveredItem === 'mobile' ? '#F6535D' : '#4B5563'"
+          />
+          <div class="floating-text">手机看货</div>
+        </div>
+      </template>
+      <img src="@/assets/images/smkh-code.png" style="width: 180px" />
+    </n-popover>
 
-      <n-popover trigger="hover" placement="left-start">
-        <template #trigger>
-          <div
-            class="floating-item"
-            @click="handleContact"
-            @mouseenter="hoveredItem = 'contact'"
-            @mouseleave="hoveredItem = null"
-          >
-            <n-icon
-              :component="Headset16Regular"
-              size="36"
-              :color="hoveredItem === 'contact' ? '#F6535D' : '#4B5563'"
-            />
-            <div class="floating-text">联系客服</div>
-          </div>
-        </template>
-        <img src="@/assets/images/gf-kf.png" style="width: 180px" />
-      </n-popover>
+    <n-popover trigger="hover" placement="left-start">
+      <template #trigger>
+        <div
+          class="floating-item"
+          @click="handleContact"
+          @mouseenter="hoveredItem = 'contact'"
+          @mouseleave="hoveredItem = null"
+        >
+          <n-icon
+            :component="Headset16Regular"
+            size="36"
+            :color="hoveredItem === 'contact' ? '#F6535D' : '#4B5563'"
+          />
+          <div class="floating-text">联系客服</div>
+        </div>
+      </template>
+      <img src="@/assets/images/gf-kf.png" style="width: 180px" />
+    </n-popover>
 
-      <div
-        class="floating-item"
-        @click="scrollToTop"
-        v-show="showBackToTop"
-        @mouseenter="hoveredItem = 'top'"
-        @mouseleave="hoveredItem = null"
-      >
-        <n-icon
-          :component="ArrowUpload16Regular"
-          size="36"
-          :color="hoveredItem === 'top' ? '#F6535D' : '#4B5563'"
-        />
-        <div class="floating-text">回到顶部</div>
-      </div>
+    <div
+      class="floating-item"
+      @click="scrollToTop"
+      v-show="showBackToTop"
+      @mouseenter="hoveredItem = 'top'"
+      @mouseleave="hoveredItem = null"
+    >
+      <n-icon
+        :component="ArrowUpload16Regular"
+        size="36"
+        :color="hoveredItem === 'top' ? '#F6535D' : '#4B5563'"
+      />
+      <div class="floating-text">回到顶部</div>
     </div>
-  </ClientOnly>
+  </div>
 </template>
 
 <script setup>
@@ -69,21 +67,21 @@ const hoveredItem = ref(null);
 
 onMounted(() => {
   // 确保在客户端环境才添加事件监听器
-  if (process.client && typeof window !== 'undefined') {
+  if (process.client) {
     window.addEventListener("scroll", handleScroll);
   }
 });
 
 onUnmounted(() => {
   // 确保在客户端环境才移除事件监听器
-  if (process.client && typeof window !== 'undefined') {
+  if (process.client) {
     window.removeEventListener("scroll", handleScroll);
   }
 });
 
 function handleScroll() {
   // 确保在客户端环境才访问window对象
-  if (process.client && typeof window !== 'undefined') {
+  if (process.client) {
     showBackToTop.value = window.scrollY > 300;
   }
 }
@@ -99,12 +97,10 @@ function handleContact() {
 }
 
 function scrollToTop() {
-  if (process.client && typeof window !== 'undefined') {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 }
 </script>
 
