@@ -94,8 +94,10 @@ deploy_test:
     - echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts
   script:
     - export DOCKER_IMAGE=$RELEASE_IMAGE
-    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY && docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
   environment:
     name: staging
     url: https://moments.test.tianxiapai.com
-  when: manual
+  only:
+    - pro
+
