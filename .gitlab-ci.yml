@@ -1,86 +1,64 @@
-image: node:14.16
-
 variables:
+  RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  PRODUCTION_RELEASE_IMAGE: $PRODUCTION_REGISTRY_IMAGE:latest
   NPM_REGISTRY_MIRROR: https://mirrors.zcunsoft.com/repository/npm-central/
   REGISTRY_MIRROR: docker.mirrors.zcunsoft.com
-  PRODUCTION_RELEASE_IMAGE: $PRODUCTION_REGISTRY_IMAGE:latest
-  CI_REGISTRY_IMAGE_WEB: $CI_REGISTRY_IMAGE
 
 stages:
   - build
   - package
   - deploy
-  - production_push
-
-cache:
-  paths:
-  - node_modules/
-
 
 .set-docker-tag: &set-docker-tag
-  - if [[ $CI_COMMIT_REF_NAME == "master" ]];
+  - if [[ $CI_COMMIT_REF_NAME == "main" ]];
     then
         export DOCKER_TAG=latest;
     else
         export DOCKER_TAG="${CI_COMMIT_REF_NAME}";
     fi
 
-
-npm-build:
-  stage: build
-  before_script:
-  - npm config set registry $NPM_REGISTRY_MIRROR
-  - npm install
-  script:
-  - npm run build
-  artifacts:
-    name: "$CI_PROJECT_NAME-$CI_COMMIT_REF_NAME"
-    paths:
-    - dist/
-
-docker-build:
+.docker-build-ops:
   image:
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
-  stage: package
-  cache: {}
-  script:
+  before_script:
   - *set-docker-tag
   - mkdir -p /kaniko/.docker
   - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}}}" > /kaniko/.docker/config.json
-  - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --build-arg HTML_DIR="dist" --destination $CI_REGISTRY_IMAGE_WEB:$DOCKER_TAG --cache=true --registry-mirror=$REGISTRY_MIRROR
 
 
-deploy-test-staging:
-  image: ubuntu:xenial
-  stage: deploy
-  before_script:
-    # Install ssh-agent if not already installed, it is required by Docker.
-    # (change apt-get to yum if you use a CentOS-based image)
-    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
-    # Run ssh-agent (inside the build environment)
-    - eval $(ssh-agent -s)
-    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
-    - ssh-add <(echo "$SSH_PRIVATE_KEY")
-    # In order to properly check the server's host key, assuming you created the
-    # SSH_SERVER_HOSTKEYS variable previously.
-    - mkdir -p ~/.ssh
-    - echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts
+npm build:
+  stage: build
+  image: node:20.18
   script:
-    - export DOCKER_IMAGE=$CI_REGISTRY_IMAGE_WEB:$DOCKER_TAG
-    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY && docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
-  environment:
-    name: staging
-    url: https://moments.test.tianxiapai.com
-  only:
-    - master
+  - npm config set registry $NPM_REGISTRY_MIRROR
+  - npm install
+  - npm run build
+  cache:
+    key: npm-cache
+    paths:
+      - node_modules/
+  artifacts:
+    paths:
+      - .output/
 
-    
-deploy-production_push-image:
-  stage: production_push
-  environment:
-    name: production
-    url: https://huoqingqing.com/
+
+docker build:
+  stage: package
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  script:
+    - *set-docker-tag  
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor --context $CI_PROJECT_DIR --build-arg HTML_DIR=".output" --destination $RELEASE_IMAGE --cache=true --registry-mirror=$REGISTRY_MIRROR
+  dependencies:
+    - npm build
+
+
+deploy-production:
+  stage: deploy
   variables:
     GIT_STRATEGY: none
   image:
@@ -88,8 +66,36 @@ deploy-production_push-image:
     entrypoint: [""]
   script:
     - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"},\"$PRODUCTION_REGISTRY\":{\"username\":\"$PRODUCTION_REGISTRY_USERNAME\",\"password\":\"$PRODUCTION_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
-    - echo "FROM ${CI_REGISTRY_IMAGE_WEB}:${DOCKER_TAG}" | /kaniko/executor --context $CI_PROJECT_DIR --dockerfile /dev/stdin --destination $PRODUCTION_RELEASE_IMAGE
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"gitlab-ci-token\",\"password\":\"$CI_JOB_TOKEN\"}, \"$PRODUCTION_REGISTRY\":{\"username\":\"$PRODUCTION_REGISTRY_USERNAME\",\"password\":\"$PRODUCTION_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - echo "FROM ${RELEASE_IMAGE}" | /kaniko/executor --context $CI_PROJECT_DIR --dockerfile /dev/stdin --destination $PRODUCTION_RELEASE_IMAGE
+  environment:
+    name: production
+    url: https://huoqingqing.com/
   when: manual
-  only:
-    - master
+
+
+deploy_test:
+  image: kroniak/ssh-client
+  stage: deploy
+  before_script:
+    # Install ssh-agent if not already installed, it is required by Docker.
+    # (change apt-get to yum if you use a CentOS-based image)
+    - 'which ssh-agent || ( apt-get update -qqy && apt-get install openssh-client -qqy )'
+
+    # Run ssh-agent (inside the build environment)
+    - eval $(ssh-agent -s)
+
+    # Add the SSH key stored in SSH_PRIVATE_KEY variable to the agent store
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+
+    # In order to properly check the server's host key, assuming you created the
+    # SSH_SERVER_HOSTKEYS variable previously.
+    - mkdir -p ~/.ssh
+    - echo "$SSH_SERVER_HOSTKEYS" > ~/.ssh/known_hosts
+  script:
+    - export DOCKER_IMAGE=$RELEASE_IMAGE
+    - ssh -t git@tianxiapai-origin.servers.zcunsoft.com "docker pull $DOCKER_IMAGE && docker-compose -f /srv/microstore/moments/docker-compose.yml up -d"
+  environment:
+    name: staging
+    url: https://moments.test.tianxiapai.com
+  when: manual
