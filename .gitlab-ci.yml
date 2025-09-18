@@ -72,6 +72,8 @@ deploy-production:
     name: production
     url: https://huoqingqing.com/
   when: manual
+  only:
+    - pro
 
 
 deploy_test:
@@ -98,6 +100,4 @@ deploy_test:
   environment:
     name: staging
     url: https://moments.test.tianxiapai.com
-  only:
-    - pro
 
