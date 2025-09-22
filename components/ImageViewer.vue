@@ -4,10 +4,10 @@
     :mask-closable="true"
     :close-on-esc="true"
     preset="card"
-    :style="{ width: '95vw', maxWidth: '1400px' }"
+    :style="{ width: '95vw', maxWidth: '1400px', height: '90vh' }"
     :header-style="{ display: 'none', padding: '0' }"
-    :body-style="{ padding: '0', background: 'transparent' }"
-    :content-style="{ padding: '0' }"
+    :body-style="{ padding: '0', background: 'transparent', height: '100%' }"
+    :content-style="{ padding: '0', height: '100%' }"
     :auto-focus="false"
     :trap-focus="false"
     :mask-style="{ background: 'rgba(0, 0, 0, 0.85)', backdropFilter: 'blur(8px)' }"
@@ -183,9 +183,31 @@ const nextImage = () => {
   }
 }
 
-const onImageLoad = () => {
+const onImageLoad = (event) => {
   loading.value = false
   error.value = false
+  
+  // 动态调整图片尺寸以充分利用容器空间
+  if (event.target) {
+    const img = event.target
+    const container = img.parentElement
+    if (container) {
+      const containerRect = container.getBoundingClientRect()
+      const imgAspectRatio = img.naturalWidth / img.naturalHeight
+      const containerAspectRatio = containerRect.width / containerRect.height
+      
+      // 根据容器和图片的宽高比，选择最佳的显示方式
+      if (imgAspectRatio > containerAspectRatio) {
+        // 图片更宽，以宽度为准
+        img.style.width = '100%'
+        img.style.height = 'auto'
+      } else {
+        // 图片更高，以高度为准
+        img.style.width = 'auto'
+        img.style.height = '100%'
+      }
+    }
+  }
 }
 
 const onImageError = () => {
@@ -245,16 +267,39 @@ const handleKeydown = (e) => {
   }
 }
 
+// 重新计算图片尺寸的函数
+const recalculateImageSize = () => {
+  if (process.client) {
+    const img = document.querySelector('.main-image')
+    const container = document.querySelector('.main-image-container')
+    if (img && container) {
+      const containerRect = container.getBoundingClientRect()
+      const imgAspectRatio = img.naturalWidth / img.naturalHeight
+      const containerAspectRatio = containerRect.width / containerRect.height
+      
+      if (imgAspectRatio > containerAspectRatio) {
+        img.style.width = '100%'
+        img.style.height = 'auto'
+      } else {
+        img.style.width = 'auto'
+        img.style.height = '100%'
+      }
+    }
+  }
+}
+
 // 生命周期
 onMounted(() => {
   if (process.client && typeof document !== 'undefined') {
     document.addEventListener('keydown', handleKeydown)
+    window.addEventListener('resize', recalculateImageSize)
   }
 })
 
 onUnmounted(() => {
   if (process.client && typeof document !== 'undefined') {
     document.removeEventListener('keydown', handleKeydown)
+    window.removeEventListener('resize', recalculateImageSize)
   }
 })
 
@@ -288,6 +333,7 @@ defineExpose({
 }
 
 :deep(.n-modal .n-card__content) {
+  background: transparent !important;
   padding: 0 !important;
 }
 
@@ -299,6 +345,11 @@ defineExpose({
 :global(.n-modal .n-card .n-card__content) {
   padding: 0 !important;
 }
+:deep(.n-card__content) {
+  background: transparent !important;
+  display: flex;
+  align-items: center;
+}
 
 :global(.n-modal .n-card .n-card__footer) {
   padding: 0 !important;
@@ -307,13 +358,13 @@ defineExpose({
 .image-viewer {
   position: relative;
   background: transparent;
-
   overflow: hidden;
   min-height: 500px;
-  max-height: 85vh;
+  height: 90vh; /* 使用固定高度 */
   display: flex;
   flex-direction: column;
   backdrop-filter: blur(10px);
+  width: 100%;
 }
 
 .toolbar {
@@ -373,19 +424,28 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 500px;
+  min-height: 400px;
+  max-height: calc(90vh - 200px);
   background: rgba(255, 255, 255, 0.02);
   border-radius: 8px;
   margin: 0 20px;
+  overflow: hidden;
+  width: calc(100% - 40px);
+  /* 确保容器能够充分利用可用空间 */
+  height: calc(90vh - 200px);
+  margin-top: 65px;
 }
 
 .main-image {
+  /* 初始样式，会被 JavaScript 动态调整 */
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  object-position: center;
   border-radius: 8px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   transition: transform 0.3s ease;
+  display: block;
   
   &:hover {
     transform: scale(1.02);
@@ -544,6 +604,16 @@ defineExpose({
 @media (max-width: 768px) {
   .image-viewer {
     max-height: 70vh;
+  }
+  
+  .main-image-container {
+    margin: 0 10px;
+    max-height: calc(70vh - 150px);
+  }
+  
+  .main-image {
+    max-width: 100%;
+    max-height: 100%;
   }
   
   .thumbnail-nav {

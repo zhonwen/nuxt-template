@@ -326,6 +326,15 @@ const initAllGoods = async () => {
   searchParams.page = 1;
   currentPage.value = 1;
   
+  // 根据当前分类设置newTags
+  if (activeCategory.value === "latest") {
+    searchParams.newTags = "精品";
+    searchParams.sortProp = "addTagsTime";
+  } else {
+    searchParams.newTags = "";
+    searchParams.sortProp = "";
+  }
+  
   // 处理URL中的搜索参数
   const searchListParam = route.query.searchList;
   if (searchListParam && searchListParam.trim() !== '') {
@@ -397,12 +406,16 @@ const switchCategory = async (categoryId) => {
 
   // 获取分类对应的小类列表
   if (categoryId === "latest") {
-    // 最新精选不需要类型过滤
+    // 最新精选不需要类型过滤，设置newTags为'精品'
     searchParams.typeList = [];
+    searchParams.newTags = "精品";
+    searchParams.sortProp = "addTagsTime";
   } else {
-    // 获取大类下的所有小类
+    // 获取大类下的所有小类，清空newTags
     const subCategories = goodsData[categoryId] || [];
     searchParams.typeList = subCategories;
+    searchParams.newTags = "";
+    searchParams.sortProp = "";
   }
 
   console.log(
@@ -410,6 +423,8 @@ const switchCategory = async (categoryId) => {
     categoryId,
     "小类列表:",
     searchParams.typeList,
+    "newTags:",
+    searchParams.newTags,
     "搜索参数:",
     searchParams
   );

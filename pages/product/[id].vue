@@ -98,13 +98,22 @@
         <!-- 更多精选货源 -->
         <div class="recommended-products">
           <div class="recommended-title">更多他的精选货源</div>
-          <div class="recommended-list">
-            <div
-              v-for="item in recommendedProducts"
-              :key="item.id"
-              class="recommended-item"
-              @click="goToProductDetail(item)"
-            >
+          <ClientOnly>
+            <template #fallback>
+              <div class="recommended-list">
+                <div class="loading-placeholder">
+                  <n-spin size="small" />
+                  <span>加载推荐商品中...</span>
+                </div>
+              </div>
+            </template>
+            <div class="recommended-list">
+              <div
+                v-for="item in recommendedProducts"
+                :key="item.id"
+                class="recommended-item"
+                @click="goToProductDetail(item)"
+              >
               <div class="recommended-image">
                 <div
                   class="recommended-bg"
@@ -128,7 +137,8 @@
                 <p>{{ item.description }}</p>
               </div>
             </div>
-          </div>
+            </div>
+          </ClientOnly>
         </div>
       </div>
     </div>
@@ -590,9 +600,9 @@ await loadProductDetail();
 
 /* 单张图片/视频时的特殊样式 */
 .product-media-grid.single-image .media-item {
-  aspect-ratio: 16/9; /* 单张时使用16:9的宽高比，更美观 */
-  max-height: 400px; /* 限制最大高度 */
-  min-height: 200px; /* 设置最小高度 */
+  aspect-ratio: 16/8; /* 单张时使用16:9的宽高比，更美观 */
+  max-height: 500px; /* 限制最大高度 */
+  min-height: 300px; /* 设置最小高度 */
 }
 
 /* 响应式：在移动设备上调整单张图片的宽高比 */
@@ -725,7 +735,7 @@ await loadProductDetail();
   background: white;
   border-radius: 8px;
   padding: 15px;
-  height: 512px;
+  height: 635px;
 
   .recommended-title {
     font-size: 15px;
@@ -741,8 +751,20 @@ await loadProductDetail();
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  height: 465px;
+  // height: 465px;
+  height: 580px;
   // gap: 12px;
+}
+
+.loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  font-size: 14px;
+  gap: 8px;
 }
 
 .recommended-item {

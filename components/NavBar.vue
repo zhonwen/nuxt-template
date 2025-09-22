@@ -187,6 +187,9 @@ function handleSearch() {
   align-items: center;
   overflow: hidden;
   flex-shrink: 0; /* 防止搜索框被压缩 */
+  /* Safari 特定修复 */
+  -webkit-align-items: center;
+  -webkit-box-align: center;
 }
 
 .search-input {
@@ -198,19 +201,38 @@ function handleSearch() {
   border-left: 1px solid #D1D5DB;
   border-bottom: 1px solid #D1D5DB;
   border-right: 1px solid #fff;
-  height: 36.5px;
+  height: 36px; /* 统一高度 */
+  line-height: 20px; /* 确保文字垂直居中 */
   outline: none;
   flex-shrink: 0; /* 防止输入框被压缩 */
+  box-sizing: border-box; /* 确保边框计算正确 */
+  vertical-align: top; /* Safari 对齐修复 */
+  /* Safari 特定修复 */
+  appearance: none; /* 标准属性 */
+  -webkit-appearance: none; /* 移除 Safari 默认样式 */
+  -webkit-border-radius: 8px 0 0 8px; /* Safari 圆角修复 */
+  -webkit-box-sizing: border-box; /* Safari 盒模型修复 */
 }
 
 .search-btn {
   background-color: #EF4444;
   color: white;
-  padding: 8.8px 16px;
+  padding: 0 16px; /* 移除垂直 padding */
   border: 1px solid #EF4444;
   border-radius: 0 8px 8px 0;
   cursor: pointer;
   flex-shrink: 0; /* 防止按钮被压缩 */
+  height: 36px; /* 与输入框相同高度 */
+  line-height: 34px; /* 确保文字垂直居中 */
+  box-sizing: border-box; /* 确保边框计算正确 */
+  vertical-align: top; /* Safari 对齐修复 */
+  font-size: 14px; /* 确保字体大小一致 */
+  font-family: inherit; /* 继承字体 */
+  /* Safari 特定修复 */
+  appearance: none; /* 标准属性 */
+  -webkit-appearance: none; /* 移除 Safari 默认样式 */
+  -webkit-border-radius: 0 8px 8px 0; /* Safari 圆角修复 */
+  -webkit-box-sizing: border-box; /* Safari 盒模型修复 */
 }
 
 /* 发布信息相关样式已移至PublishInfoButton组件 */
