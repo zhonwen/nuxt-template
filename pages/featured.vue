@@ -202,8 +202,7 @@ const searchParams = reactive({
   page: 1,
   rows: 50, // 增加每页显示数量
   direction: "desc",
-  sortProp: "",
-  newTags: "",
+  newTags: "精品",
   shopId: "",
   searchList: [],
   typeList: [],
@@ -326,14 +325,9 @@ const initAllGoods = async () => {
   searchParams.page = 1;
   currentPage.value = 1;
   
-  // 根据当前分类设置newTags
-  if (activeCategory.value === "latest") {
-    searchParams.newTags = "精品";
-    searchParams.sortProp = "addTagsTime";
-  } else {
-    searchParams.newTags = "";
-    searchParams.sortProp = "";
-  }
+  // 所有分类统一添加 精品 标签，并按 addTagsTime 排序
+  // searchParams.newTags = "精品";
+  // searchParams.sortProp = "addTagsTime";
   
   // 处理URL中的搜索参数
   const searchListParam = route.query.searchList;
@@ -406,17 +400,16 @@ const switchCategory = async (categoryId) => {
 
   // 获取分类对应的小类列表
   if (categoryId === "latest") {
-    // 最新精选不需要类型过滤，设置newTags为'精品'
+    // 最新精选不需要类型过滤
     searchParams.typeList = [];
-    searchParams.newTags = "精品";
-    searchParams.sortProp = "addTagsTime";
   } else {
-    // 获取大类下的所有小类，清空newTags
+    // 获取大类下的所有小类
     const subCategories = goodsData[categoryId] || [];
     searchParams.typeList = subCategories;
-    searchParams.newTags = "";
-    searchParams.sortProp = "";
   }
+  // 所有分类统一添加 精品 标签，并按 addTagsTime 排序
+  // searchParams.newTags = "精品";
+  // searchParams.sortProp = "addTagsTime";
 
   console.log(
     "切换分类:",
