@@ -29,26 +29,8 @@ export default defineNuxtConfig({
         }
       ],
     },
-  },
-  // 模块
-  modules: [
-    '@nuxtjs/i18n'
-  ],
-  // @nuxtjs/i18n 配置：仅切换语言，不改变路由前缀
-  i18n: {
-    lazy: true,
-    langDir: 'locales/',
-    defaultLocale: 'zh',
-    strategy: 'no_prefix',
-    locales: [
-      { code: 'zh', name: '中文', file: 'zh-CN.ts' },
-      { code: 'en', name: 'English', file: 'en-US.ts' }
-    ],
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      alwaysRedirect: false
-    }
+  // 移除 @nuxt/content 模块，仅保留首页
+  modules: [],
   },
   plugins: [
     '~/plugins/ssr-fix.client.ts'

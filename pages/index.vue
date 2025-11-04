@@ -1,33 +1,25 @@
 <template>
     <div class="homepage">
-        <!-- Hero Video Section -->
+        <!-- Hero Section -->
         <section id="hero">
           <HeroSection />
         </section>
         
         <div class="container-content">
-            <!-- 艺术地图（占位锚点） -->
-            <section id="map" class="anchor-placeholder"></section>
-
-            <!-- 艺展（占位锚点） -->
-            <section id="exhibition" class="anchor-placeholder"></section>
-
-            <!-- 艺购：对应供货与采购区 -->
-            <section id="purchase">
+            <!-- 货源信息部分 -->
+            <section id="supply">
               <SupplySection />
+            </section>
+
+            <!-- 热门采购部分 -->
+            <section id="procurement">
               <ProcurementSection />
             </section>
 
-            <!-- 艺趣（占位锚点） -->
-            <section id="fun" class="anchor-placeholder"></section>
-
-            <!-- 艺术服务（行业与群） -->
-            <section id="services">
+            <!-- 库存尾货群和行业名录 -->
+            <section id="groups">
               <GroupsSection />
             </section>
-
-            <!-- 185空间（占位锚点） -->
-            <section id="space185" class="anchor-placeholder"></section>
         </div>
     </div>
 </template>
@@ -78,11 +70,6 @@ const newsItems = [
     margin: 50px auto 0;
     background: $bg-primary;
     border-radius: $rounded-lg;
-}
-
-/* 占位锚点统一高度，后续按需求替换为真实模块 */
-.anchor-placeholder {
-  height: 400px;
 }
 
 .section-title {

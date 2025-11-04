@@ -20,7 +20,7 @@
       </nav>
       <div class="language-item" @click="toggleLocale">
         <img src="@/public/images/language.svg" class="language-icon" />
-        {{ locale === 'zh' ? 'EN' : 'CN' }}
+        {{ locale === "zh" ? "EN" : "CN" }}
       </div>
     </div>
   </div>
@@ -56,17 +56,58 @@ watch(
 
 // 发布信息功能已移至PublishInfoButton组件
 
-// 使用 @nuxtjs/i18n 国际化
-const { t, locale, setLocale } = useI18n();
+// 简易中英切换（后续可替换为 @nuxtjs/i18n）
+const locale = ref((process.client && localStorage.getItem("locale")) || "zh");
+
+const labels = {
+  zh: {
+    home: "首页",
+    map: "艺术地图",
+    exhibition: "艺展",
+    purchase: "艺购",
+    fun: "艺趣",
+    services: "艺术服务",
+    space185: "185空间",
+  },
+  en: {
+    home: "Home",
+    map: "Art Map",
+    exhibition: "Exhibitions",
+    purchase: "Shop Art",
+    fun: "Fun",
+    services: "Services",
+    space185: "185 Space",
+  },
+};
 
 const menus = computed(() => [
-  { key: 'home', label: t('nav.home'), path: '/', hash: '#hero' },
-  { key: 'map', label: t('nav.map'), path: '/', hash: '#map' },
-  { key: 'exhibition', label: t('nav.exhibition'), path: '/', hash: '#exhibition' },
-  { key: 'purchase', label: t('nav.purchase'), path: '/', hash: '#purchase' },
-  { key: 'fun', label: t('nav.fun'), path: '/', hash: '#fun' },
-  { key: 'services', label: t('nav.services'), path: '/', hash: '#services' },
-  { key: 'space185', label: t('nav.space185'), path: '/', hash: '#space185' }
+  { key: "home", label: labels[locale.value].home, path: "/", hash: "#hero" },
+  { key: "map", label: labels[locale.value].map, path: "/", hash: "#map" },
+  {
+    key: "exhibition",
+    label: labels[locale.value].exhibition,
+    path: "/",
+    hash: "#exhibition",
+  },
+  {
+    key: "purchase",
+    label: labels[locale.value].purchase,
+    path: "/",
+    hash: "#purchase",
+  },
+  { key: "fun", label: labels[locale.value].fun, path: "/", hash: "#fun" },
+  {
+    key: "services",
+    label: labels[locale.value].services,
+    path: "/",
+    hash: "#services",
+  },
+  {
+    key: "space185",
+    label: labels[locale.value].space185,
+    path: "/",
+    hash: "#space185",
+  },
 ]);
 
 function handleOpen(item) {
@@ -84,8 +125,10 @@ function handleSearch() {
 }
 
 function toggleLocale() {
-  const next = locale.value === 'zh' ? 'en' : 'zh';
-  setLocale(next);
+  locale.value = locale.value === "zh" ? "en" : "zh";
+  if (process.client) {
+    localStorage.setItem("locale", locale.value);
+  }
 }
 
 // 发布信息相关函数已移至PublishInfoButton组件
