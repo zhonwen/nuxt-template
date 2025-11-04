@@ -2,7 +2,7 @@
   "name": "moments_web",
   "type": "module",
   "private": true,
-  "description": "货清清官网 - 基于 Nuxt 3",
+  "description": "bac官网 - 基于 Nuxt 3",
   "version": "1.0.0",
   "scripts": {
     "build": "nuxt build",
@@ -16,7 +16,9 @@
     "type-check": "nuxt typecheck"
   },
   "dependencies": {
+    "@intlify/vue-i18n-bridge": "^1.1.0",
     "@nuxt/content": "^3.6.3",
+    "@nuxtjs/i18n": "^8.0.0",
     "@types/node": "^24.3.1",
     "@vicons/ionicons5": "^0.13.0",
     "better-sqlite3": "^12.2.0",

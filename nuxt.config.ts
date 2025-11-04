@@ -3,10 +3,11 @@
 import Components from 'unplugin-vue-components/vite';
 import { NaiveUiResolver } from 'unplugin-vue-components/resolvers';
 export default defineNuxtConfig({
+  compatibilityDate: '2025-11-04',
   app: {
     head: {
-      titleTemplate: "货清清 - %s",
-      title: "货清清",
+      titleTemplate: "bac - %s",
+      title: "bac",
       charset: "utf-8",
       htmlAttrs: {
         lang: "zh-cn",
@@ -23,27 +24,36 @@ export default defineNuxtConfig({
         },
         {
           rel: 'icon',
-          type: 'image/png',
-          href: '/images/logo.png'
+          type: 'image/jpeg',
+          href: '/images/logo.jpg'
         }
       ],
     },
   },
+  // 模块
   modules: [
-    "@nuxt/content",
+    '@nuxtjs/i18n'
   ],
+  // @nuxtjs/i18n 配置：仅切换语言，不改变路由前缀
+  i18n: {
+    lazy: true,
+    langDir: 'locales/',
+    defaultLocale: 'zh',
+    strategy: 'no_prefix',
+    locales: [
+      { code: 'zh', name: '中文', file: 'zh-CN.ts' },
+      { code: 'en', name: 'English', file: 'en-US.ts' }
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      alwaysRedirect: false
+    }
+  },
   plugins: [
     '~/plugins/ssr-fix.client.ts'
   ],
-  content: {
-    // 配置markdown解析
-    // markdown: {
-    //   // 启用代码高亮
-    //   highlight: {
-    //     theme: 'github-dark'
-    //   }
-    // }
-  },
+  // 已删除 content 相关配置
   css: [
     "@/assets/main.css",
   ],
@@ -123,25 +133,10 @@ export default defineNuxtConfig({
     },
     // 静态站点生成配置
     prerender: {
-      failOnError: false, // 不因错误停止预渲染
-      crawlLinks: false, // 不自动爬取链接
+      failOnError: false,
+      crawlLinks: false,
       routes: [
-        // 静态路由
-        '/',
-        '/about',
-        '/clearance',
-        '/featured',
-        '/guide',
-        '/wholesale',
-        '/knowledge',
-        // 文章路由
-        '/article/my-post',
-        '/article/goodshop-01',
-        '/article/goodshop-02',
-        '/article/goodshop-03',
-        '/article/goodshop-04',
-        '/article/clearn-01',
-        '/article/clearn-02',
+        '/'
       ]
     }
   },

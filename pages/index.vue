@@ -1,44 +1,33 @@
 <template>
     <div class="homepage">
-        <!-- Hero Section -->
-        <HeroSection />
+        <!-- Hero Video Section -->
+        <section id="hero">
+          <HeroSection />
+        </section>
         
         <div class="container-content">
-            <!-- 货源信息部分 -->
-            <SupplySection />
+            <!-- 艺术地图（占位锚点） -->
+            <section id="map" class="anchor-placeholder"></section>
 
-            <!-- 热门采购部分 -->
-            <ProcurementSection />
+            <!-- 艺展（占位锚点） -->
+            <section id="exhibition" class="anchor-placeholder"></section>
 
-            <!-- 库存尾货群和行业名录 -->
-            <GroupsSection />
+            <!-- 艺购：对应供货与采购区 -->
+            <section id="purchase">
+              <SupplySection />
+              <ProcurementSection />
+            </section>
 
-            <!-- 找货资讯 -->
-            <!-- <section class="news-section">
-                <div class="container">
-                    <div style="display: flex;justify-content: center;">
-                        <h2 class="section-title">更多找货资讯,点击查看</h2>
-                        <n-button type="success" style="margin-left: 20px;width: 100px;">
-                            Success
-                        </n-button>
-                        <n-button type="warning" style="margin-left: 20px;width: 100px;">
-                            Warning
-                        </n-button>
-                    </div>
-                    <div class="news-grid">
-                        <div class="news-item" v-for="(item, index) in newsItems" :key="index">
-                            <div class="news-image">
-                                <div class="placeholder-image"></div>
-                            </div>
-                            <div class="news-content">
-                                <h3 class="news-title">{{ item.title }}</h3>
-                                <p class="news-desc">{{ item.description }}</p>
-                                <a href="#" class="news-link">阅读全文></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> -->
+            <!-- 艺趣（占位锚点） -->
+            <section id="fun" class="anchor-placeholder"></section>
+
+            <!-- 艺术服务（行业与群） -->
+            <section id="services">
+              <GroupsSection />
+            </section>
+
+            <!-- 185空间（占位锚点） -->
+            <section id="space185" class="anchor-placeholder"></section>
         </div>
     </div>
 </template>
@@ -89,6 +78,11 @@ const newsItems = [
     margin: 50px auto 0;
     background: $bg-primary;
     border-radius: $rounded-lg;
+}
+
+/* 占位锚点统一高度，后续按需求替换为真实模块 */
+.anchor-placeholder {
+  height: 400px;
 }
 
 .section-title {

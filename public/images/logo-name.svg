@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="153px" height="72px" viewBox="0 0 153 72" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>BAC+文字logo</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="BAC-官网" transform="translate(-360.000000, -12.000000)">
+            <g id="BAC+文字logo" transform="translate(360.000000, 12.000000)">
+                <g id="BAC-logo">
+                    <polygon id="Fill-5130" fill="#F6AA00" points="26.1857455 0 26.1857455 72 44.5130182 72 31.2411074 0"></polygon>
+                    <path d="M70.6987636,2.22050766 L70.6987636,0 L52.3714909,0 L52.3714909,72 L70.6987636,72 L70.6987636,69.7091407 C64.6740749,69.7080984 59.7855167,54.772696 59.7307145,36.2790617 C59.7307145,36.1857806 59.7281773,36.0935417 59.7281773,35.9997394 L59.7281773,35.9846269 L59.7281773,35.9674298 C59.7281773,17.3299653 64.6400772,2.22050766 70.6987636,2.22050766" id="Fill-5131" fill="#0054A6"></path>
+                    <path d="M5.01860383,36.3380172 L5.01860383,35.2377022 C9.37481273,33.0871104 13.9837243,26.3455315 13.9837243,17.9803236 L13.9837243,17.9798024 C13.9837243,8.05038549 7.48789872,0.382061027 2.63236153,0 L1.10703007,0 L0,0 L0,72 L2.63236153,72 C9.70752945,71.6215876 18.3272727,66.5635791 18.3272727,54.0045608 C18.3272727,43.5116951 11.5063267,37.7500271 5.01860383,36.3380172" id="Fill-5132" fill="#D70A2E"></path>
+                </g>
+                <g id="文字" transform="translate(86.000000, 5.000000)" fill="#080808" font-family="SourceHanSansCN-Regular, Source Han Sans CN" font-size="16" font-weight="normal">
+                    <text id="shbac.cn">
+                        <tspan x="0" y="61">shbac.cn</tspan>
+                    </text>
+                    <text id="艺术中心">
+                        <tspan x="0" y="37.5">艺术中心</tspan>
+                    </text>
+                    <text id="外滩">
+                        <tspan x="0" y="14">外滩</tspan>
+                    </text>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

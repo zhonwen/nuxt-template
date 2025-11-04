@@ -3,107 +3,95 @@
     <div class="container">
       <!-- Logo -->
       <div class="logo" @click="handleOpen('/')">
-        <img src="@/public/images/logo.png" alt="logo" class="logo-img">
-        <span class="logo-text">天天货清清</span>
+        <img src="@/public/images/logo-name.svg" alt="logo" class="logo-img" />
       </div>
 
       <!-- 导航菜单 -->
       <nav class="nav-menu">
-        <div class="nav-item-taxt" v-for="(item, index) in menus" :key="index" :href="item.path"
-          :class="['nav-item', { active: isMenuItemActive(item) }]" @click.prevent="handleOpen(item.path)">
-          {{ item.name }}
+        <div
+          class="nav-item-taxt"
+          v-for="(item, index) in menus"
+          :key="index"
+          :class="['nav-item', { active: isMenuItemActive(item) }]"
+          @click.prevent="handleOpen(item)"
+        >
+          {{ item.label }}
         </div>
       </nav>
-
-      <!-- 搜索框和按钮 -->
-      <div class="search-section">
-        <div class="search-box">
-          <input type="text" placeholder="在2万+精选货源里搜索看看~" class="search-input" v-model="searchKeyword" />
-          <button class="search-btn" @click="handleSearch">搜索</button>
-        </div>
-        <!-- 使用PublishInfoButton组件 -->
-        <!-- <PublishInfoButton 
-          button-title="发布信息" 
-          :image-src="publishImageSrc"
-          image-alt="发布信息" 
-        /> -->
-        <n-popover trigger="hover" placement="bottom">
-            <template #trigger>
-              <ActionButton
-                text="发布信息"
-                size="large"
-                variant="primary"
-              />
-            </template>
-            <img
-              src="@/assets/images/fbxx-code.png"
-              style="width: 180px;"
-            />
-          </n-popover>
+      <div class="language-item" @click="toggleLocale">
+        <img src="@/public/images/language.svg" class="language-icon" />
+        {{ locale === 'zh' ? 'EN' : 'CN' }}
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-const route = useRoute()
-const router = useRouter()
+const route = useRoute();
+const router = useRouter();
 
-const searchKeyword = ref('')
+const searchKeyword = ref("");
 
 // 引入发布信息图片
-import publishImageSrc from '@/assets/images/fbxx-code.png'
+import publishImageSrc from "@/assets/images/fbxx-code.png";
 
 // 页面加载时从URL参数恢复搜索框的值
 onMounted(() => {
   if (route.query.searchList) {
-    searchKeyword.value = route.query.searchList
+    searchKeyword.value = route.query.searchList;
   }
-})
+});
 
 // 监听路由参数变化，同步更新搜索框
-watch(() => route.query.searchList, (newSearchList) => {
-  if (newSearchList) {
-    searchKeyword.value = newSearchList
-  } else {
-    searchKeyword.value = ''
+watch(
+  () => route.query.searchList,
+  (newSearchList) => {
+    if (newSearchList) {
+      searchKeyword.value = newSearchList;
+    } else {
+      searchKeyword.value = "";
+    }
   }
-})
+);
 
 // 发布信息功能已移至PublishInfoButton组件
 
-const menus = [
-  { name: "首页", path: "/" },
-  { name: "精选货源", path: "/featured" },
-  { name: "找货指南", path: "/guide" },
-  { name: "清货指南", path: "/clearance" },
-  { name: "批发市场", path: "/wholesale" },
-  { name: "知识库", path: "/knowledge" },
-  { name: "关于我们", path: "/about" }
-]
+// 使用 @nuxtjs/i18n 国际化
+const { t, locale, setLocale } = useI18n();
 
-function handleOpen(path) {
-  navigateTo(path)
+const menus = computed(() => [
+  { key: 'home', label: t('nav.home'), path: '/', hash: '#hero' },
+  { key: 'map', label: t('nav.map'), path: '/', hash: '#map' },
+  { key: 'exhibition', label: t('nav.exhibition'), path: '/', hash: '#exhibition' },
+  { key: 'purchase', label: t('nav.purchase'), path: '/', hash: '#purchase' },
+  { key: 'fun', label: t('nav.fun'), path: '/', hash: '#fun' },
+  { key: 'services', label: t('nav.services'), path: '/', hash: '#services' },
+  { key: 'space185', label: t('nav.space185'), path: '/', hash: '#space185' }
+]);
+
+function handleOpen(item) {
+  // 在任意页面点击都定位到首页对应锚点
+  router.push({ path: "/", hash: item.hash });
 }
 
 const isMenuItemActive = (item) => {
-  return route.path === item.path
-}
+  return route.path === "/" && route.hash === item.hash;
+};
 
 function handleSearch() {
-  if (searchKeyword.value.trim()) {
-    // 将搜索关键词作为searchList参数传递
-    navigateTo(`/featured?searchList=${encodeURIComponent(searchKeyword.value)}`)
-  } else {
-    // 如果没有搜索关键词，跳转到featured页面但不带搜索参数
-    navigateTo('/featured')
-  }
+  // 搜索后跳到“艺购/购买”锚点，便于后续扩展列表过滤
+  router.push({ path: "/", hash: "#purchase" });
+}
+
+function toggleLocale() {
+  const next = locale.value === 'zh' ? 'en' : 'zh';
+  setLocale(next);
 }
 
 // 发布信息相关函数已移至PublishInfoButton组件
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .navbar {
   z-index: 1100;
   background-color: white;
@@ -120,7 +108,7 @@ function handleSearch() {
   max-width: 1200px;
   min-width: 1200px; /* 确保最小宽度 */
   margin: 0 auto;
-  height: 76.46px;
+  height: 96px;
   display: flex;
   align-items: center;
   flex-shrink: 0; /* 防止容器被压缩 */
@@ -139,8 +127,10 @@ function handleSearch() {
 }
 
 .logo-img {
-  width: 30px;
-  height: 30px;
+  width: 153px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .logo-text {
@@ -150,27 +140,44 @@ function handleSearch() {
 }
 
 .nav-menu {
-  margin-left: 40px;
+  margin-left: 232px;
   display: flex;
   align-items: center;
   gap: 20px;
   flex-shrink: 0; /* 防止菜单被压缩 */
-}
+  .nav-item-taxt {
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 69px;
+    color: #333;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .nav-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+    cursor: pointer;
+  }
 
-.nav-item {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  white-space: nowrap;
+  .nav-item:hover {
+    color: #ef4444;
+  }
+
+  .nav-item.active {
+    color: #ef4444;
+  }
+}
+.language-item {
+  display: flex;
+  align-items: center;
   cursor: pointer;
-}
-
-.nav-item:hover {
-  color: #EF4444;
-}
-
-.nav-item.active {
-  color: #EF4444;
+  .language-icon {
+    width: 16px;
+    height: 17px;
+    margin-right: 12px;
+  }
 }
 
 .search-section {
@@ -197,9 +204,9 @@ function handleSearch() {
   width: 240px;
   min-width: 240px; /* 确保搜索框最小宽度 */
   border-radius: 8px 0 0 8px;
-  border-top: 1px solid #D1D5DB;
-  border-left: 1px solid #D1D5DB;
-  border-bottom: 1px solid #D1D5DB;
+  border-top: 1px solid #d1d5db;
+  border-left: 1px solid #d1d5db;
+  border-bottom: 1px solid #d1d5db;
   border-right: 1px solid #fff;
   height: 36px; /* 统一高度 */
   line-height: 20px; /* 确保文字垂直居中 */
@@ -215,10 +222,10 @@ function handleSearch() {
 }
 
 .search-btn {
-  background-color: #EF4444;
+  background-color: #ef4444;
   color: white;
   padding: 0 16px; /* 移除垂直 padding */
-  border: 1px solid #EF4444;
+  border: 1px solid #ef4444;
   border-radius: 0 8px 8px 0;
   cursor: pointer;
   flex-shrink: 0; /* 防止按钮被压缩 */

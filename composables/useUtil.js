@@ -70,7 +70,7 @@ export function useImageUrl(imagePath, baseUrl = 'https://image.huoqingqing.com'
 }
 
 // 处理头像URL - 专门用于处理用户头像
-export function useAvatarUrl(avatarPath, defaultAvatar = '/images/logo.png') {
+export function useAvatarUrl(avatarPath, defaultAvatar = '/images/logo.jpg') {
   // 如果没有头像路径，返回默认头像
   if (!avatarPath) {
     return defaultAvatar

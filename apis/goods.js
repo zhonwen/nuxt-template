@@ -15,17 +15,8 @@ export function useGoodsSearchApiWithFetch(body) {
 }
 
 // 获取商品详情
-// https://huoqingqing.com/pub/view/goods/8a7580f19932d2f9019937aa4b7f565e/get/
 export function useGoodsDetailApi(goodId) {
   return useHttpPostWithFetch(`/pub/view/goods/${goodId}/get`, {
     body: {},
   }); 
 }
-
-// // 获取商品详情（
-// export function useGoodsDetailApi(query = {}) {
-//   let q = useQueryToString(query);
-//   return useHttpGet("goodsDetail", `/pub/huoqq/v3/goods/detail${q}`, {
-//     lazy: true,
-//   });
-// }

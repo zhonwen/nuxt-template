@@ -5,8 +5,15 @@ export default {
       return savedPosition;
     }
 
-    return {
-      top: 0,
-    };
+    // 如果存在 hash，按锚点滚动，并考虑固定导航栏高度偏移
+    if (to.hash) {
+      return {
+        el: to.hash,
+        top: 80,
+        behavior: 'smooth'
+      };
+    }
+
+    return { top: 0 };
   },
 };
